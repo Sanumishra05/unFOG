@@ -153,58 +153,34 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Footer */}
-      <footer className="mt-16 bg-[#121215] text-[#FAF6EC] border-t-[3px] border-[#111111]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#2B2B32]">
-            <div className="md:col-span-5 space-y-4">
-              <UnfogLogo size="md" />
-              <p className="font-editorial italic text-2xl text-[#FFE14D]">
+      {/* Compact Magazine Footer */}
+      <footer className="bg-[#121215] text-[#FAF6EC] border-t-[3px] border-[#111111]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#2B2B32]">
+            <div className="flex flex-wrap items-center gap-4">
+              <UnfogLogo size="sm" />
+              <span className="font-editorial italic text-xl text-[#FFE14D]">
                 foggy request in, clear brief out.
-              </p>
-              <p className="text-sm text-[#D4D4D8] max-w-md leading-relaxed">
-                A project-brief reviewer that quotes the client verbatim, flags foggy English &amp;
-                Hinglish phrasing, verifies every fact with deterministic code, and keeps every
-                unknown marked &ldquo;To be confirmed&rdquo;.
-              </p>
-              <div className="inline-block font-mono text-xs bg-[#FFE14D] text-[#111111] font-bold px-3 py-1 border-2 border-[#111111]">
-                TEAM BRAKET // &lt;messy request | clear brief&gt;
-              </div>
+              </span>
             </div>
 
-            <div className="md:col-span-3 space-y-3">
-              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#FFE14D]">
-                // Product Routes
-              </h3>
-              <ul className="space-y-2 font-mono text-sm">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="text-[#E4E4E7] hover:text-[#FFE14D] underline-offset-4 hover:underline"
-                    >
-                      &gt; {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="md:col-span-4 space-y-3">
-              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#5CE67D]">
-                // Privacy &amp; Verification Guarantee
-              </h3>
-              <ul className="space-y-2 text-xs font-mono text-[#D4D4D8] leading-relaxed">
-                <li>[✓] PII (emails, phones, UPI) masked in browser before any API call</li>
-                <li>[✓] Zero user accounts, zero server-side storage — drafts stay in localStorage</li>
-                <li>[✓] Offline-ready deterministic Rules Engine fallback if AI is offline</li>
-                <li>[✓] Built for the BriefReady Challenge by Ishan Narayan Shukla &amp; Sanu Mishra</li>
-              </ul>
-            </div>
+            <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs" aria-label="Footer Navigation">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="text-[#E4E4E7] hover:text-[#FFE14D] underline-offset-4 hover:underline"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#A1A1AA]">
-            <span>© {new Date().getFullYear()} UnFOG · Team BraKet · NO RECEIPT, NO FACT.</span>
+          <div className="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-[#A1A1AA]">
+            <span>
+              © {new Date().getFullYear()} UnFOG · Team BraKet (Ishan Narayan Shukla + Sanu Mishra) · NO RECEIPT, NO FACT.
+            </span>
             <a
               href="https://github.com/Sanumishra05/unFOG"
               target="_blank"

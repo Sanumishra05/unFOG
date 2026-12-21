@@ -5,27 +5,27 @@ interface UnfogLogoProps {
 
 /**
  * Exact brand casing: UnFOG (capital U, lowercase n, capital F, O, G).
- * Editorial treatment: italic pink serif "Un" paired with towering, bold condensed yellow "FOG".
+ * Magazine-cover masthead treatment: italic pink serif "Un" + towering condensed bold yellow "FOG".
  */
 export function UnfogLogo({ size = 'md', className = '' }: UnfogLogoProps) {
   if (size === 'hero') {
     return (
       <span
-        className={`inline-flex items-baseline select-none leading-[0.86] ${className}`}
+        className={`inline-flex items-baseline select-none leading-[0.82] ${className}`}
         aria-label="UnFOG"
       >
-        <span className="font-editorial italic font-normal text-[5.4rem] sm:text-[7.2rem] lg:text-[8.6rem] unfog-stroke-lg-un pr-1.5 tracking-[-0.02em]">
+        <span className="font-editorial italic font-normal text-[5.2rem] sm:text-[6.8rem] lg:text-[8.2rem] unfog-stroke-lg-un pr-1 tracking-[-0.02em]">
           Un
         </span>
-        <span className="font-cinema font-black text-[6.2rem] sm:text-[8.4rem] lg:text-[10.2rem] tracking-[0.01em] unfog-stroke-lg-fog">
+        <span className="font-cinema font-black text-[6rem] sm:text-[8rem] lg:text-[9.8rem] tracking-[0.015em] unfog-stroke-lg-fog">
           FOG
         </span>
       </span>
     );
   }
 
-  const unSize = size === 'sm' ? 'text-[1.85rem]' : 'text-[2.3rem]';
-  const fogSize = size === 'sm' ? 'text-[2.1rem]' : 'text-[2.65rem]';
+  const unSize = size === 'sm' ? 'text-[1.8rem]' : 'text-[2.2rem]';
+  const fogSize = size === 'sm' ? 'text-[2.05rem]' : 'text-[2.55rem]';
 
   return (
     <span
