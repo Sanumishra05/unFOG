@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.5" fill="#D5CCB8" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#FAF5E8" />
+  <rect width="1200" height="630" fill="url(#dots)" />
+
+  <!-- Top badge -->
+  <rect x="76" y="64" width="330" height="46" fill="#111111" />
+  <rect x="70" y="58" width="330" height="46" fill="#FFE14D" stroke="#111111" stroke-width="4" />
+  <text x="90" y="89" font-family="monospace" font-weight="700" font-size="20" fill="#111111">NO RECEIPT, NO FACT.</text>
+
+  <!-- Wordmark -->
+  <text x="72" y="255" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="140" fill="#FF7EB6" stroke="#111111" stroke-width="5">Un</text>
+  <text x="275" y="255" font-family="Arial Black, sans-serif" font-weight="900" font-size="140" fill="#FFE14D" stroke="#111111" stroke-width="5">FOG</text>
+
+  <text x="72" y="330" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="42" fill="#111111">foggy request in, clear brief out.</text>
+  <text x="72" y="388" font-family="sans-serif" font-size="24" fill="#333333">A project-brief reviewer that quotes the client, flags what is foggy,</text>
+  <text x="72" y="422" font-family="sans-serif" font-size="24" fill="#333333">and keeps every unknown marked "To be confirmed".</text>
+
+  <!-- Terminal block -->
+  <rect x="688" y="88" width="450" height="390" fill="#111111" />
+  <rect x="678" y="78" width="450" height="390" fill="#141416" stroke="#111111" stroke-width="4" />
+  <rect x="678" y="78" width="450" height="36" fill="#232327" stroke="#111111" stroke-width="4" />
+  <circle cx="702" cy="96" r="6" fill="#FF7EB6" />
+  <circle cx="722" cy="96" r="6" fill="#FFE14D" />
+  <circle cx="742" cy="96" r="6" fill="#5CE67D" />
+  <text x="768" y="102" font-family="monospace" font-size="15" fill="#B5B5BD">braket@unfog ~ review</text>
+
+  <text x="702" y="160" font-family="monospace" font-size="18" fill="#5CE67D">$ unfog review</text>
+  <text x="702" y="210" font-family="monospace" font-weight="700" font-size="20" fill="#5CE67D">CONFIRMED   3  receipts verified</text>
+  <text x="702" y="255" font-family="monospace" font-weight="700" font-size="20" fill="#FFE14D">UNCLEAR     2  "modern", "ASAP"</text>
+  <text x="702" y="300" font-family="monospace" font-weight="700" font-size="20" fill="#FF7EB6">MISSING     4  date, budget, ...</text>
+  <text x="702" y="355" font-family="monospace" font-weight="700" font-size="20" fill="#FF6B6B">GATE        HOLD (4 blocking)</text>
+
+  <!-- Bottom bar -->
+  <rect x="76" y="516" width="1058" height="66" fill="#111111" />
+  <rect x="70" y="510" width="1058" height="66" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
+  <text x="96" y="551" font-family="sans-serif" font-weight="900" font-size="24" fill="#111111">TEAM BRAKET</text>
+  <text x="310" y="551" font-family="monospace" font-size="20" fill="#333333">&lt;messy request | clear brief&gt;  //  BriefReady Challenge</text>
+</svg>
