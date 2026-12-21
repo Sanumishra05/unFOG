@@ -82,11 +82,11 @@ function RouteEffects() {
 function NotFoundPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-20">
-      <TerminalWindow title="braket@unfog ~ 404" tone="pink" bodyClassName="p-8 space-y-4">
-        <div className="font-mono text-xs font-bold uppercase bg-[#1C1B16] text-[#F6C8CC] inline-block px-2.5 py-1">
+      <TerminalWindow title="braket@unfog ~ 404" tone="yellow" bodyClassName="p-8 space-y-4">
+        <div className="font-mono text-xs font-bold uppercase bg-[#09090B] text-[#FACC15] inline-block px-2.5 py-1">
           ERROR 404 // NO RECEIPT FOR THIS ROUTE
         </div>
-        <h1 className="font-cinema font-black text-4xl">Page not found.</h1>
+        <h1 className="font-cinema italic font-black text-4xl">Page not found.</h1>
         <p className="text-sm sm:text-base font-medium">
           We refuse to invent a page that does not exist. Jump back to the Review Studio or Home.
         </p>

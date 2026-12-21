@@ -1,65 +1,27 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-  AlertTriangle,
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
+  Database,
   FlaskConical,
-  ShieldCheck,
-  XCircle,
+  Sparkles,
+  WifiOff,
+  Zap,
 } from 'lucide-react';
 import { reviewBriefDeterministic } from '@/engine/pipeline';
 import { SAMPLE_PRESETS } from '@/engine/samples';
 import { CATEGORY_META } from '@/engine/types';
-import { GateBadge, LabelBadge } from '@/components/ui/Badges';
 import { BrutalButton } from '@/components/ui/BrutalButton';
 import { SkeletonBlock } from '@/components/ui/BrutalSkeleton';
-import { MarqueeTape } from '@/components/ui/MarqueeTape';
 import { UnfogLogo } from '@/components/ui/UnfogLogo';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const MAGAZINE_INDEX = [
-  {
-    num: '01',
-    to: '/app',
-    title: 'Review Studio',
-    desc: 'Paste a message, verify receipts, compile brief & run Reply Loop v1 → v2.',
-    badge: 'CORE APP',
-    bg: 'bg-[#F6C8CC] text-[#1C1B16]',
-  },
-  {
-    num: '02',
-    to: '/how-it-works',
-    title: 'Verifier & Lexicon',
-    desc: '4-stage pipeline, live Receipt Verifier sandbox & EN + Hinglish fog lexicon.',
-    badge: 'ARCHITECTURE',
-    bg: 'bg-[#E0E5DA] text-[#1C1B16]',
-  },
-  {
-    num: '03',
-    to: '/benchmarks',
-    title: '30-Test Bench',
-    desc: 'Run the live 30-request Vitest corpus proving 0 unsupported Confirmed items.',
-    badge: 'EVIDENCE',
-    bg: 'bg-[#807245] text-[#F5F7F2]',
-  },
-  {
-    num: '04',
-    to: '/about',
-    title: 'Team BraKet',
-    desc: 'Who built UnFOG, honest scope boundaries, privacy design & roadmap.',
-    badge: 'CREDITS',
-    bg: 'bg-[#AF8D84] text-[#1C1B16]',
-  },
-];
-
 export function LandingPage() {
   const [heroPresetIdx, setHeroPresetIdx] = useState(0);
   const [heroScanning, setHeroScanning] = useState(false);
-  const [compareMode, setCompareMode] = useState<'generic' | 'unfog'>('unfog');
 
   const heroPreset = SAMPLE_PRESETS[heroPresetIdx];
 
@@ -72,7 +34,7 @@ export function LandingPage() {
     if (idx === heroPresetIdx) return;
     setHeroScanning(true);
     setHeroPresetIdx(idx);
-    window.setTimeout(() => setHeroScanning(false), 210);
+    window.setTimeout(() => setHeroScanning(false), 200);
   };
 
   const confirmedPreview = livePreview.items.filter((i) => i.label === 'CONFIRMED');
@@ -93,121 +55,167 @@ export function LandingPage() {
   }, [missingPreview]);
 
   return (
-    <div className="overflow-x-clip">
-      {/* ================================================================ */}
-      {/* SCREEN 1: EDITORIAL MAGAZINE COVER SPREAD                        */}
-      {/* ================================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-8 sm:pb-10">
-        {/* Magazine Issue Masthead Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-6 border-b-2 border-[#1C1B16] font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B382D]">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="bg-[#1C1B16] text-[#F6C8CC] px-2 py-0.5 font-bold">
-              ISSUE 01 // BRIEFREADY
-            </span>
-            <span>DETERMINISTIC RECEIPT VERIFIER</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span>EN + HINGLISH</span>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#1C1B16] font-bold">OFFLINE-READY</span>
-          </div>
-        </div>
+    <section className="relative flex-1 flex flex-col justify-between overflow-hidden bg-[#0D0D0F] min-h-[calc(100vh-140px)]">
+      {/* LAYER 0: Monochrome Halftone Alpine Mountain & Full Moon Artwork */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-85 pointer-events-none select-none"
+        style={{ backgroundImage: 'url(/hero-backdrop.jpg)' }}
+        aria-hidden="true"
+      />
 
-        {/* Cover Stage: Left Masthead Lockup + Right Unified Dark Terminal */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* LEFT COVER COLUMN */}
+      {/* Subtle Dark Left-Side Readability Scrim (Preserves Moon & Mountain Peaks) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(95deg, rgba(13,13,15,0.82) 0%, rgba(13,13,15,0.48) 48%, rgba(13,13,15,0.25) 100%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* LAYER 1: Signature Diagonal Blazing Yellow Geometric Slash (Right Side) */}
+      <div
+        className="hidden lg:block absolute inset-y-0 right-0 w-[44%] bg-[#FACC15] pointer-events-none"
+        style={{
+          clipPath: 'polygon(36% 0%, 100% 0%, 100% 100%, 4% 100%)',
+        }}
+        aria-hidden="true"
+      />
+      {/* Mobile/Tablet Subtle Yellow Diagonal Corner Accent */}
+      <div
+        className="lg:hidden absolute top-0 right-0 w-44 h-44 bg-[#FACC15] pointer-events-none opacity-90"
+        style={{ clipPath: 'polygon(100% 0%, 0% 0%, 100% 100%)' }}
+        aria-hidden="true"
+      />
+
+      {/* MAIN COVER STAGE CONTAINER WITH 4 VIEWFINDER CORNER BRACKETS */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 py-7 sm:py-9 flex-1 flex flex-col justify-between gap-8">
+        {/* Corner Crop Marks (Matches Reference Poster) */}
+        <div
+          className="pointer-events-none hidden sm:block absolute top-5 left-5 w-5 h-5 border-t-2 border-l-2 border-[#F5F5F0]/80"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none hidden sm:block absolute top-5 right-5 w-5 h-5 border-t-2 border-r-2 border-[#09090B]/85"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none hidden sm:block absolute bottom-24 left-5 w-5 h-5 border-b-2 border-l-2 border-[#F5F5F0]/80"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none hidden sm:block absolute bottom-24 right-5 w-5 h-5 border-b-2 border-r-2 border-[#09090B]/85"
+          aria-hidden="true"
+        />
+
+        {/* CENTER 12-COLUMN POSTER GRID */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center my-auto pt-2">
+          {/* LEFT: Monumental Editorial Lockup */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: EASE }}
+            transition={{ duration: 0.3, ease: EASE }}
             className="lg:col-span-6 space-y-5"
           >
-            {/* Eyebrow Stamps */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-block bg-[#F6C8CC] text-[#1C1B16] font-mono text-[11px] font-bold uppercase tracking-widest px-3 py-1 border-2 border-[#1C1B16] shadow-[2.5px_2.5px_0_#1C1B16]">
-                NO RECEIPT, NO FACT.
-              </span>
-              <span className="inline-block bg-[#AF8D84] text-[#F5F7F2] font-mono text-[11px] font-bold uppercase tracking-widest px-3 py-1 border-2 border-[#1C1B16] shadow-[2.5px_2.5px_0_#1C1B16]">
-                THE BRIEFREADY CHALLENGE
-              </span>
-            </div>
-
-            {/* Towering UnFOG Masthead + Slogan */}
-            <div className="space-y-3">
-              <h1 className="sr-only">UnFOG — Foggy request in, clear brief out.</h1>
-              <UnfogLogo size="hero" />
-
-              <div className="space-y-1.5 pt-0.5">
-                <p className="font-editorial italic font-normal text-3xl sm:text-[2.75rem] text-[#1C1B16] leading-[1.02]">
-                  foggy request in,
-                </p>
-                <div className="inline-block bg-[#807245] border-[2.5px] border-[#1C1B16] shadow-[4px_4px_0_#1C1B16] px-4 py-1">
-                  <span className="font-cinema font-black uppercase text-3xl sm:text-[2.45rem] tracking-[0.03em] leading-none text-[#F5F7F2]">
-                    CLEAR BRIEF OUT.
-                  </span>
-                </div>
+            {/* Eyebrow Metadata */}
+            <div className="font-mono text-xs sm:text-[13px] leading-snug space-y-0.5">
+              <div className="text-[#F59E0B] font-semibold tracking-wide">
+                Fig. 01 / Brief-Ready
               </div>
+              <div className="text-[#E4E4E7] tracking-wide">Deterministic Receipt Verifier</div>
             </div>
 
-            {/* Concise Editorial Deck Copy */}
-            <p className="text-[15px] sm:text-base text-[#2D2B22] leading-[1.6] max-w-[500px] font-medium">
+            {/* Massive Italic White "Un" + Blazing Yellow "FOG" */}
+            <div>
+              <h1 className="sr-only">UnFOG — From Fuzzy Requests to Confirmed Briefs.</h1>
+              <UnfogLogo size="hero" />
+            </div>
+
+            {/* Slanted Yellow Ribbon Slogan */}
+            <div className="inline-block -rotate-[1.6deg] bg-[#FACC15] border-2 border-[#09090B] shadow-[6px_6px_0_#000000] px-4 sm:px-5 py-2.5">
+              <p className="font-cinema font-black uppercase text-2xl sm:text-[2.15rem] leading-[1.02] tracking-[0.015em] text-[#09090B]">
+                FROM FUZZY REQUESTS
+                <br />
+                TO CONFIRMED BRIEFS.
+              </p>
+            </div>
+
+            {/* Product Description */}
+            <p className="text-sm sm:text-[15.5px] text-[#F4F4F5] leading-[1.65] max-w-[500px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
               A project-brief reviewer that quotes the client verbatim, flags foggy English &amp;
-              Hinglish phrasing, verifies every fact with code, and keeps every unknown marked{' '}
-              <span className="font-mono text-[13px] font-bold bg-[#F6C8CC] text-[#1C1B16] px-1.5 py-0.5 border-[1.5px] border-[#1C1B16] whitespace-nowrap">
+              Hinglish phrasing, verifies every fact with deterministic code, and keeps every
+              unknown marked{' '}
+              <span className="inline-block font-mono text-xs sm:text-[13px] font-bold bg-[#FACC15] text-[#09090B] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
                 &ldquo;To be confirmed&rdquo;
               </span>
               .
             </p>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-0.5">
+            {/* Primary & Secondary Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link to="/app">
-                <BrutalButton variant="yellow" size="md" className="text-xs sm:text-sm px-5 py-3">
+                <BrutalButton variant="yellow" size="lg" className="text-xs sm:text-sm">
                   Open Review Studio
                   <ArrowRight className="w-4 h-4" />
                 </BrutalButton>
               </Link>
               <Link to="/benchmarks">
-                <BrutalButton variant="black" size="md" className="text-xs sm:text-sm px-5 py-3">
-                  <FlaskConical className="w-4 h-4 text-[#F6C8CC]" />
+                <BrutalButton variant="white" size="lg" className="text-xs sm:text-sm">
+                  <FlaskConical className="w-4 h-4" />
                   Run 30-Test Bench
                 </BrutalButton>
               </Link>
             </div>
           </motion.div>
 
-          {/* RIGHT COVER COLUMN: UNIFIED DARK TERMINAL DEMONSTRATION */}
+          {/* RIGHT: Floating Dark Terminal Window Across the Yellow Slash */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, delay: 0.05, ease: EASE }}
+            transition={{ duration: 0.34, delay: 0.06, ease: EASE }}
             className="lg:col-span-6"
           >
-            <div className="brutal-border-thick brutal-shadow-lg bg-[#1C1B16] overflow-hidden">
-              {/* Integrated Sample Switcher Bar */}
-              <div className="bg-[#F5F7F2] border-b-[2.5px] border-[#1C1B16] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#3B382D] inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 bg-[#807245] inline-block" aria-hidden="true" />
-                  Live Engine Demo
+            <div className="bg-[#111114] border-2 border-[#F5F5F0] rounded-[8px] shadow-[12px_12px_0_rgba(0,0,0,0.92)] overflow-hidden">
+              {/* Terminal Chrome Titlebar */}
+              <div className="bg-[#18181D] px-4 py-3 border-b border-[#2B2B33] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                    <span className="w-3 h-3 rounded-full bg-[#FB7185]" />
+                    <span className="w-3 h-3 rounded-full bg-[#FACC15]" />
+                    <span className="w-3 h-3 rounded-full bg-[#4ADE80]" />
+                  </div>
+                  <span className="font-mono text-xs text-[#E4E4E7] truncate">
+                    braket@unfog:~ review
+                  </span>
+                </div>
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-[2px] bg-[#34D399] text-[#09090B] shrink-0">
+                  {heroScanning ? 'VERIFYING...' : 'VERIFIED LIVE'}
                 </span>
-                <div
-                  className="flex flex-wrap items-center gap-1.5"
-                  role="tablist"
-                  aria-label="Sample client requests"
-                >
+              </div>
+
+              {/* Compact Interactive Sample Switcher Bar */}
+              <div
+                className="bg-[#0D0D0F] px-4 py-2 border-b border-[#23232A] flex flex-wrap items-center justify-between gap-2"
+                role="tablist"
+                aria-label="Sample client requests"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#A1A1AA]">
+                  Demo Input ({heroPreset.sourceChannel}):
+                </span>
+                <div className="flex flex-wrap gap-1.5">
                   {SAMPLE_PRESETS.slice(0, 3).map((preset, idx) => {
-                    const isActive = heroPresetIdx === idx;
+                    const active = heroPresetIdx === idx;
                     return (
                       <button
                         key={preset.id}
                         type="button"
                         role="tab"
-                        aria-selected={isActive}
+                        aria-selected={active}
                         onClick={() => handleSwitchHeroPreset(idx)}
-                        className={`font-mono text-[11px] font-bold px-2.5 py-1 border-2 border-[#1C1B16] cursor-pointer transition-all ${
-                          isActive
-                            ? 'bg-[#F6C8CC] text-[#1C1B16] shadow-[2px_2px_0_#1C1B16]'
-                            : 'bg-[#E0E5DA] text-[#1C1B16] hover:bg-[#F5F7F2]'
+                        className={`font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-[2px] border cursor-pointer transition-colors ${
+                          active
+                            ? 'bg-[#FACC15] text-[#09090B] border-[#FACC15]'
+                            : 'bg-[#18181D] text-[#D4D4D8] border-[#32323B] hover:border-[#FACC15]'
                         }`}
                       >
                         {idx === 0 ? 'Bakery (EN)' : idx === 1 ? 'Hinglish + PII' : 'Studio App'}
@@ -217,137 +225,104 @@ export function LandingPage() {
                 </div>
               </div>
 
-              {/* Terminal Chrome Titlebar */}
-              <div className="bg-[#26241E] px-4 py-2 border-b border-[#3A372E] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#F6C8CC]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#AF8D84]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#E0E5DA]" />
-                  </div>
-                  <span className="font-mono text-[11px] text-[#E0E5DA]/85 truncate">
-                    braket@unfog ~ zsh · [{heroPreset.sourceChannel}]
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-[#807245] text-[#F5F7F2] shrink-0">
-                  {heroScanning ? 'SCANNING...' : 'RULES ENGINE'}
-                </span>
-              </div>
-
-              {/* Terminal Output */}
-              <div className="p-4 sm:p-5 font-mono text-xs text-[#E0E5DA] space-y-4 min-h-[300px] flex flex-col justify-between">
+              {/* Terminal Body */}
+              <div className="p-5 sm:p-6 font-mono text-xs sm:text-[13px] text-[#F5F5F0] space-y-5 min-h-[296px] flex flex-col justify-between">
                 {heroScanning ? (
-                  <div className="space-y-3.5 py-1" role="status" aria-label="Running demo scan">
-                    <div className="text-[#F6C8CC] font-semibold">
-                      $ unfog review --mask-pii --verify-receipts
+                  <div className="space-y-4 py-1" role="status" aria-label="Running demo scan">
+                    <div className="text-[#4ADE80] font-semibold">
+                      &gt; unfog review --verify-receipt
                     </div>
                     <SkeletonBlock dark className="h-14 w-full" />
-                    <div className="space-y-2 pt-2 border-t border-[#343228]">
-                      <SkeletonBlock dark className="h-7 w-full" />
-                      <SkeletonBlock dark className="h-7 w-5/6" />
-                      <SkeletonBlock dark className="h-7 w-4/5" />
+                    <div className="space-y-2.5 pt-2 border-t border-[#27272E]">
+                      <SkeletonBlock dark className="h-6 w-full" />
+                      <SkeletonBlock dark className="h-6 w-4/5" />
+                      <SkeletonBlock dark className="h-6 w-5/6" />
                     </div>
                   </div>
                 ) : (
                   <>
-                    {/* Command 1 */}
+                    {/* Command 1: Source Request */}
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <span className="text-[#E0E5DA] font-bold">$ cat request.txt</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[#4ADE80] font-bold">&gt; cat request.txt</span>
                         {livePreview.scan.redactions.length > 0 ? (
-                          <span className="text-[#F6C8CC] bg-[#F6C8CC]/15 border border-[#F6C8CC]/50 px-2 py-0.5 text-[10px] font-bold">
-                            {livePreview.scan.redactions.length} PII MASKED LOCALLY
+                          <span className="text-[10px] font-bold px-2 py-0.5 bg-[#FB7185]/20 text-[#FB7185] border border-[#FB7185]/50 rounded-[2px]">
+                            {livePreview.scan.redactions.length} PII MASKED
                           </span>
-                        ) : (
-                          <span className="text-[#AF8D84] text-[10px]">
-                            {livePreview.scan.maskedText.length} chars
-                          </span>
-                        )}
+                        ) : null}
                       </div>
-                      <div className="bg-[#24221C] border-l-[3px] border-[#807245] px-3 py-2 text-[#F5F7F2] leading-relaxed whitespace-pre-wrap">
+                      <p className="text-[#F4F4F5] leading-relaxed whitespace-pre-wrap">
                         &ldquo;{livePreview.scan.maskedText}&rdquo;
-                      </div>
+                      </p>
                     </div>
 
-                    {/* Command 2 */}
-                    <div className="space-y-2.5 pt-3 border-t border-[#343228]">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-[#E0E5DA] font-bold">
-                          $ unfog review --verify-receipts
-                        </span>
-                        <span className="text-[#AF8D84] text-[10px]">
-                          {livePreview.processingMs}ms · 0 invented
-                        </span>
+                    {/* Command 2: Receipt-Verified Breakdown */}
+                    <div className="space-y-2.5 pt-3 border-t border-[#27272E]">
+                      <div className="text-[#4ADE80] font-bold">
+                        &gt; unfog review --verify-receipt
                       </div>
 
-                      <div className="space-y-2">
-                        <div className="grid grid-cols-[90px_28px_1fr] gap-2 items-start">
-                          <span className="font-bold text-[#E0E5DA] text-[11px] tracking-wider pt-0.5">
-                            CONFIRMED
-                          </span>
-                          <span className="inline-flex items-center justify-center bg-[#807245] text-[#F5F7F2] text-[11px] font-bold h-5">
-                            {confirmedPreview.length}
-                          </span>
-                          <div className="text-[#E0E5DA]/90 text-xs leading-relaxed truncate">
+                      <div className="space-y-2 text-xs sm:text-[13px]">
+                        <div className="grid grid-cols-[96px_28px_1fr] gap-2 items-baseline">
+                          <span className="font-bold text-[#4ADE80]">CONFIRMED</span>
+                          <span className="font-bold text-white">{confirmedPreview.length}</span>
+                          <span className="text-[#E4E4E7] truncate">
                             {confirmedPreview
                               .slice(0, 2)
                               .map((i) => `"${i.quote}"`)
-                              .join(' · ')}
-                          </div>
+                              .join(', ')}
+                          </span>
                         </div>
 
-                        <div className="grid grid-cols-[90px_28px_1fr] gap-2 items-start">
-                          <span className="font-bold text-[#AF8D84] text-[11px] tracking-wider pt-0.5">
-                            UNCLEAR
+                        <div className="grid grid-cols-[96px_28px_1fr] gap-2 items-baseline">
+                          <span className="font-bold text-[#FACC15]">UNCLEAR</span>
+                          <span className="font-bold text-white">{unclearPreview.length}</span>
+                          <span className="text-[#E4E4E7] truncate">
+                            {unclearPreview
+                              .slice(0, 3)
+                              .map((i) => `"${i.quote}"`)
+                              .join(', ')}
                           </span>
-                          <span className="inline-flex items-center justify-center bg-[#AF8D84]/25 text-[#E0E5DA] border border-[#AF8D84]/60 text-[11px] font-bold h-5">
-                            {unclearPreview.length}
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {unclearPreview.slice(0, 3).map((i) => (
-                              <span
-                                key={i.id}
-                                className="bg-[#AF8D84]/20 text-[#E0E5DA] border border-[#AF8D84]/50 px-1.5 py-0.5 text-[11px]"
-                              >
-                                &ldquo;{i.quote}&rdquo;
-                              </span>
-                            ))}
-                          </div>
                         </div>
 
-                        <div className="grid grid-cols-[90px_28px_1fr] gap-2 items-start">
-                          <span className="font-bold text-[#F6C8CC] text-[11px] tracking-wider pt-0.5">
-                            MISSING
+                        <div className="grid grid-cols-[96px_28px_1fr] gap-2 items-baseline">
+                          <span className="font-bold text-[#FB7185]">MISSING</span>
+                          <span className="font-bold text-white">{missingPreview.length}</span>
+                          <span className="text-[#D4D4D8] truncate">
+                            {missingCategoryTags
+                              .slice(0, 3)
+                              .map((t) => `"${t}"`)
+                              .join(', ')}
+                            {missingCategoryTags.length > 3 ? ', ...' : ''}
                           </span>
-                          <span className="inline-flex items-center justify-center bg-[#F6C8CC]/20 text-[#F6C8CC] border border-[#F6C8CC]/50 text-[11px] font-bold h-5">
-                            {missingPreview.length}
-                          </span>
-                          <div className="text-[#F6C8CC] text-xs leading-relaxed">
-                            {missingCategoryTags.slice(0, 4).join(', ')}
-                            {missingCategoryTags.length > 4
-                              ? ` +${missingCategoryTags.length - 4} more`
-                              : ''}
-                          </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Gate & CTA Footer */}
-                    <div className="pt-3 border-t border-[#343228] flex flex-wrap items-center justify-between gap-2.5">
-                      <div className="flex items-center gap-2">
-                        <GateBadge
-                          status={livePreview.gate.status}
-                          blockingCount={livePreview.gate.blockingCount}
-                          size="sm"
-                        />
+                    {/* Terminal Footer: Gate Pill + Blinking Cursor + Open in Studio CTA */}
+                    <div className="pt-4 border-t border-[#27272E] flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
                         <span
-                          className="inline-block w-2 h-3.5 bg-[#E0E5DA] animate-terminal-blink"
+                          className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase px-3 py-1.5 rounded-[3px] border border-[#09090B] ${
+                            livePreview.gate.status === 'GO'
+                              ? 'bg-[#4ADE80] text-[#09090B]'
+                              : 'bg-[#FB7185] text-[#09090B]'
+                          }`}
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          {livePreview.gate.status === 'GO'
+                            ? 'GATE: GO'
+                            : `GATE: HOLD (${livePreview.gate.blockingCount} BLOCKING)`}
+                        </span>
+                        <span
+                          className="inline-block w-2.5 h-6 bg-[#4ADE80] animate-terminal-blink"
                           aria-hidden="true"
                         />
                       </div>
+
                       <Link
                         to={`/app?preset=${heroPreset.id}`}
-                        className="inline-flex items-center gap-1.5 bg-[#F6C8CC] text-[#1C1B16] hover:bg-[#807245] hover:text-[#F5F7F2] border-2 border-[#1C1B16] px-3 py-1 text-[11px] font-bold uppercase tracking-wider transition-colors"
+                        className="inline-flex items-center gap-1.5 bg-[#FACC15] text-[#09090B] hover:bg-[#FDE047] font-mono text-xs font-bold px-4 py-2 rounded-[3px] border border-[#09090B] transition-colors"
                       >
                         Open in Studio
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -360,217 +335,39 @@ export function LandingPage() {
           </motion.div>
         </div>
 
-        {/* FULL-WIDTH MAGAZINE COVER SIGNATURE BAND (TEAM BRAKET) */}
-        <div className="mt-7 sm:mt-8 brutal-border-thick brutal-shadow bg-[#F5F7F2]">
-          <div className="grid grid-cols-1 md:grid-cols-12 divide-y-2 md:divide-y-0 md:divide-x-2 divide-[#1C1B16]">
-            <div className="md:col-span-4 px-5 py-3.5 flex items-center justify-between gap-3">
-              <div>
-                <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#807245]">
-                  TEAM
-                </div>
-                <div className="font-cinema font-black text-3xl tracking-tight leading-none mt-0.5 text-[#1C1B16]">
-                  BraKet
-                </div>
-              </div>
-              <span className="font-mono text-[11px] font-bold bg-[#F6C8CC] text-[#1C1B16] border-2 border-[#1C1B16] px-2.5 py-1">
-                &lt;messy request | clear brief&gt;
+        {/* BOTTOM ANCHORED CREAM-WHITE SIGNATURE BAR (Matches Reference 1:1) */}
+        <div className="bg-[#F4EFE2] text-[#09090B] border-2 border-[#09090B] rounded-[4px] shadow-[6px_6px_0_#000000] px-5 sm:px-6 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="font-cinema italic font-black text-2xl sm:text-[1.75rem] tracking-wide leading-none text-[#09090B]">
+                TEAM BraKet
+              </span>
+              <span className="hidden md:inline-block w-[1.5px] h-6 bg-[#09090B]/30" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold bg-[#FACC15] text-[#09090B] border-[1.5px] border-[#09090B] rounded-[3px] px-3 py-1">
+                <Sparkles className="w-3.5 h-3.5" />
+                messy request | clear brief
               </span>
             </div>
 
-            <div className="md:col-span-4 px-5 py-3.5 flex flex-col justify-center">
-              <div className="font-display font-bold text-sm text-[#1C1B16]">
-                Ishan Narayan Shukla + Sanu Mishra
-              </div>
-              <div className="font-mono text-[11px] font-semibold text-[#524E42] mt-0.5">
-                BriefReady Challenge · NO RECEIPT, NO FACT.
-              </div>
-            </div>
-
-            <div className="md:col-span-4 px-5 py-3.5 bg-[#E0E5DA] flex items-center gap-2.5 font-mono text-[11px] font-bold text-[#1C1B16]">
-              <ShieldCheck className="w-4 h-4 shrink-0 text-[#807245]" />
-              <span>PII MASKED IN BROWSER · ZERO ACCOUNTS · ZERO DB</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* KINETIC MAGAZINE STRIP */}
-      <MarqueeTape tone="pink" />
-
-      {/* ================================================================ */}
-      {/* SCREEN 2: COMPACT EDITORIAL PROOF SPREAD + ISSUE DIRECTORY       */}
-      {/* ================================================================ */}
-      <section className="dark-cinema-grid text-[#E0E5DA] border-b-[3px] border-[#1C1B16] py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          {/* Compact 3-Metric Editorial Ribbon */}
-          <div className="grid grid-cols-1 md:grid-cols-3 border-[2.5px] border-[#1C1B16] divide-y-[2.5px] md:divide-y-0 md:divide-x-[2.5px] divide-[#1C1B16] brutal-shadow-blush">
-            <div className="bg-[#807245] text-[#F5F7F2] px-5 py-4 flex items-center gap-4">
-              <span className="font-cinema font-black text-5xl leading-none shrink-0">0</span>
-              <div>
-                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#F6C8CC]">
-                  TRUST GUARANTEE
-                </div>
-                <div className="font-display font-bold text-sm leading-tight">
-                  Unsupported &ldquo;Confirmed&rdquo; items — verified by code
-                </div>
-              </div>
-            </div>
-            <div className="bg-[#AF8D84] text-[#1C1B16] px-5 py-4 flex items-center gap-4">
-              <span className="font-cinema font-black text-5xl leading-none shrink-0">&lt;30s</span>
-              <div>
-                <div className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                  SPEED TARGET
-                </div>
-                <div className="font-display font-bold text-sm leading-tight">
-                  One pasted WhatsApp or email to verified brief &amp; gate
-                </div>
-              </div>
-            </div>
-            <div className="bg-[#F6C8CC] text-[#1C1B16] px-5 py-4 flex items-center gap-4">
-              <span className="font-cinema font-black text-5xl leading-none shrink-0">1</span>
-              <div>
-                <div className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                  CLIENT REPLY
-                </div>
-                <div className="font-display font-bold text-sm leading-tight">
-                  A/B/C Collapse Questions settle scope &amp; compile Brief v2
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive Proof Spread: Typical AI vs UnFOG + Issue Directory */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 border-[2.5px] border-[#E0E5DA] bg-[#24221C] p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#3A372E]">
-                <div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#F6C8CC]">
-                    WHY UNFOG // SUMMARIES ARE EASY. TRUST IS HARD.
-                  </span>
-                  <h2 className="font-cinema font-black uppercase text-2xl sm:text-3xl text-[#F5F7F2] tracking-tight mt-0.5">
-                    Receipts, Not Guesses.
-                  </h2>
-                </div>
-                <div className="flex border-2 border-[#E0E5DA] overflow-hidden shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setCompareMode('generic')}
-                    className={`font-mono text-[11px] font-bold uppercase px-3 py-1.5 cursor-pointer transition-colors ${
-                      compareMode === 'generic'
-                        ? 'bg-[#F6C8CC] text-[#1C1B16]'
-                        : 'bg-[#1C1B16] text-[#AF8D84] hover:text-[#E0E5DA]'
-                    }`}
-                  >
-                    Typical AI
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCompareMode('unfog')}
-                    className={`font-mono text-[11px] font-bold uppercase px-3 py-1.5 cursor-pointer transition-colors ${
-                      compareMode === 'unfog'
-                        ? 'bg-[#807245] text-[#F5F7F2]'
-                        : 'bg-[#1C1B16] text-[#AF8D84] hover:text-[#E0E5DA]'
-                    }`}
-                  >
-                    UnFOG Verified
-                  </button>
-                </div>
-              </div>
-
-              <AnimatePresence mode="wait">
-                {compareMode === 'generic' ? (
-                  <motion.div
-                    key="generic"
-                    initial={{ opacity: 0, y: 5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -5 }}
-                    transition={{ duration: 0.14 }}
-                    className="space-y-2.5 font-mono text-xs"
-                  >
-                    <div className="bg-[#F6C8CC]/15 border border-[#F6C8CC] px-3 py-2 text-[#F6C8CC] flex items-center gap-2 font-bold">
-                      <AlertTriangle className="w-4 h-4 shrink-0" />
-                      Silently invents features, timelines &amp; copywriting the client never asked
-                      for.
-                    </div>
-                    {[
-                      'Build responsive bakery site with online cake ordering & Stripe payments.',
-                      'Include full menu copywriting and launch within 7 days on custom domain.',
-                    ].map((line) => (
-                      <div
-                        key={line}
-                        className="p-2.5 bg-[#1C1B16] border border-[#3A372E] flex items-center justify-between gap-3"
-                      >
-                        <span className="text-[#E0E5DA]">{line}</span>
-                        <span className="shrink-0 inline-flex items-center gap-1 bg-[#F6C8CC] text-[#1C1B16] px-2 py-0.5 text-[10px] font-bold">
-                          <XCircle className="w-3 h-3" /> NO RECEIPT
-                        </span>
-                      </div>
-                    ))}
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="unfog"
-                    initial={{ opacity: 0, y: 5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -5 }}
-                    transition={{ duration: 0.14 }}
-                    className="space-y-2.5 font-mono text-xs"
-                  >
-                    <div className="bg-[#807245]/25 border border-[#807245] px-3 py-2 text-[#E0E5DA] flex items-center gap-2 font-bold">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 text-[#F6C8CC]" />
-                      Model suggests -&gt; Code verifies verbatim -&gt; You decide.
-                    </div>
-                    <div className="p-2.5 bg-[#807245] text-[#F5F7F2] border-2 border-[#1C1B16] flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-bold">
-                        Pages: Home, Menu, Contact — quote: &ldquo;Home, Menu, Contact pages&rdquo;
-                      </span>
-                      <LabelBadge label="CONFIRMED" />
-                    </div>
-                    <div className="p-2.5 bg-[#AF8D84] text-[#1C1B16] border-2 border-[#1C1B16] flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-bold">
-                        &ldquo;modern&rdquo; (which style?) &amp; &ldquo;ASAP&rdquo; (which date?)
-                      </span>
-                      <LabelBadge label="UNCLEAR" />
-                    </div>
-                    <div className="p-2.5 bg-[#F6C8CC] text-[#1C1B16] border-2 border-[#1C1B16] flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-bold">
-                        Ordering, menu copy, budget, hosting -&gt; To be confirmed
-                      </span>
-                      <LabelBadge label="MISSING" />
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Compact Magazine Table-of-Contents Directory */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {MAGAZINE_INDEX.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`${item.bg} border-[2.5px] border-[#1C1B16] p-4 brutal-lift flex flex-col justify-between gap-3 group`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-bold bg-[#1C1B16] text-[#E0E5DA] px-2 py-0.5">
-                      {item.num} · {item.badge}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                  <div>
-                    <h3 className="font-cinema font-black uppercase text-2xl leading-none">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs font-semibold leading-snug mt-1.5 opacity-90">
-                      {item.desc}
-                    </p>
-                  </div>
-                </Link>
-              ))}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs font-bold uppercase tracking-wider text-[#09090B]">
+              <span className="inline-flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5" />
+                PII MASKED
+              </span>
+              <span className="hidden sm:inline-block w-[1px] h-4 bg-[#09090B]/25" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5">
+                <Database className="w-3.5 h-3.5" />
+                ZERO DB
+              </span>
+              <span className="hidden sm:inline-block w-[1px] h-4 bg-[#09090B]/25" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5">
+                <WifiOff className="w-3.5 h-3.5" />
+                OFFLINE READY
+              </span>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

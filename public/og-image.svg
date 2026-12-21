@@ -1,37 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#E0E5DA" />
+  <rect width="1200" height="630" fill="#0D0D0F" />
+  <polygon points="880,0 1200,0 1200,630 620,630" fill="#FACC15" />
+  <circle cx="430" cy="240" r="155" fill="#26262B" />
 
-  <!-- Top badge -->
-  <rect x="76" y="64" width="330" height="46" fill="#1C1B16" />
-  <rect x="70" y="58" width="330" height="46" fill="#F6C8CC" stroke="#1C1B16" stroke-width="4" />
-  <text x="90" y="89" font-family="monospace" font-weight="700" font-size="20" fill="#1C1B16">NO RECEIPT, NO FACT.</text>
+  <text x="72" y="255" font-family="Arial Black, sans-serif" font-style="italic" font-weight="900" font-size="155" fill="#FFFFFF">Un</text>
+  <text x="295" y="255" font-family="Arial Black, sans-serif" font-style="italic" font-weight="900" font-size="155" fill="#FACC15">FOG</text>
 
-  <!-- Wordmark -->
-  <text x="72" y="255" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="140" fill="#F6C8CC" stroke="#1C1B16" stroke-width="5">Un</text>
-  <text x="275" y="255" font-family="Arial Black, sans-serif" font-weight="900" font-size="140" fill="#807245" stroke="#1C1B16" stroke-width="5">FOG</text>
+  <g transform="rotate(-1.5 72 320)">
+    <rect x="72" y="295" width="460" height="72" fill="#FACC15" />
+    <text x="90" y="328" font-family="Arial Black, sans-serif" font-weight="900" font-size="26" fill="#09090B">FROM FUZZY REQUESTS</text>
+    <text x="90" y="356" font-family="Arial Black, sans-serif" font-weight="900" font-size="26" fill="#09090B">TO CONFIRMED BRIEFS.</text>
+  </g>
 
-  <text x="72" y="330" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="42" fill="#1C1B16">foggy request in, clear brief out.</text>
-  <text x="72" y="388" font-family="sans-serif" font-size="24" fill="#3B382D">A project-brief reviewer that quotes the client, flags what is foggy,</text>
-  <text x="72" y="422" font-family="sans-serif" font-size="24" fill="#3B382D">and keeps every unknown marked "To be confirmed".</text>
+  <rect x="650" y="120" width="490" height="330" rx="8" fill="#000000" />
+  <rect x="640" y="110" width="490" height="330" rx="8" fill="#121215" stroke="#F5F5F0" stroke-width="3" />
+  <circle cx="668" cy="136" r="6" fill="#FB7185" />
+  <circle cx="688" cy="136" r="6" fill="#FACC15" />
+  <circle cx="708" cy="136" r="6" fill="#4ADE80" />
+  <text x="735" y="141" font-family="monospace" font-size="15" fill="#E4E4E7">braket@unfog:~ review</text>
+  <rect x="985" y="122" width="126" height="24" rx="2" fill="#34D399" />
+  <text x="998" y="139" font-family="monospace" font-weight="700" font-size="12" fill="#09090B">VERIFIED LIVE</text>
 
-  <!-- Terminal block -->
-  <rect x="688" y="88" width="450" height="390" fill="#1C1B16" />
-  <rect x="678" y="78" width="450" height="390" fill="#1C1B16" stroke="#1C1B16" stroke-width="4" />
-  <rect x="678" y="78" width="450" height="36" fill="#2A2821" stroke="#1C1B16" stroke-width="4" />
-  <circle cx="702" cy="96" r="6" fill="#F6C8CC" />
-  <circle cx="722" cy="96" r="6" fill="#AF8D84" />
-  <circle cx="742" cy="96" r="6" fill="#E0E5DA" />
-  <text x="768" y="102" font-family="monospace" font-size="15" fill="#E0E5DA">braket@unfog ~ review</text>
+  <text x="668" y="205" font-family="monospace" font-size="16" fill="#4ADE80">&gt; unfog review --verify-receipt</text>
+  <text x="668" y="248" font-family="monospace" font-weight="700" font-size="17" fill="#4ADE80">CONFIRMED   3   receipts verified</text>
+  <text x="668" y="284" font-family="monospace" font-weight="700" font-size="17" fill="#FACC15">UNCLEAR     2   "modern", "ASAP"</text>
+  <text x="668" y="320" font-family="monospace" font-weight="700" font-size="17" fill="#FB7185">MISSING     7   interactive, copywriting</text>
 
-  <text x="702" y="160" font-family="monospace" font-size="18" fill="#E0E5DA">$ unfog review</text>
-  <text x="702" y="210" font-family="monospace" font-weight="700" font-size="20" fill="#E0E5DA">CONFIRMED   3  receipts verified</text>
-  <text x="702" y="255" font-family="monospace" font-weight="700" font-size="20" fill="#AF8D84">UNCLEAR     2  "modern", "ASAP"</text>
-  <text x="702" y="300" font-family="monospace" font-weight="700" font-size="20" fill="#F6C8CC">MISSING     4  date, budget, ...</text>
-  <text x="702" y="355" font-family="monospace" font-weight="700" font-size="20" fill="#F6C8CC">GATE        HOLD (4 blocking)</text>
+  <rect x="668" y="370" width="225" height="34" rx="3" fill="#FB7185" />
+  <text x="682" y="392" font-family="monospace" font-weight="700" font-size="14" fill="#09090B">GATE: HOLD (6 BLOCKING)</text>
 
-  <!-- Bottom bar -->
-  <rect x="76" y="516" width="1058" height="66" fill="#1C1B16" />
-  <rect x="70" y="510" width="1058" height="66" fill="#F5F7F2" stroke="#1C1B16" stroke-width="4" />
-  <text x="96" y="551" font-family="sans-serif" font-weight="900" font-size="24" fill="#1C1B16">TEAM BRAKET</text>
-  <text x="310" y="551" font-family="monospace" font-size="20" fill="#3B382D">&lt;messy request | clear brief&gt;  //  BriefReady Challenge</text>
+  <rect x="52" y="540" width="1096" height="58" fill="#F4EFE2" stroke="#09090B" stroke-width="3" />
+  <text x="80" y="577" font-family="Arial Black, sans-serif" font-style="italic" font-weight="900" font-size="24" fill="#09090B">TEAM BraKet</text>
+  <rect x="330" y="553" width="275" height="32" rx="3" fill="#FACC15" stroke="#09090B" stroke-width="2" />
+  <text x="348" y="574" font-family="monospace" font-weight="700" font-size="15" fill="#09090B">messy request | clear brief</text>
 </svg>
