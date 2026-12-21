@@ -9,14 +9,12 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { TerminalWindow } from '@/components/ui/TerminalWindow';
 
 export function HowItWorksPage() {
-  // Interactive Receipt Verifier Sandbox state
   const [sandboxSource, setSandboxSource] = useState(
     "need a modern website for my bakery ASAP. Home, Menu, Contact pages. I'll send the photos."
   );
   const [sandboxQuote, setSandboxQuote] = useState('Home, Menu, Contact pages');
   const [sandboxClaim, setSandboxClaim] = useState<'CONFIRMED' | 'UNCLEAR'>('CONFIRMED');
 
-  // Lexicon filter state
   const [lexSearch, setLexSearch] = useState('');
   const [lexLang, setLexLang] = useState<'all' | 'en' | 'hinglish'>('all');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -101,9 +99,9 @@ export function HowItWorksPage() {
           path="braket@unfog:~/how-it-works"
           lead="TECH PLAN AND THE HARD"
           accentWord="part"
-          accentColor="blue"
+          accentColor="green"
         />
-        <p className="text-base sm:text-lg text-[#222222] max-w-3xl font-medium leading-relaxed">
+        <p className="text-base sm:text-lg text-[#2D2B22] max-w-3xl font-medium leading-relaxed">
           Stopping an LLM from presenting a guess as a fact is the hardest part of project-brief
           automation. UnFOG solves this structurally: <strong>the model only suggests</strong>, and{' '}
           <strong>plain deterministic code decides what counts as Confirmed</strong>.
@@ -112,29 +110,29 @@ export function HowItWorksPage() {
 
       {/* 4-Stage Pipeline */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <TerminalWindow title="~/1_scan.md" tone="yellow" bodyClassName="p-5 space-y-2">
-          <h3 className="font-display font-bold text-xl">1. SCAN</h3>
+        <TerminalWindow title="~/1_scan.md" tone="white" bodyClassName="p-5 space-y-2">
+          <h3 className="font-cinema font-black text-2xl uppercase">1. SCAN</h3>
           <p className="text-sm font-medium leading-relaxed">
             Runs 100% in your browser, zero AI. Masks emails, phones &amp; UPI IDs locally, then
             spots dates, budgets, pages, and EN + Hinglish vague words.
           </p>
         </TerminalWindow>
-        <TerminalWindow title="~/2_extract.md" tone="blue" bodyClassName="p-5 space-y-2">
-          <h3 className="font-display font-bold text-xl">2. EXTRACT</h3>
+        <TerminalWindow title="~/2_extract.md" tone="orange" bodyClassName="p-5 space-y-2">
+          <h3 className="font-cinema font-black text-2xl uppercase">2. EXTRACT</h3>
           <p className="text-sm font-medium leading-relaxed">
             Serverless LLM adapter at <code>temperature: 0</code> returns strict Zod-validated JSON
             (or falls back seamlessly to our offline deterministic Rules Engine).
           </p>
         </TerminalWindow>
         <TerminalWindow title="~/3_verify.md" tone="pink" bodyClassName="p-5 space-y-2">
-          <h3 className="font-display font-bold text-xl">3. VERIFY</h3>
+          <h3 className="font-cinema font-black text-2xl uppercase">3. VERIFY</h3>
           <p className="text-sm font-medium leading-relaxed">
             The Receipt Verifier checks every quote verbatim against the masked request. Missing
             receipts are demoted to MISSING; foggy quotes are demoted to UNCLEAR.
           </p>
         </TerminalWindow>
         <TerminalWindow title="~/4_compile.md" tone="green" bodyClassName="p-5 space-y-2">
-          <h3 className="font-display font-bold text-xl">4. COMPILE</h3>
+          <h3 className="font-cinema font-black text-2xl uppercase">4. COMPILE</h3>
           <p className="text-sm font-medium leading-relaxed">
             Brief, deliverables checklist, and A/B/C Collapse Questions are compiled from templates
             using verified items only — zero AI prose.
@@ -151,13 +149,15 @@ export function HowItWorksPage() {
           bodyClassName="p-5 space-y-4"
         >
           <div>
-            <h3 className="font-display font-bold text-xl text-[#FFE14D]">THE HARDEST PART</h3>
-            <p className="text-xs sm:text-sm text-[#D4D4D8] mt-1 leading-relaxed">
+            <h3 className="font-cinema font-black text-2xl uppercase text-[#F6C8CC]">
+              THE HARDEST PART
+            </h3>
+            <p className="text-xs sm:text-sm text-[#E0E5DA]/85 mt-1 leading-relaxed">
               Every candidate item — whether produced by an LLM or a rule — must pass this
               deterministic gate before touching the compiled brief:
             </p>
           </div>
-          <pre className="bg-[#0B0B0D] border border-[#2E2E34] p-4 font-mono text-xs text-[#5CE67D] overflow-x-auto leading-relaxed">
+          <pre className="bg-[#24221C] border border-[#3A372E] p-4 font-mono text-xs text-[#E0E5DA] overflow-x-auto leading-relaxed">
 {`for (const item of candidateItems) {
   if (item.label === 'CONFIRMED' || item.label === 'UNCLEAR') {
     const span = findExactReceiptSpan(item.quote, request);
@@ -170,7 +170,7 @@ export function HowItWorksPage() {
 }
 brief = compileFromTemplates(verifiedItems); // no AI prose`}
           </pre>
-          <p className="font-mono text-xs text-[#A1A1AA] leading-relaxed">
+          <p className="font-mono text-xs text-[#AF8D84] leading-relaxed">
             Missing items are reconciled from a fixed Decision Checklist (pages, features, content,
             design, date, budget, sign-off, domain/hosting) — not from LLM guesswork.
           </p>
@@ -184,7 +184,9 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
           bodyClassName="p-5 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display font-bold text-xl">Interactive Receipt Verifier Sandbox</h3>
+            <h3 className="font-cinema font-black text-2xl uppercase">
+              Interactive Receipt Verifier Sandbox
+            </h3>
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
@@ -192,7 +194,7 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                   setSandboxQuote('Home, Menu, Contact pages');
                   setSandboxClaim('CONFIRMED');
                 }}
-                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#5CE67D] border border-[#111111] cursor-pointer"
+                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#807245] text-[#F5F7F2] border border-[#1C1B16] cursor-pointer"
               >
                 Honest Quote
               </button>
@@ -202,7 +204,7 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                   setSandboxQuote('ASAP');
                   setSandboxClaim('CONFIRMED');
                 }}
-                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#FFE14D] border border-[#111111] cursor-pointer"
+                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#AF8D84] text-[#1C1B16] border border-[#1C1B16] cursor-pointer"
               >
                 Foggy Quote
               </button>
@@ -212,7 +214,7 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                   setSandboxQuote('budget is Rs 50,000 with Stripe');
                   setSandboxClaim('CONFIRMED');
                 }}
-                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#FF7EB6] border border-[#111111] cursor-pointer"
+                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#F6C8CC] text-[#1C1B16] border border-[#1C1B16] cursor-pointer"
               >
                 Fabricated AI Quote
               </button>
@@ -232,7 +234,7 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                 rows={2}
                 value={sandboxSource}
                 onChange={(e) => setSandboxSource(e.target.value)}
-                className="w-full p-2.5 bg-[#FAF5E8] border-2 border-[#111111] font-mono text-xs"
+                className="w-full p-2.5 bg-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-xs"
               />
             </div>
 
@@ -249,7 +251,7 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                   type="text"
                   value={sandboxQuote}
                   onChange={(e) => setSandboxQuote(e.target.value)}
-                  className="w-full p-2.5 bg-[#FAF5E8] border-2 border-[#111111] font-mono text-xs"
+                  className="w-full p-2.5 bg-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-xs"
                 />
               </div>
               <div>
@@ -263,7 +265,7 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                   id="sb-claim"
                   value={sandboxClaim}
                   onChange={(e) => setSandboxClaim(e.target.value as 'CONFIRMED' | 'UNCLEAR')}
-                  className="w-full p-2.5 bg-white border-2 border-[#111111] font-mono text-xs font-bold"
+                  className="w-full p-2.5 bg-[#F5F7F2] border-2 border-[#1C1B16] font-mono text-xs font-bold"
                 >
                   <option value="CONFIRMED">CONFIRMED</option>
                   <option value="UNCLEAR">UNCLEAR</option>
@@ -274,24 +276,24 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
 
           {/* Live Verifier Verdict */}
           <div
-            className={`border-2 border-[#111111] p-4 space-y-2 ${
+            className={`border-2 border-[#1C1B16] p-4 space-y-2 ${
               sandboxResult.demoted
                 ? sandboxResult.finalLabel === 'MISSING'
-                  ? 'bg-[#FFF0F6]'
-                  : 'bg-[#FFF9DB]'
-                : 'bg-[#DCFCE7]'
+                  ? 'bg-[#F6C8CC]/55'
+                  : 'bg-[#AF8D84]/35'
+                : 'bg-[#E0E5DA]'
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-mono text-xs font-bold">
                 {sandboxResult.demoted ? (
                   sandboxResult.finalLabel === 'MISSING' ? (
-                    <XCircle className="w-4 h-4 text-[#B91C1C]" />
+                    <XCircle className="w-4 h-4 text-[#1C1B16]" />
                   ) : (
-                    <ShieldAlert className="w-4 h-4 text-[#B45309]" />
+                    <ShieldAlert className="w-4 h-4 text-[#807245]" />
                   )
                 ) : (
-                  <CheckCircle2 className="w-4 h-4 text-[#15803D]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#807245]" />
                 )}
                 <span>VERIFIER DECISION:</span>
                 {sandboxClaim !== sandboxResult.finalLabel ? (
@@ -301,12 +303,12 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                 <LabelBadge label={sandboxResult.finalLabel} />
               </div>
               {sandboxResult.span ? (
-                <span className="font-mono text-[11px] bg-white px-2 py-0.5 border border-[#111111]">
+                <span className="font-mono text-[11px] bg-[#F5F7F2] px-2 py-0.5 border border-[#1C1B16]">
                   span: [{sandboxResult.span.start}..{sandboxResult.span.end}]
                 </span>
               ) : null}
             </div>
-            <p className="font-mono text-xs text-[#222222] leading-relaxed">
+            <p className="font-mono text-xs text-[#2D2B22] leading-relaxed">
               {sandboxResult.reason}
             </p>
           </div>
@@ -317,23 +319,23 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-xs font-bold uppercase bg-[#5CE67D] px-2 py-0.5 border-2 border-[#111111]">
+            <span className="font-mono text-xs font-bold uppercase bg-[#807245] text-[#F5F7F2] px-2.5 py-0.5 border-2 border-[#1C1B16]">
               IMPROVEMENT 2 // LEXICON
             </span>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">
+            <h2 className="font-cinema font-black uppercase text-3xl sm:text-4xl mt-2">
               English + Hinglish Foggy-Word Lexicon ({VAGUE_LEXICON.length} rules)
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#555555]" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#524E42]" />
               <input
                 type="search"
                 value={lexSearch}
                 onChange={(e) => setLexSearch(e.target.value)}
                 placeholder="Search e.g. jaldi, modern..."
-                className="pl-9 pr-3 py-2 bg-white border-2 border-[#111111] font-mono text-xs w-56"
+                className="pl-9 pr-3 py-2 bg-[#F5F7F2] border-2 border-[#1C1B16] font-mono text-xs w-56"
               />
             </div>
             {(['all', 'en', 'hinglish'] as const).map((lang) => (
@@ -341,8 +343,8 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                 key={lang}
                 type="button"
                 onClick={() => setLexLang(lang)}
-                className={`font-mono text-xs font-bold uppercase px-3 py-2 border-2 border-[#111111] cursor-pointer ${
-                  lexLang === lang ? 'bg-[#FFE14D] brutal-shadow-sm' : 'bg-white'
+                className={`font-mono text-xs font-bold uppercase px-3 py-2 border-2 border-[#1C1B16] cursor-pointer ${
+                  lexLang === lang ? 'bg-[#F6C8CC] brutal-shadow-sm' : 'bg-[#F5F7F2]'
                 }`}
               >
                 {lang}
@@ -355,31 +357,33 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
           {filteredLexicon.map((entry) => (
             <div
               key={entry.term}
-              className="brutal-border brutal-shadow-sm bg-white p-4 space-y-2.5 flex flex-col justify-between"
+              className="brutal-border brutal-shadow-sm bg-[#F5F7F2] p-4 space-y-2.5 flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-bold text-sm bg-[#FFE14D] px-2 py-0.5 border border-[#111111]">
+                  <span className="font-mono font-bold text-sm bg-[#F6C8CC] px-2 py-0.5 border border-[#1C1B16]">
                     &ldquo;{entry.term}&rdquo;
                   </span>
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 border border-[#111111] ${
-                        entry.lang === 'hinglish' ? 'bg-[#5CE67D]' : 'bg-[#67B7FF]'
+                      className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 border border-[#1C1B16] ${
+                        entry.lang === 'hinglish'
+                          ? 'bg-[#807245] text-[#F5F7F2]'
+                          : 'bg-[#E0E5DA] text-[#1C1B16]'
                       }`}
                     >
                       {entry.lang}
                     </span>
                     {entry.blocking ? (
-                      <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#FF5C5C] text-white border border-[#111111]">
+                      <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#AF8D84] text-[#1C1B16] border border-[#1C1B16]">
                         BLOCKING
                       </span>
                     ) : null}
                   </div>
                 </div>
-                <p className="text-xs text-[#333333] leading-relaxed">{entry.whyFoggy}</p>
+                <p className="text-xs text-[#3B382D] leading-relaxed">{entry.whyFoggy}</p>
               </div>
-              <div className="pt-2 border-t border-[#E5E5E5] font-mono text-[11px] text-[#111111]">
+              <div className="pt-2 border-t border-[#D0D5C8] font-mono text-[11px] text-[#1C1B16]">
                 <span className="font-bold">Collapse Q:</span> {entry.questionEn}
               </div>
             </div>
@@ -390,10 +394,10 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
       {/* Interactive FAQ Accordion */}
       <div className="space-y-4">
         <div>
-          <span className="font-mono text-xs font-bold uppercase bg-[#B892FF] px-2 py-0.5 border-2 border-[#111111]">
+          <span className="font-mono text-xs font-bold uppercase bg-[#AF8D84] text-[#1C1B16] px-2.5 py-0.5 border-2 border-[#1C1B16]">
             FAQ // ARCHITECTURE &amp; PRIVACY
           </span>
-          <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">
+          <h2 className="font-cinema font-black uppercase text-3xl sm:text-4xl mt-2">
             Frequently Asked Questions
           </h2>
         </div>
@@ -402,13 +406,18 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
           {FAQS.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
-              <div key={item.q} className="brutal-border brutal-shadow-sm bg-white overflow-hidden">
+              <div
+                key={item.q}
+                className="brutal-border brutal-shadow-sm bg-[#F5F7F2] overflow-hidden"
+              >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
                   className={`w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer transition-colors ${
-                    isOpen ? 'bg-[#FFE14D] border-b-2 border-[#111111]' : 'bg-white hover:bg-[#FAF5E8]'
+                    isOpen
+                      ? 'bg-[#F6C8CC] border-b-2 border-[#1C1B16]'
+                      : 'bg-[#F5F7F2] hover:bg-[#E0E5DA]'
                   }`}
                 >
                   <span>{item.q}</span>
@@ -417,7 +426,7 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                   />
                 </button>
                 {isOpen ? (
-                  <div className="px-5 py-4 text-sm sm:text-base text-[#222222] leading-relaxed bg-white">
+                  <div className="px-5 py-4 text-sm sm:text-base text-[#2D2B22] leading-relaxed bg-[#F5F7F2]">
                     {item.a}
                   </div>
                 ) : null}
@@ -428,16 +437,18 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
       </div>
 
       {/* CTA */}
-      <div className="flex flex-wrap justify-between items-center gap-4 brutal-border brutal-shadow bg-[#FFE14D] p-6">
+      <div className="flex flex-wrap justify-between items-center gap-4 brutal-border brutal-shadow bg-[#807245] text-[#F5F7F2] p-6">
         <div>
-          <h3 className="font-display font-bold text-2xl">Want to see this verified across 30 real requests?</h3>
-          <p className="text-sm font-medium mt-1">
+          <h3 className="font-cinema font-black uppercase text-3xl">
+            Want to see this verified across 30 real requests?
+          </h3>
+          <p className="text-sm font-medium mt-1 text-[#E0E5DA]">
             Run our live 30-request Vitest benchmark corpus directly in your browser.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link to="/benchmarks">
-            <BrutalButton variant="black" size="md">
+            <BrutalButton variant="pink" size="md">
               Open 30-Test Bench
               <ArrowRight className="w-4 h-4" />
             </BrutalButton>

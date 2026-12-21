@@ -39,21 +39,21 @@ export function Layout({ children }: { children: ReactNode }) {
       <ScrollProgressBar />
 
       {/* Compact Top Principle & Privacy Bar */}
-      <div className="bg-[#121215] text-[#FAF6EC] border-b-2 border-[#111111] py-1.5 px-4">
+      <div className="bg-[#1C1B16] text-[#E0E5DA] border-b-2 border-[#1C1B16] py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-wide">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 bg-[#5CE67D]" aria-hidden="true" />
+            <span className="inline-block w-2 h-2 bg-[#F6C8CC]" aria-hidden="true" />
             <span className="font-semibold">TEAM BRAKET // NO RECEIPT, NO FACT.</span>
           </div>
-          <div className="hidden sm:flex items-center gap-2 text-[#D4D4D8]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#FFE14D]" />
+          <div className="hidden sm:flex items-center gap-2 text-[#E0E5DA]/85">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#F6C8CC]" />
             <span>PII MASKED IN BROWSER · ZERO ACCOUNTS · ZERO SERVER STORAGE</span>
           </div>
         </div>
       </div>
 
       {/* Compact, Balanced Sticky Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FAF6EC]/95 backdrop-blur-xs border-b-[2.5px] border-[#111111]">
+      <header className="sticky top-0 z-40 bg-[#E0E5DA]/95 backdrop-blur-xs border-b-[2.5px] border-[#1C1B16]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[62px] flex items-center justify-between gap-4">
           {/* Brand Lockup */}
           <Link
@@ -62,7 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
             aria-label="UnFOG Home"
           >
             <UnfogLogo size="sm" />
-            <span className="hidden xl:inline-block font-mono text-[10px] font-bold tracking-wider bg-white border-[1.5px] border-[#111111] px-1.5 py-0.5 text-[#333333] group-hover:bg-[#FFE14D] transition-colors">
+            <span className="hidden xl:inline-block font-mono text-[10px] font-bold tracking-wider bg-[#F5F7F2] border-[1.5px] border-[#1C1B16] px-1.5 py-0.5 text-[#3B382D] group-hover:bg-[#F6C8CC] transition-colors">
               v1.0
             </span>
           </Link>
@@ -77,14 +77,14 @@ export function Layout({ children }: { children: ReactNode }) {
                 className={({ isActive }) =>
                   `font-mono text-[11.5px] font-bold uppercase tracking-wider px-3 py-1.5 border-2 transition-all inline-flex items-center gap-1.5 ${
                     isActive
-                      ? 'bg-[#FFE14D] border-[#111111] text-[#111111] shadow-[2.5px_2.5px_0_#111111]'
-                      : 'border-transparent text-[#1A1A1A] hover:bg-white hover:border-[#111111]'
+                      ? 'bg-[#F6C8CC] border-[#1C1B16] text-[#1C1B16] shadow-[2.5px_2.5px_0_#1C1B16]'
+                      : 'border-transparent text-[#1C1B16] hover:bg-[#F5F7F2] hover:border-[#1C1B16]'
                   }`
                 }
               >
                 {item.label}
                 {item.to === '/drafts' && draftCount > 0 ? (
-                  <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] bg-[#111111] text-[#FFE14D]">
+                  <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] bg-[#807245] text-[#F5F7F2]">
                     {draftCount}
                   </span>
                 ) : null}
@@ -96,7 +96,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2.5">
             <Link
               to="/app"
-              className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11.5px] font-bold uppercase tracking-wider bg-[#111111] text-[#FFE14D] hover:bg-[#FFE14D] hover:text-[#111111] px-4 py-2 border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:shadow-[4px_4px_0_#111111] hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11.5px] font-bold uppercase tracking-wider bg-[#807245] text-[#F5F7F2] hover:bg-[#1C1B16] hover:text-[#F6C8CC] px-4 py-2 border-2 border-[#1C1B16] shadow-[3px_3px_0_#1C1B16] hover:shadow-[4px_4px_0_#1C1B16] hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
             >
               Review Brief
               <ArrowRight className="w-3.5 h-3.5" />
@@ -104,7 +104,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden p-2 bg-white border-2 border-[#111111] shadow-[2.5px_2.5px_0_#111111] cursor-pointer"
+              className="lg:hidden p-2 bg-[#F5F7F2] border-2 border-[#1C1B16] shadow-[2.5px_2.5px_0_#1C1B16] cursor-pointer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
@@ -115,7 +115,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
         {/* Responsive Mobile Drawer */}
         {mobileOpen ? (
-          <div className="lg:hidden border-t-[2.5px] border-[#111111] bg-[#FAF6EC] px-4 py-4">
+          <div className="lg:hidden border-t-[2.5px] border-[#1C1B16] bg-[#E0E5DA] px-4 py-4">
             <nav className="flex flex-col gap-2" aria-label="Mobile Navigation">
               {NAV_LINKS.map((item) => (
                 <NavLink
@@ -125,14 +125,14 @@ export function Layout({ children }: { children: ReactNode }) {
                   className={({ isActive }) =>
                     `font-mono text-sm font-bold uppercase tracking-wider px-4 py-3 border-2 flex items-center justify-between ${
                       isActive
-                        ? 'bg-[#FFE14D] border-[#111111] shadow-[3px_3px_0_#111111]'
-                        : 'bg-white border-[#111111]'
+                        ? 'bg-[#F6C8CC] border-[#1C1B16] shadow-[3px_3px_0_#1C1B16]'
+                        : 'bg-[#F5F7F2] border-[#1C1B16]'
                     }`
                   }
                 >
                   <span>{item.label}</span>
                   {item.to === '/drafts' && draftCount > 0 ? (
-                    <span className="bg-[#111111] text-[#FFE14D] px-2 py-0.5 text-xs">
+                    <span className="bg-[#807245] text-[#F5F7F2] px-2 py-0.5 text-xs">
                       {draftCount}
                     </span>
                   ) : null}
@@ -140,7 +140,7 @@ export function Layout({ children }: { children: ReactNode }) {
               ))}
               <Link
                 to="/app"
-                className="mt-1 font-mono text-sm font-bold uppercase tracking-wider px-4 py-3 bg-[#111111] text-[#FFE14D] border-2 border-[#111111] flex items-center justify-center gap-2"
+                className="mt-1 font-mono text-sm font-bold uppercase tracking-wider px-4 py-3 bg-[#807245] text-[#F5F7F2] border-2 border-[#1C1B16] flex items-center justify-center gap-2"
               >
                 Open Review Studio
                 <ArrowRight className="w-4 h-4" />
@@ -154,12 +154,12 @@ export function Layout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
 
       {/* Compact Magazine Footer */}
-      <footer className="bg-[#121215] text-[#FAF6EC] border-t-[3px] border-[#111111]">
+      <footer className="bg-[#1C1B16] text-[#E0E5DA] border-t-[3px] border-[#1C1B16]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#2B2B32]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#343228]">
             <div className="flex flex-wrap items-center gap-4">
               <UnfogLogo size="sm" />
-              <span className="font-editorial italic text-xl text-[#FFE14D]">
+              <span className="font-editorial italic text-xl text-[#F6C8CC]">
                 foggy request in, clear brief out.
               </span>
             </div>
@@ -169,7 +169,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="text-[#E4E4E7] hover:text-[#FFE14D] underline-offset-4 hover:underline"
+                  className="text-[#E0E5DA] hover:text-[#F6C8CC] underline-offset-4 hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -177,7 +177,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </nav>
           </div>
 
-          <div className="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-[#A1A1AA]">
+          <div className="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-[#AF8D84]">
             <span>
               © {new Date().getFullYear()} UnFOG · Team BraKet (Ishan Narayan Shukla + Sanu Mishra) · NO RECEIPT, NO FACT.
             </span>
@@ -185,7 +185,7 @@ export function Layout({ children }: { children: ReactNode }) {
               href="https://github.com/Sanumishra05/unFOG"
               target="_blank"
               rel="noreferrer"
-              className="text-[#FFE14D] hover:underline"
+              className="text-[#F6C8CC] hover:underline"
             >
               github.com/Sanumishra05/unFOG ↗
             </a>

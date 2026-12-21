@@ -8,18 +8,14 @@ interface SectionHeaderProps {
 }
 
 const ACCENT_BG = {
-  yellow: 'bg-[#FFE14D]',
-  blue: 'bg-[#67B7FF]',
-  pink: 'bg-[#FF7EB6]',
-  green: 'bg-[#5CE67D]',
-  orange: 'bg-[#FF9F43]',
-  violet: 'bg-[#B892FF]',
+  yellow: 'bg-[#F6C8CC] text-[#1C1B16]',
+  blue: 'bg-[#E0E5DA] text-[#1C1B16]',
+  pink: 'bg-[#F6C8CC] text-[#1C1B16]',
+  green: 'bg-[#807245] text-[#F5F7F2]',
+  orange: 'bg-[#AF8D84] text-[#1C1B16]',
+  violet: 'bg-[#AF8D84] text-[#1C1B16]',
 };
 
-/**
- * Signature PPT-inspired section header:
- * Square numbered block on the left + terminal-topped editorial banner with boxed italic serif word.
- */
 export function SectionHeader({
   number,
   path,
@@ -31,27 +27,27 @@ export function SectionHeader({
   return (
     <div className={`flex items-stretch gap-3 sm:gap-4 ${className}`}>
       <div
-        className={`w-16 sm:w-20 shrink-0 brutal-border brutal-shadow-sm flex items-center justify-center font-display font-bold text-2xl sm:text-3xl text-[#111111] ${ACCENT_BG[accentColor]}`}
+        className={`w-16 sm:w-20 shrink-0 brutal-border brutal-shadow-sm flex items-center justify-center font-cinema font-black text-2xl sm:text-3xl ${ACCENT_BG[accentColor]}`}
         aria-hidden="true"
       >
         {number}
       </div>
 
-      <div className="flex-1 brutal-border brutal-shadow-sm bg-white overflow-hidden min-w-0">
-        <div className="bg-[#18181B] px-3 py-1.5 border-b-[2.5px] border-[#111111] flex items-center gap-2">
+      <div className="flex-1 brutal-border brutal-shadow-sm bg-[#F5F7F2] overflow-hidden min-w-0">
+        <div className="bg-[#1C1B16] px-3 py-1.5 border-b-[2.5px] border-[#1C1B16] flex items-center gap-2">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
-            <span className="w-2 h-2 rounded-full bg-[#FFE14D]" />
-            <span className="w-2 h-2 rounded-full bg-[#5CE67D]" />
+            <span className="w-2 h-2 rounded-full bg-[#F6C8CC]" />
+            <span className="w-2 h-2 rounded-full bg-[#AF8D84]" />
+            <span className="w-2 h-2 rounded-full bg-[#E0E5DA]" />
           </div>
-          <span className="font-mono text-[11px] text-[#A1A1AA] truncate">{path}</span>
+          <span className="font-mono text-[11px] text-[#E0E5DA]/75 truncate">{path}</span>
         </div>
         <div className="px-4 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <h2 className="font-display font-bold text-xl sm:text-3xl tracking-tight uppercase text-[#111111] leading-tight">
+          <h2 className="font-cinema font-black text-2xl sm:text-4xl tracking-tight uppercase text-[#1C1B16] leading-tight">
             {lead}
           </h2>
           <span
-            className={`inline-block font-editorial italic font-normal text-2xl sm:text-4xl leading-none px-2.5 py-0.5 brutal-border text-[#111111] ${ACCENT_BG[accentColor]}`}
+            className={`inline-block font-editorial italic font-normal text-2xl sm:text-4xl leading-none px-2.5 py-0.5 brutal-border ${ACCENT_BG[accentColor]}`}
           >
             {accentWord}
           </span>

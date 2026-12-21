@@ -8,14 +8,15 @@ interface BrutalButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
 }
 
+// Strictly mapped to #807245 (Olive), #AF8D84 (Clay), #F6C8CC (Blush), #E0E5DA (Sage), #1C1B16 (Ink)
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  yellow: 'bg-[#FFE14D] text-[#111111]',
-  black: 'bg-[#111111] text-[#FAF5E8]',
-  white: 'bg-white text-[#111111]',
-  green: 'bg-[#5CE67D] text-[#111111]',
-  pink: 'bg-[#FF7EB6] text-[#111111]',
-  blue: 'bg-[#67B7FF] text-[#111111]',
-  orange: 'bg-[#FF9F43] text-[#111111]',
+  yellow: 'bg-[#807245] text-[#F5F7F2] hover:bg-[#6E623A]',
+  black: 'bg-[#1C1B16] text-[#F6C8CC] hover:bg-[#2A2821]',
+  white: 'bg-[#F5F7F2] text-[#1C1B16] hover:bg-[#E0E5DA]',
+  green: 'bg-[#807245] text-[#F5F7F2] hover:bg-[#6E623A]',
+  pink: 'bg-[#F6C8CC] text-[#1C1B16] hover:bg-[#EEB8BD]',
+  blue: 'bg-[#E0E5DA] text-[#1C1B16] hover:bg-[#D4DBCC]',
+  orange: 'bg-[#AF8D84] text-[#1C1B16] hover:bg-[#9F7D74]',
 };
 
 const SIZE_CLASSES = {

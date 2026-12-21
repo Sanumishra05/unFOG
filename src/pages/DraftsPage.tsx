@@ -57,9 +57,9 @@ export function DraftsPage() {
             path="braket@unfog:~/localStorage"
             lead="LOCAL DRAFTS"
             accentWord="vault"
-            accentColor="violet"
+            accentColor="pink"
           />
-          <p className="text-sm sm:text-base text-[#222222] mt-3 max-w-2xl font-medium">
+          <p className="text-sm sm:text-base text-[#2D2B22] mt-3 max-w-2xl font-medium">
             UnFOG uses zero accounts and zero server-side storage. Every brief you save stays
             exclusively in your browser&rsquo;s <code className="font-mono">localStorage</code>.
           </p>
@@ -94,15 +94,15 @@ export function DraftsPage() {
       </div>
 
       {/* Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white brutal-border p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#F5F7F2] brutal-border p-3.5">
         <div className="relative flex-1 min-w-[220px] max-w-md">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#555555]" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#524E42]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search saved drafts..."
-            className="w-full pl-9 pr-3 py-2 bg-[#FAF5E8] border-2 border-[#111111] font-mono text-xs"
+            className="w-full pl-9 pr-3 py-2 bg-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-xs"
           />
         </div>
 
@@ -112,8 +112,8 @@ export function DraftsPage() {
               key={status}
               type="button"
               onClick={() => setGateFilter(status)}
-              className={`font-mono text-xs font-bold px-3 py-1.5 border-2 border-[#111111] cursor-pointer ${
-                gateFilter === status ? 'bg-[#111111] text-[#FFE14D]' : 'bg-[#FAF5E8]'
+              className={`font-mono text-xs font-bold px-3 py-1.5 border-2 border-[#1C1B16] cursor-pointer ${
+                gateFilter === status ? 'bg-[#1C1B16] text-[#F6C8CC]' : 'bg-[#E0E5DA]'
               }`}
             >
               {status}
@@ -125,12 +125,12 @@ export function DraftsPage() {
       {/* Drafts Grid */}
       {visibleDrafts.length === 0 ? (
         <TerminalWindow title="~/vault_empty.log" tone="white" bodyClassName="p-10 text-center space-y-4">
-          <FolderOpen className="w-10 h-10 mx-auto text-[#111111]" />
+          <FolderOpen className="w-10 h-10 mx-auto text-[#807245]" />
           <div className="space-y-1">
             <h2 className="font-display font-bold text-2xl">
               {drafts.length === 0 ? 'No local drafts saved yet' : 'No drafts match your filter'}
             </h2>
-            <p className="text-sm text-[#444444] max-w-md mx-auto">
+            <p className="text-sm text-[#524E42] max-w-md mx-auto">
               Open the Review Studio, paste a client message, and click{' '}
               <strong>Save Local Draft</strong> to store it privately in this browser.
             </p>
@@ -150,7 +150,7 @@ export function DraftsPage() {
               title={`~/drafts/${draft.id}.json`}
               tone="white"
               rightSlot={
-                <span className="font-mono text-[10px] font-bold bg-[#FFE14D] text-[#111111] px-2 py-0.5">
+                <span className="font-mono text-[10px] font-bold bg-[#F6C8CC] text-[#1C1B16] px-2 py-0.5">
                   v{draft.version} · {draft.pack.toUpperCase()}
                 </span>
               }
@@ -165,24 +165,24 @@ export function DraftsPage() {
                     size="sm"
                   />
                 </div>
-                <p className="font-mono text-xs bg-[#FAF5E8] border-2 border-[#111111] p-3 line-clamp-3">
+                <p className="font-mono text-xs bg-[#E0E5DA] border-2 border-[#1C1B16] p-3 line-clamp-3">
                   &ldquo;{draft.scan.maskedText}&rdquo;
                 </p>
                 <div className="flex flex-wrap gap-2 font-mono text-[11px] font-bold">
-                  <span className="bg-[#5CE67D] px-2 py-0.5 border border-[#111111]">
+                  <span className="bg-[#807245] text-[#F5F7F2] px-2 py-0.5 border border-[#1C1B16]">
                     {draft.gate.confirmedCount} CONFIRMED
                   </span>
-                  <span className="bg-[#FFE14D] px-2 py-0.5 border border-[#111111]">
+                  <span className="bg-[#AF8D84] text-[#1C1B16] px-2 py-0.5 border border-[#1C1B16]">
                     {draft.gate.unclearCount} UNCLEAR
                   </span>
-                  <span className="bg-[#FF7EB6] px-2 py-0.5 border border-[#111111]">
+                  <span className="bg-[#F6C8CC] text-[#1C1B16] px-2 py-0.5 border border-[#1C1B16]">
                     {draft.gate.missingCount} MISSING
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-[#111111]">
-                <span className="font-mono text-[11px] text-[#555555]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-[#1C1B16]">
+                <span className="font-mono text-[11px] text-[#524E42]">
                   Updated {new Date(draft.updatedAt).toLocaleString()}
                 </span>
                 <div className="flex items-center gap-2">
@@ -190,7 +190,7 @@ export function DraftsPage() {
                     type="button"
                     onClick={() => handleDelete(draft.id)}
                     aria-label={`Delete ${draft.title}`}
-                    className="p-2 bg-white border-2 border-[#111111] hover:bg-[#FF7EB6] cursor-pointer"
+                    className="p-2 bg-[#F5F7F2] border-2 border-[#1C1B16] hover:bg-[#F6C8CC] cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -208,8 +208,8 @@ export function DraftsPage() {
       )}
 
       {/* Privacy reminder */}
-      <div className="brutal-border bg-[#FAF5E8] p-4 flex items-center gap-3 font-mono text-xs">
-        <ShieldCheck className="w-5 h-5 shrink-0" />
+      <div className="brutal-border bg-[#F5F7F2] p-4 flex items-center gap-3 font-mono text-xs">
+        <ShieldCheck className="w-5 h-5 shrink-0 text-[#807245]" />
         <span>
           Privacy note: Clearing your browser site data removes saved drafts. Use{' '}
           <strong>Backup JSON</strong> anytime to export a copy locally.

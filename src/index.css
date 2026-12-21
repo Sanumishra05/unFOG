@@ -7,54 +7,52 @@
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #FAF6EC;
-  --color-ink: #111111;
-  --color-terminal: #121215;
-  --color-terminal-bar: #1C1C21;
-  --color-brutal-yellow: #FFE14D;
-  --color-brutal-pink: #FF7EB6;
-  --color-brutal-blue: #67B7FF;
-  --color-brutal-green: #5CE67D;
-  --color-brutal-orange: #FF9F43;
-  --color-brutal-violet: #B892FF;
-  --color-brutal-red: #FF5C5C;
+  /* Custom Editorial 4-Color Palette */
+  --color-sage: #E0E5DA;
+  --color-sage-light: #F5F7F2;
+  --color-olive: #807245;
+  --color-clay: #AF8D84;
+  --color-blush: #F6C8CC;
+  --color-ink: #1C1B16;
+  --color-terminal: #1C1B16;
+  --color-terminal-bar: #2A2821;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAF6EC;
-    color: #111111;
+    background-color: #E0E5DA;
+    color: #1C1B16;
   }
 
-  /* Refined warm ivory paper canvas: subtle architectural grid, zero noisy dot clutter */
+  /* Refined Sage Mist (#E0E5DA) editorial paper canvas with subtle architectural grid */
   body {
     min-height: 100vh;
-    background-color: #FAF6EC;
+    background-color: #E0E5DA;
     background-image:
-      linear-gradient(to right, rgba(17, 17, 17, 0.032) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(17, 17, 17, 0.032) 1px, transparent 1px);
+      linear-gradient(to right, rgba(28, 27, 22, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 27, 22, 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
     overflow-x: hidden;
     position: relative;
   }
 
-  /* Feather-light warm print paper grain (imperceptible noise, high contrast preserved) */
+  /* Feather-light print paper grain */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 60;
-    opacity: 0.016;
+    opacity: 0.018;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   :focus-visible {
-    outline: 2.5px solid #111111;
+    outline: 2.5px solid #1C1B16;
     outline-offset: 2px;
-    box-shadow: 0 0 0 5px #FFE14D;
+    box-shadow: 0 0 0 5px #F6C8CC;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -69,31 +67,31 @@
 
 /* Neo-Brutalist Structural Tokens */
 .brutal-border {
-  border: 2.5px solid #111111;
+  border: 2.5px solid #1C1B16;
 }
 
 .brutal-border-thick {
-  border: 3px solid #111111;
+  border: 3px solid #1C1B16;
 }
 
 .brutal-shadow-sm {
-  box-shadow: 3px 3px 0px #111111;
+  box-shadow: 3px 3px 0px #1C1B16;
 }
 
 .brutal-shadow {
-  box-shadow: 5px 5px 0px #111111;
+  box-shadow: 5px 5px 0px #1C1B16;
 }
 
 .brutal-shadow-lg {
-  box-shadow: 8px 8px 0px #111111;
+  box-shadow: 8px 8px 0px #1C1B16;
 }
 
-.brutal-shadow-yellow {
-  box-shadow: 6px 6px 0px #FFE14D;
+.brutal-shadow-olive {
+  box-shadow: 6px 6px 0px #807245;
 }
 
-.brutal-shadow-pink {
-  box-shadow: 6px 6px 0px #FF7EB6;
+.brutal-shadow-blush {
+  box-shadow: 6px 6px 0px #F6C8CC;
 }
 
 .brutal-lift {
@@ -102,7 +100,7 @@
 
 .brutal-lift:hover {
   transform: translate(-2.5px, -2.5px);
-  box-shadow: 8px 8px 0px #111111;
+  box-shadow: 8px 8px 0px #1C1B16;
 }
 
 .brutal-press {
@@ -111,12 +109,12 @@
 
 .brutal-press:hover:not(:disabled) {
   transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0px #111111;
+  box-shadow: 7px 7px 0px #1C1B16;
 }
 
 .brutal-press:active:not(:disabled) {
   transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0px #111111;
+  box-shadow: 1px 1px 0px #1C1B16;
 }
 
 .brutal-press-sm {
@@ -125,70 +123,70 @@
 
 .brutal-press-sm:hover:not(:disabled) {
   transform: translate(-1.5px, -1.5px);
-  box-shadow: 4.5px 4.5px 0px #111111;
+  box-shadow: 4.5px 4.5px 0px #1C1B16;
 }
 
 .brutal-press-sm:active:not(:disabled) {
   transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px #111111;
+  box-shadow: 0px 0px 0px #1C1B16;
 }
 
-/* Signature Hazard & Blueprint Stripes */
+/* Signature Hazard & Editorial Stripes (Strictly Palette-Locked) */
 .hazard-stripe-hold {
   background-image: repeating-linear-gradient(
     -45deg,
-    #111111,
-    #111111 10px,
-    #FFE14D 10px,
-    #FFE14D 20px
+    #1C1B16,
+    #1C1B16 10px,
+    #F6C8CC 10px,
+    #F6C8CC 20px
   );
 }
 
 .hazard-stripe-go {
   background-image: repeating-linear-gradient(
     -45deg,
-    #111111,
-    #111111 10px,
-    #5CE67D 10px,
-    #5CE67D 20px
+    #1C1B16,
+    #1C1B16 10px,
+    #807245 10px,
+    #807245 20px
   );
 }
 
 .dark-cinema-grid {
-  background-color: #121215;
+  background-color: #1C1B16;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(224, 229, 218, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 229, 218, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Signature UnFOG Outlined Wordmark Typography (Optically Tuned Per Scale) */
+/* Signature UnFOG Outlined Wordmark Typography (#F6C8CC Blush "Un" + #807245 Olive "FOG") */
 .unfog-stroke-un {
-  color: #FF7EB6;
-  -webkit-text-stroke: 1.75px #111111;
+  color: #F6C8CC;
+  -webkit-text-stroke: 1.75px #1C1B16;
   paint-order: stroke fill;
-  text-shadow: 2px 2px 0px #111111;
+  text-shadow: 2px 2px 0px #1C1B16;
 }
 
 .unfog-stroke-fog {
-  color: #FFE14D;
-  -webkit-text-stroke: 1.75px #111111;
+  color: #807245;
+  -webkit-text-stroke: 1.75px #1C1B16;
   paint-order: stroke fill;
-  text-shadow: 2px 2px 0px #111111;
+  text-shadow: 2px 2px 0px #1C1B16;
 }
 
 .unfog-stroke-lg-un {
-  color: #FF7EB6;
-  -webkit-text-stroke: 3.5px #111111;
+  color: #F6C8CC;
+  -webkit-text-stroke: 3.5px #1C1B16;
   paint-order: stroke fill;
-  text-shadow: 5px 5px 0px #111111;
+  text-shadow: 5px 5px 0px #1C1B16;
 }
 
 .unfog-stroke-lg-fog {
-  color: #FFE14D;
-  -webkit-text-stroke: 4px #111111;
+  color: #807245;
+  -webkit-text-stroke: 4px #1C1B16;
   paint-order: stroke fill;
-  text-shadow: 6px 6px 0px #111111;
+  text-shadow: 6px 6px 0px #1C1B16;
 }
 
 /* Kinetic Marquee Tape */
@@ -211,7 +209,7 @@
   animation-play-state: paused;
 }
 
-/* Sharp Neo-Brutalist Skeleton Shimmer */
+/* Sharp Neo-Brutalist Skeleton Shimmer (Sage -> Blush -> Light Sage) */
 @keyframes brutal-skeleton-sweep {
   0% {
     background-position: -220% 0;
@@ -222,32 +220,32 @@
 }
 
 .brutal-skeleton {
-  background-color: #EFE9DA;
+  background-color: #E0E5DA;
   background-image: linear-gradient(
     110deg,
-    #EFE9DA 0%,
-    #EFE9DA 36%,
-    #FFE14D 47%,
-    #FFFDF7 50%,
-    #FFE14D 53%,
-    #EFE9DA 64%,
-    #EFE9DA 100%
+    #E0E5DA 0%,
+    #E0E5DA 36%,
+    #F6C8CC 47%,
+    #F5F7F2 50%,
+    #F6C8CC 53%,
+    #E0E5DA 64%,
+    #E0E5DA 100%
   );
   background-size: 220% 100%;
   animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .brutal-skeleton-dark {
-  background-color: #1D1D22;
+  background-color: #26241E;
   background-image: linear-gradient(
     110deg,
-    #1D1D22 0%,
-    #1D1D22 36%,
-    #34343D 48%,
-    #FFE14D 50%,
-    #34343D 52%,
-    #1D1D22 64%,
-    #1D1D22 100%
+    #26241E 0%,
+    #26241E 36%,
+    #807245 48%,
+    #F6C8CC 50%,
+    #807245 52%,
+    #26241E 64%,
+    #26241E 100%
   );
   background-size: 220% 100%;
   animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -271,12 +269,12 @@
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF6EC;
-  border-left: 2px solid #111111;
+  background: #E0E5DA;
+  border-left: 2px solid #1C1B16;
 }
 ::-webkit-scrollbar-thumb {
-  background: #111111;
+  background: #807245;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #333333;
+  background: #1C1B16;
 }

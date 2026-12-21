@@ -14,13 +14,13 @@ const DEFAULT_ITEMS = [
   'ONE-TAP A/B/C QUESTION PACK',
 ];
 
-export function MarqueeTape({ items = DEFAULT_ITEMS, tone = 'yellow' }: MarqueeTapeProps) {
+export function MarqueeTape({ items = DEFAULT_ITEMS, tone = 'pink' }: MarqueeTapeProps) {
   const bg =
     tone === 'black'
-      ? 'bg-[#111113] text-[#FFE14D] border-y-[3px] border-[#111111]'
-      : tone === 'pink'
-        ? 'bg-[#FF7EB6] text-[#111111] border-y-[3px] border-[#111111]'
-        : 'bg-[#FFE14D] text-[#111111] border-y-[3px] border-[#111111]';
+      ? 'bg-[#1C1B16] text-[#F6C8CC] border-y-[3px] border-[#1C1B16]'
+      : tone === 'yellow'
+        ? 'bg-[#807245] text-[#F5F7F2] border-y-[3px] border-[#1C1B16]'
+        : 'bg-[#F6C8CC] text-[#1C1B16] border-y-[3px] border-[#1C1B16]';
 
   const repeated = [...items, ...items];
 
