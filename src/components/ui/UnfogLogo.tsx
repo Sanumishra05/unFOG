@@ -4,36 +4,55 @@ interface UnfogLogoProps {
 }
 
 /**
- * Exact brand casing: UnFOG (capital U, lowercase n, capital F, O, G).
- * Heavy slanted Archivo Black display treatment matching the reference poster:
- * Pure White italic/skewed "Un" + Oversized Bright Yellow (#FFD900) "FOG" with hard black drop shadow.
+ * Exact 1:1 Reference Wordmark:
+ * - "Un": Tall condensed bold italic white (Barlow Condensed 800/900 italic)
+ * - "FOG": Massive wide geometric slanted bright yellow (Archivo Black skewed -10deg)
  */
 export function UnfogLogo({ size = 'md', className = '' }: UnfogLogoProps) {
   if (size === 'hero') {
     return (
       <span
-        className={`inline-flex items-baseline select-none leading-[0.86] -skew-x-[10deg] ${className}`}
+        className={`inline-flex items-baseline select-none leading-[0.84] ${className}`}
         aria-label="UnFOG"
       >
-        <span className="font-poster text-[4.8rem] sm:text-[6.8rem] lg:text-[8.1rem] tracking-[-0.04em] unfog-poster-un">
+        <span
+          className="font-cinema italic font-black text-[5.9rem] sm:text-[7.9rem] lg:text-[9.2rem] xl:text-[9.8rem] tracking-[-0.035em] text-[#FFFFFF] pr-1.5"
+          style={{
+            WebkitTextStroke: '2px #0B0B0B',
+            paintOrder: 'stroke fill',
+            textShadow: '6px 6px 0px #0B0B0B',
+          }}
+        >
           Un
         </span>
-        <span className="font-poster text-[4.8rem] sm:text-[6.8rem] lg:text-[8.1rem] tracking-[-0.03em] unfog-poster-fog">
+        <span
+          className="font-poster inline-block -skew-x-[11deg] scale-x-[1.04] origin-bottom-left text-[5.55rem] sm:text-[7.4rem] lg:text-[8.65rem] xl:text-[9.2rem] tracking-[-0.035em] text-[#FFD400]"
+          style={{
+            WebkitTextStroke: '2.5px #0B0B0B',
+            paintOrder: 'stroke fill',
+            textShadow: '7px 7px 0px #0B0B0B',
+          }}
+        >
           FOG
         </span>
       </span>
     );
   }
 
-  const sizing = size === 'sm' ? 'text-[1.55rem]' : 'text-[2.1rem]';
+  const unCls = size === 'sm' ? 'text-[1.88rem]' : 'text-[2.35rem]';
+  const fogCls = size === 'sm' ? 'text-[1.76rem]' : 'text-[2.2rem]';
 
   return (
     <span
-      className={`inline-flex items-baseline select-none leading-none -skew-x-[10deg] ${className}`}
+      className={`inline-flex items-baseline select-none leading-none ${className}`}
       aria-label="UnFOG"
     >
-      <span className={`font-poster ${sizing} tracking-[-0.03em] unfog-nav-un`}>Un</span>
-      <span className={`font-poster ${sizing} tracking-[-0.02em] unfog-nav-fog`}>FOG</span>
+      <span className={`font-cinema italic font-black ${unCls} tracking-[-0.025em] text-[#FFFFFF] pr-[2px]`}>
+        Un
+      </span>
+      <span className={`font-poster inline-block -skew-x-[11deg] scale-x-[1.03] origin-bottom-left ${fogCls} tracking-[-0.03em] text-[#FFD400]`}>
+        FOG
+      </span>
     </span>
   );
 }
