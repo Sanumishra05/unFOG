@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Database,
   FlaskConical,
+  Sparkles,
   WifiOff,
   Zap,
 } from 'lucide-react';
@@ -55,47 +56,26 @@ export function LandingPage() {
 
   return (
     <section className="relative flex-1 flex flex-col justify-between overflow-hidden bg-[#0B0B0B] min-h-[calc(100vh-146px)]">
-      {/* LAYER 0: Monochrome Cratered Full Moon & Jagged Alpine Mountain Range */}
+      {/* EXACT SUPPLIED BACKGROUND ASSET (Moon + Foggy Alpine Mountain Peak + Diagonal Yellow Slash) */}
       <div
-        className="absolute inset-0 bg-cover bg-[position:center_bottom] bg-no-repeat opacity-95 pointer-events-none select-none"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none select-none"
         style={{ backgroundImage: 'url(/hero-backdrop.jpg)' }}
         aria-hidden="true"
       />
 
-      {/* Restrained Atmospheric Vignette + Subtle Mountain Fog (Preserves Moon & Peaks!) */}
+      {/* Ultra-light left-edge legibility vignette ONLY — keeps moon, mountains & yellow slash 100% vivid */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(96deg, rgba(11,11,11,0.72) 0%, rgba(11,11,11,0.34) 44%, rgba(11,11,11,0.12) 100%)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-        style={{
-          background: 'linear-gradient(to top, rgba(11,11,11,0.78) 0%, rgba(11,11,11,0) 100%)',
+            'linear-gradient(92deg, rgba(11,11,11,0.42) 0%, rgba(11,11,11,0.14) 42%, rgba(11,11,11,0) 70%)',
         }}
         aria-hidden="true"
       />
 
-      {/* LAYER 1: Massive Saturated Yellow (#FFD900) Diagonal Geometric Shape (Upper-Right -> Lower-Right) */}
-      <div
-        className="hidden lg:block absolute inset-y-0 right-0 w-[43%] bg-[#FFD900] pointer-events-none"
-        style={{
-          clipPath: 'polygon(38% 0%, 100% 0%, 100% 100%, 6% 100%)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="lg:hidden absolute top-0 right-0 w-40 h-40 bg-[#FFD900] pointer-events-none"
-        style={{ clipPath: 'polygon(100% 0%, 0% 0%, 100% 100%)' }}
-        aria-hidden="true"
-      />
-
-      {/* MAIN COVER STAGE WITH 4 VIEWFINDER CORNER BRACKETS */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 py-7 sm:py-9 flex-1 flex flex-col justify-between gap-8">
-        {/* Corner Registration Crop Marks */}
+      {/* MAIN COVER STAGE CONTAINER WITH 4 CORNER VIEWFINDER BRACKETS */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 py-7 sm:py-9 flex-1 flex flex-col justify-between gap-7">
+        {/* 4 Viewfinder Corner Brackets matching reference screenshot */}
         <div
           className="pointer-events-none hidden sm:block absolute top-5 left-5 w-5 h-5 border-t-2 border-l-2 border-[#FFFFFF]/85"
           aria-hidden="true"
@@ -109,74 +89,63 @@ export function LandingPage() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none hidden sm:block absolute bottom-24 right-5 w-5 h-5 border-b-2 border-r-2 border-[#0B0B0B]"
+          className="pointer-events-none hidden sm:block absolute bottom-24 right-5 w-5 h-5 border-b-2 border-r-2 border-[#FFFFFF]/80"
           aria-hidden="true"
         />
 
-        {/* TWO-COLUMN EDITORIAL HERO COMPOSITION */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center my-auto pt-1">
+        {/* TWO-COLUMN HERO COMPOSITION (EXACT REFERENCE PROPORTIONS) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center my-auto pt-2">
           {/* LEFT COLUMN */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: EASE }}
-            className="lg:col-span-6 space-y-4 sm:space-y-5"
+            className="lg:col-span-6 space-y-5"
           >
-            {/* Top Technical Metadata */}
-            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-widest leading-relaxed space-y-0.5">
-              <div className="text-[#FFD900] font-bold">FIG. 01 // BRIEFREADY</div>
-              <div className="text-[#F5EBDD]">DETERMINISTIC RECEIPT VERIFIER</div>
+            {/* Eyebrow Metadata (Exact Reference Placement & Style) */}
+            <div className="font-mono text-xs sm:text-[13px] leading-snug space-y-0.5 pl-1">
+              <div className="text-[#F59E0B] font-semibold tracking-wide">
+                Fig. 01 / Brief-Ready
+              </div>
+              <div className="text-[#E5E5E5] tracking-wide">Deterministic Receipt Verifier</div>
             </div>
 
-            {/* Dual Neo-Brutalist Eyebrow Labels (Yellow + Electric Green) */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-block bg-[#FFD900] text-[#0B0B0B] font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 border-2 border-[#0B0B0B] shadow-[3px_3px_0_#000000]">
-                NO RECEIPT, NO FACT.
-              </span>
-              <span className="inline-block bg-[#20E879] text-[#0B0B0B] font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 border-2 border-[#0B0B0B] shadow-[3px_3px_0_#000000]">
-                THE BRIEFREADY CHALLENGE
-              </span>
-            </div>
-
-            {/* Monumental UnFOG Wordmark */}
+            {/* Oversized Slanted White "Un" + Bright Yellow "FOG" Wordmark */}
             <div className="pt-0.5">
-              <h1 className="sr-only">UnFOG — Foggy Request In. Clear Brief Out.</h1>
+              <h1 className="sr-only">UnFOG — From Fuzzy Requests to Confirmed Briefs.</h1>
               <UnfogLogo size="hero" />
             </div>
 
-            {/* Heavy Italic Condensed Slogan: Line 1 White + Line 2 on Yellow Block with Hard Shadow */}
-            <div className="space-y-1.5">
-              <p className="font-cinema italic font-black uppercase text-3xl sm:text-[2.45rem] leading-[0.95] tracking-tight text-[#FFFFFF] drop-shadow-[3px_3px_0_#000000]">
-                FOGGY REQUEST IN.
+            {/* Slanted Solid Yellow Ribbon Headline (Exact Reference Copy & Tilt) */}
+            <div className="inline-block -rotate-[1.6deg] bg-[#FFD900] border-2 border-[#0B0B0B] shadow-[6px_6px_0_#000000] px-4 sm:px-5 py-2.5">
+              <p className="font-poster uppercase text-xl sm:text-[1.75rem] leading-[1.08] tracking-[-0.01em] text-[#0B0B0B] -skew-x-[6deg]">
+                FROM FUZZY REQUESTS
+                <br />
+                TO CONFIRMED BRIEFS.
               </p>
-              <div className="inline-block -rotate-[1.2deg] bg-[#FFD900] border-2 border-[#0B0B0B] shadow-[6px_6px_0_#000000] px-4 py-1.5">
-                <span className="font-cinema italic font-black uppercase text-3xl sm:text-[2.45rem] leading-none tracking-tight text-[#0B0B0B]">
-                  CLEAR BRIEF OUT.
-                </span>
-              </div>
             </div>
 
-            {/* Product Description with Inline Yellow Highlight */}
-            <p className="text-sm sm:text-[15.5px] text-[#F5EBDD] leading-[1.65] max-w-[515px] drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]">
+            {/* Description Copy with Inline Yellow "To be confirmed" Highlight */}
+            <p className="text-sm sm:text-[15.5px] text-[#F5EBDD] leading-[1.6] max-w-[490px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
               A project-brief reviewer that quotes the client verbatim, flags foggy English &amp;
               Hinglish phrasing, verifies every fact with deterministic code, and keeps every
               unknown marked{' '}
-              <span className="inline-block font-mono text-xs sm:text-[13px] font-bold bg-[#FFD900] text-[#0B0B0B] px-1.5 py-0.5 border border-[#0B0B0B] whitespace-nowrap">
+              <span className="inline-block font-mono text-xs sm:text-[13px] font-bold bg-[#FFD900] text-[#0B0B0B] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
                 &ldquo;To be confirmed&rdquo;
               </span>
               .
             </p>
 
-            {/* Primary (Yellow) & Secondary (Black w/ White Text + Flask Icon) CTAs */}
+            {/* Primary (Yellow) + Secondary (Crisp White w/ Flask Icon) Buttons — Exact Reference Match */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link to="/app">
-                <BrutalButton variant="yellow" size="lg">
+                <BrutalButton variant="yellow" size="lg" className="rounded-[2px]">
                   OPEN REVIEW STUDIO
                   <ArrowRight className="w-4 h-4" />
                 </BrutalButton>
               </Link>
               <Link to="/benchmarks">
-                <BrutalButton variant="black" size="lg">
+                <BrutalButton variant="white" size="lg" className="rounded-[2px]">
                   <FlaskConical className="w-4 h-4" />
                   RUN 30-TEST BENCH
                 </BrutalButton>
@@ -184,16 +153,44 @@ export function LandingPage() {
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN — LARGE RECTANGULAR TERMINAL INTERFACE */}
+          {/* RIGHT COLUMN — LARGE DARK TERMINAL FLOATING OVER THE YELLOW SLASH */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, delay: 0.05, ease: EASE }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 space-y-2.5"
           >
-            <div className="bg-[#0B0B0B] border-[2.5px] border-[#FFFFFF] rounded-none shadow-[12px_12px_0_#000000] overflow-hidden">
+            {/* Subtle Unobtrusive Sample Switcher Above Terminal (Keeps Terminal Chrome 100% Pure to Reference) */}
+            <div
+              className="flex flex-wrap items-center justify-end gap-1.5"
+              role="tablist"
+              aria-label="Preview sample requests"
+            >
+              {SAMPLE_PRESETS.slice(0, 3).map((preset, idx) => {
+                const active = heroPresetIdx === idx;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleSwitchHeroPreset(idx)}
+                    className={`font-mono text-[10.5px] font-bold px-2.5 py-1 border-2 border-[#0B0B0B] cursor-pointer transition-all ${
+                      active
+                        ? 'bg-[#0B0B0B] text-[#FFD900] shadow-[2px_2px_0_#000000]'
+                        : 'bg-[#171717]/90 text-[#F5EBDD] hover:bg-[#0B0B0B]'
+                    }`}
+                  >
+                    {idx === 0 ? 'Bakery (EN)' : idx === 1 ? 'Hinglish + PII' : 'Studio App'}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Reference-Exact Dark Terminal Card */}
+            <div className="bg-[#0E0E10] border-[2.5px] border-[#FFFFFF] rounded-[8px] shadow-[12px_12px_0_rgba(0,0,0,0.92)] overflow-hidden">
               {/* Terminal Header */}
-              <div className="bg-[#171717] px-4 py-3 border-b-2 border-[#2B2B2B] flex items-center justify-between gap-2">
+              <div className="bg-[#171717] px-4 py-3 border-b border-[#2B2B2B] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                     <span className="w-3 h-3 rounded-full bg-[#F04F8D]" />
@@ -204,45 +201,13 @@ export function LandingPage() {
                     braket@unfog:~ review
                   </span>
                 </div>
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 bg-[#20E879] text-[#0B0B0B] shrink-0">
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-[2px] bg-[#20E879] text-[#0B0B0B] shrink-0">
                   {heroScanning ? 'SCANNING...' : 'VERIFIED LIVE'}
                 </span>
               </div>
 
-              {/* Preview Sample Switcher Strip (Connects Directly to Deterministic Engine) */}
-              <div
-                className="bg-[#111111] px-4 py-2 border-b border-[#262626] flex flex-wrap items-center justify-between gap-2"
-                role="tablist"
-                aria-label="Preview sample requests"
-              >
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#F5EBDD]/65">
-                  Preview ({heroPreset.sourceChannel}):
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {SAMPLE_PRESETS.slice(0, 3).map((preset, idx) => {
-                    const active = heroPresetIdx === idx;
-                    return (
-                      <button
-                        key={preset.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => handleSwitchHeroPreset(idx)}
-                        className={`font-mono text-[10.5px] font-bold px-2 py-0.5 border cursor-pointer transition-colors ${
-                          active
-                            ? 'bg-[#FFD900] text-[#0B0B0B] border-[#FFD900]'
-                            : 'bg-[#171717] text-[#F5EBDD] border-[#333333] hover:border-[#FFD900]'
-                        }`}
-                      >
-                        {idx === 0 ? 'Bakery (EN)' : idx === 1 ? 'Hinglish + PII' : 'Studio App'}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Terminal Content */}
-              <div className="p-5 sm:p-6 font-mono text-xs sm:text-[13px] text-[#FFFFFF] space-y-5 min-h-[308px] flex flex-col justify-between">
+              {/* Terminal Body */}
+              <div className="p-5 sm:p-6 font-mono text-xs sm:text-[13.5px] text-[#FFFFFF] space-y-5 min-h-[296px] flex flex-col justify-between">
                 {heroScanning ? (
                   <div className="space-y-4 py-1" role="status" aria-label="Running preview scan">
                     <div className="text-[#20E879] font-bold">
@@ -262,7 +227,7 @@ export function LandingPage() {
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[#20E879] font-bold">&gt; cat request.txt</span>
                         {livePreview.scan.redactions.length > 0 ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 bg-[#F04F8D]/20 text-[#F04F8D] border border-[#F04F8D]">
+                          <span className="text-[10px] font-bold px-2 py-0.5 bg-[#F04F8D]/20 text-[#F04F8D] border border-[#F04F8D] rounded-[2px]">
                             {livePreview.scan.redactions.length} PII MASKED
                           </span>
                         ) : null}
@@ -315,11 +280,11 @@ export function LandingPage() {
                       </div>
                     </div>
 
-                    {/* Bottom Gate & Open in Studio CTA */}
+                    {/* Terminal Bottom Bar: Gate Pill + Blinking Green Cursor + Open in Studio Button */}
                     <div className="pt-4 border-t border-[#262626] flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5">
                         <span
-                          className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase px-3 py-1.5 border-2 border-[#0B0B0B] ${
+                          className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase px-3 py-1.5 rounded-[3px] border border-[#0B0B0B] ${
                             livePreview.gate.status === 'GO'
                               ? 'bg-[#20E879] text-[#0B0B0B]'
                               : 'bg-[#F04F8D] text-[#0B0B0B]'
@@ -338,7 +303,7 @@ export function LandingPage() {
 
                       <Link
                         to={`/app?preset=${heroPreset.id}`}
-                        className="inline-flex items-center gap-1.5 bg-[#FFD900] text-[#0B0B0B] hover:bg-[#FFFFFF] font-mono text-xs font-bold px-4 py-2 border-2 border-[#0B0B0B] transition-colors"
+                        className="inline-flex items-center gap-1.5 bg-[#FFD900] text-[#0B0B0B] hover:bg-[#FFFFFF] font-mono text-xs font-bold px-4 py-2 rounded-[3px] border border-[#0B0B0B] transition-colors"
                       >
                         Open in Studio
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -351,16 +316,17 @@ export function LandingPage() {
           </motion.div>
         </div>
 
-        {/* 7. WIDE WARM IVORY TEAM SIGNATURE STRIP (#F5EBDD) */}
-        <div className="bg-[#F5EBDD] text-[#0B0B0B] border-[3px] border-[#0B0B0B] shadow-[6px_6px_0_#000000] px-5 sm:px-6 py-3.5">
+        {/* BOTTOM WARM IVORY TEAM SIGNATURE STRIP (EXACT REFERENCE MATCH) */}
+        <div className="bg-[#F5EBDD] text-[#0B0B0B] border-[2.5px] border-[#0B0B0B] rounded-[4px] shadow-[6px_6px_0_#000000] px-5 sm:px-6 py-3">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4">
               <span className="font-poster -skew-x-[10deg] text-xl sm:text-2xl tracking-tight leading-none text-[#0B0B0B]">
                 TEAM BRaKeT
               </span>
-              <span className="hidden md:inline-block w-[2px] h-6 bg-[#0B0B0B]/30" aria-hidden="true" />
-              <span className="inline-flex items-center font-mono text-xs font-bold bg-[#FFD900] text-[#0B0B0B] border-2 border-[#0B0B0B] px-3 py-1">
-                &lt; messy request | clear brief &gt;
+              <span className="hidden md:inline-block w-[1.5px] h-6 bg-[#0B0B0B]/30" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold bg-[#FFD900] text-[#0B0B0B] border-[1.5px] border-[#0B0B0B] rounded-[3px] px-3 py-1">
+                <Sparkles className="w-3.5 h-3.5" />
+                messy request | clear brief
               </span>
             </div>
 
