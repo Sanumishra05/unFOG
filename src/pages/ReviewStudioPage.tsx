@@ -49,6 +49,7 @@ import { computeGoHoldGate, findExactReceiptSpan } from '@/engine/verifier';
 import { HighlightedRequest } from '@/components/studio/HighlightedRequest';
 import { GateBadge, LabelBadge, SourceBadge } from '@/components/ui/Badges';
 import { BrutalButton } from '@/components/ui/BrutalButton';
+import { StudioReviewSkeleton } from '@/components/ui/BrutalSkeleton';
 import { TerminalWindow } from '@/components/ui/TerminalWindow';
 
 type StudioTab = 'findings' | 'brief' | 'questions' | 'reply' | 'audit';
@@ -74,6 +75,7 @@ export function ReviewStudioPage() {
     reviewBriefDeterministic(SAMPLE_PRESETS[0].text, { pack: 'website', piiMaskEnabled: true })
   );
   const [isRunning, setIsRunning] = useState(false);
+  const [loadingStage, setLoadingStage] = useState(0);
 
   const [activeTab, setActiveTab] = useState<StudioTab>('findings');
   const [findingFilter, setFindingFilter] = useState<FindingFilter>('ALL');
@@ -180,6 +182,24 @@ export function ReviewStudioPage() {
     }));
   };
 
+  const runStagedSkeleton = async <T,>(work: () => Promise<T>, minStageMs = 115): Promise<T> => {
+    setIsRunning(true);
+    setLoadingStage(0);
+    const delay = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+    try {
+      await delay(minStageMs);
+      setLoadingStage(1);
+      const [result] = await Promise.all([work(), delay(minStageMs)]);
+      setLoadingStage(2);
+      await delay(minStageMs);
+      setLoadingStage(3);
+      await delay(minStageMs);
+      return result;
+    } finally {
+      setIsRunning(false);
+    }
+  };
+
   const handleRunReview = async (injectHallucinations = false) => {
     const trimmed = inputText.trim();
     if (trimmed.length < 4) {
@@ -187,49 +207,53 @@ export function ReviewStudioPage() {
       return;
     }
 
-    setIsRunning(true);
-    try {
-      const result = await reviewBrief(trimmed, {
+    const result = await runStagedSkeleton(() =>
+      reviewBrief(trimmed, {
         pack,
         piiMaskEnabled,
         preferAi: injectHallucinations ? false : preferAi,
         extraCandidates: injectHallucinations ? buildHallucinationTestCandidates() : undefined,
-      });
-      setReview(result);
-      setQTone(result.hinglishMode ? 'hinglish' : 'en');
-      setActiveItemId(null);
-      setEditingItemId(null);
-      if (injectHallucinations) {
-        setActiveTab('audit');
-        notify(
-          'Injected 2 fabricated AI claims — Receipt Verifier caught and demoted both to MISSING!'
-        );
-      } else {
-        setActiveTab('findings');
-        notify(
-          `Reviewed in ${result.processingMs}ms · Gate: ${result.gate.status}${
-            result.scan.redactions.length > 0
-              ? ` · ${result.scan.redactions.length} PII masked`
-              : ''
-          }`
-        );
-      }
-    } finally {
-      setIsRunning(false);
+      })
+    );
+
+    setReview(result);
+    setQTone(result.hinglishMode ? 'hinglish' : 'en');
+    setActiveItemId(null);
+    setEditingItemId(null);
+    if (injectHallucinations) {
+      setActiveTab('audit');
+      notify(
+        'Injected 2 fabricated AI claims — Receipt Verifier caught and demoted both to MISSING!'
+      );
+    } else {
+      setActiveTab('findings');
+      notify(
+        `Reviewed in ${result.processingMs}ms · Gate: ${result.gate.status}${
+          result.scan.redactions.length > 0
+            ? ` · ${result.scan.redactions.length} PII masked`
+            : ''
+        }`
+      );
     }
   };
 
-  const handleLoadPreset = (presetId: string) => {
+  const handleLoadPreset = async (presetId: string) => {
     const preset = SAMPLE_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
     setInputText(preset.text);
     setPack(preset.pack);
     setActivePresetId(preset.id);
     setReplyInput('');
-    const result = reviewBriefDeterministic(preset.text, {
-      pack: preset.pack,
-      piiMaskEnabled,
-    });
+
+    const result = await runStagedSkeleton(
+      async () =>
+        reviewBriefDeterministic(preset.text, {
+          pack: preset.pack,
+          piiMaskEnabled,
+        }),
+      90
+    );
+
     setReview(result);
     setQTone(result.hinglishMode ? 'hinglish' : 'en');
     setActiveItemId(null);
@@ -598,6 +622,11 @@ export function ReviewStudioPage() {
         </div>
       </TerminalWindow>
 
+      {/* SHOW CINEMATIC STAGED SKELETON WHILE PIPELINE RUNS, ELSE LIVE WORKBENCH */}
+      {isRunning ? (
+        <StudioReviewSkeleton activeStage={loadingStage} />
+      ) : (
+        <>
       {/* 7-STEP PIPELINE PROGRESS BAR (Direct from Slide 5) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 font-mono text-[11px]">
         {[
@@ -643,12 +672,18 @@ export function ReviewStudioPage() {
         ))}
       </div>
 
-      {/* GO / HOLD READINESS GATE BANNER */}
+      {/* GO / HOLD READINESS GATE BANNER (WITH ARCHITECTURAL HAZARD STRIPE) */}
       <div
-        className={`brutal-border-thick brutal-shadow p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
+        className={`brutal-border-thick brutal-shadow overflow-hidden ${
           review.gate.status === 'GO' ? 'bg-[#5CE67D]' : 'bg-[#FFF0F6]'
         }`}
       >
+        <div
+          className={`h-2.5 border-b-2 border-[#111111] ${
+            review.gate.status === 'GO' ? 'hazard-stripe-go' : 'hazard-stripe-hold'
+          }`}
+        />
+        <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2.5">
             <GateBadge
@@ -683,6 +718,7 @@ export function ReviewStudioPage() {
             <div className="text-xl font-bold leading-none">{review.gate.missingCount}</div>
             <div className="text-[10px] font-bold uppercase mt-1">Missing</div>
           </div>
+        </div>
         </div>
       </div>
 
@@ -1688,6 +1724,8 @@ export function ReviewStudioPage() {
           </div>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

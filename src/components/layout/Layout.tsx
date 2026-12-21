@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, ShieldCheck, X } from 'lucide-react';
 import { loadDrafts } from '@/engine/storage';
+import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { UnfogLogo } from '@/components/ui/UnfogLogo';
 
 const NAV_LINKS = [
@@ -35,6 +36,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <ScrollProgressBar />
       {/* Top Privacy & Principle Strip */}
       <div className="bg-[#111111] text-[#FAF5E8] border-b-2 border-[#111111] py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-wide">

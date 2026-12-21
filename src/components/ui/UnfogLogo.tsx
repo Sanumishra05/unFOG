@@ -14,10 +14,10 @@ export function UnfogLogo({ size = 'md', className = '' }: UnfogLogoProps) {
         className={`inline-flex items-baseline select-none leading-none tracking-tight ${className}`}
         aria-label="UnFOG"
       >
-        <span className="font-editorial italic font-bold text-[4.5rem] sm:text-[6.2rem] lg:text-[7.5rem] unfog-stroke-lg-un pr-1">
+        <span className="font-editorial italic font-bold text-[5rem] sm:text-[6.8rem] lg:text-[8.2rem] unfog-stroke-lg-un pr-1">
           Un
         </span>
-        <span className="font-display font-bold text-[4rem] sm:text-[5.5rem] lg:text-[6.8rem] tracking-[-0.04em] unfog-stroke-lg-fog">
+        <span className="font-cinema font-extrabold text-[4.2rem] sm:text-[5.8rem] lg:text-[7rem] tracking-[-0.05em] unfog-stroke-lg-fog">
           FOG
         </span>
       </span>

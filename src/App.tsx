@@ -1,15 +1,29 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { BrutalButton } from '@/components/ui/BrutalButton';
+import { RoutePageSkeleton } from '@/components/ui/BrutalSkeleton';
 import { TerminalWindow } from '@/components/ui/TerminalWindow';
-import { AboutPage } from '@/pages/AboutPage';
-import { BenchmarksPage } from '@/pages/BenchmarksPage';
-import { DraftsPage } from '@/pages/DraftsPage';
-import { HowItWorksPage } from '@/pages/HowItWorksPage';
 import { LandingPage } from '@/pages/LandingPage';
-import { ReviewStudioPage } from '@/pages/ReviewStudioPage';
+
+// Code-split secondary routes with crisp Neo-Brutalist Suspense Skeletons
+const ReviewStudioPage = lazy(() =>
+  import('@/pages/ReviewStudioPage').then((m) => ({ default: m.ReviewStudioPage }))
+);
+const HowItWorksPage = lazy(() =>
+  import('@/pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage }))
+);
+const BenchmarksPage = lazy(() =>
+  import('@/pages/BenchmarksPage').then((m) => ({ default: m.BenchmarksPage }))
+);
+const DraftsPage = lazy(() =>
+  import('@/pages/DraftsPage').then((m) => ({ default: m.DraftsPage }))
+);
+const AboutPage = lazy(() =>
+  import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/': {
@@ -72,7 +86,7 @@ function NotFoundPage() {
         <div className="font-mono text-xs font-bold uppercase bg-[#111111] text-[#FFE14D] inline-block px-2.5 py-1">
           ERROR 404 // NO RECEIPT FOR THIS ROUTE
         </div>
-        <h1 className="font-display font-bold text-4xl">Page not found.</h1>
+        <h1 className="font-cinema font-extrabold text-4xl">Page not found.</h1>
         <p className="text-sm sm:text-base font-medium">
           We refuse to invent a page that does not exist. Jump back to the Review Studio or Home.
         </p>
@@ -94,20 +108,39 @@ function NotFoundPage() {
   );
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Suspense fallback={<RoutePageSkeleton />}>
+          <Routes location={location}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/app" element={<ReviewStudioPage />} />
+            <Route path="/how-it-works" element={<HowItWorksPage />} />
+            <Route path="/benchmarks" element={<BenchmarksPage />} />
+            <Route path="/drafts" element={<DraftsPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
 export function App() {
   return (
     <BrowserRouter>
       <RouteEffects />
       <Layout>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/app" element={<ReviewStudioPage />} />
-          <Route path="/how-it-works" element={<HowItWorksPage />} />
-          <Route path="/benchmarks" element={<BenchmarksPage />} />
-          <Route path="/drafts" element={<DraftsPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <AnimatedRoutes />
       </Layout>
     </BrowserRouter>
   );

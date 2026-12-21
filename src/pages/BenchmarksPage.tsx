@@ -6,6 +6,7 @@ import { reviewBriefDeterministic } from '@/engine/pipeline';
 import { findExactReceiptSpan } from '@/engine/verifier';
 import { GateBadge } from '@/components/ui/Badges';
 import { BrutalButton } from '@/components/ui/BrutalButton';
+import { BenchmarkTableSkeleton } from '@/components/ui/BrutalSkeleton';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { TerminalWindow } from '@/components/ui/TerminalWindow';
 
@@ -68,7 +69,16 @@ function executeCorpus(): BenchmarkRowResult[] {
 
 export function BenchmarksPage() {
   const [runCounter, setRunCounter] = useState(1);
+  const [isRerunning, setIsRerunning] = useState(false);
   const [catFilter, setCatFilter] = useState<'all' | BenchmarkCase['category']>('all');
+
+  const handleRerun = () => {
+    setIsRerunning(true);
+    window.setTimeout(() => {
+      setRunCounter((c) => c + 1);
+      setIsRerunning(false);
+    }, 420);
+  };
 
   const results = useMemo(() => {
     void runCounter;
@@ -109,12 +119,16 @@ export function BenchmarksPage() {
           </p>
         </div>
 
-        <BrutalButton variant="yellow" size="md" onClick={() => setRunCounter((c) => c + 1)}>
+        <BrutalButton variant="yellow" size="md" onClick={handleRerun} disabled={isRerunning}>
           <Play className="w-4 h-4" />
-          Re-Run 30 Tests Live
+          {isRerunning ? 'Running 30 Tests...' : 'Re-Run 30 Tests Live'}
         </BrutalButton>
       </div>
 
+      {isRerunning ? (
+        <BenchmarkTableSkeleton />
+      ) : (
+        <>
       {/* Live Computed Metric Blocks (Slide 10 style) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <TerminalWindow title="> trust" tone="yellow" bodyClassName="p-5">
@@ -265,6 +279,8 @@ export function BenchmarksPage() {
           </tbody>
         </table>
       </div>
+        </>
+      )}
     </div>
   );
 }
