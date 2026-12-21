@@ -73,13 +73,13 @@ export function AboutPage() {
               TEAM NAME
             </span>
             <h1 className="font-cinema font-black text-6xl text-[#F5F7F2] tracking-tight leading-none">
-              BraKet
+              ⟨Bra|Ket⟩
             </h1>
             <p className="font-mono text-sm font-bold text-[#AF8D84]">
-              &lt;messy request | clear brief&gt;
+              ⟨messy request | clear brief⟩
             </p>
             <p className="text-sm text-[#E0E5DA]/90 leading-relaxed">
-              From Dirac bra-ket notation, written <code>&lt;a|b&gt;</code>: the link between two
+              From Dirac bra-ket notation, written <code>⟨a|b⟩</code>: the link between two
               states. A vague client phrase sits in superposition across dozens of possible
               meanings — UnFOG collapses it into one confirmed decision.
             </p>

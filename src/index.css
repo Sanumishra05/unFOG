@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-poster: "Archivo Black", "Barlow Condensed", system-ui, sans-serif;
-  --font-cinema: "Barlow Condensed", "Space Grotesk", system-ui, sans-serif;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-editorial: "Instrument Serif", Georgia, serif;
-  --font-sans: "Space Grotesk", "DM Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-un: "Anton", "Barlow Condensed", Impact, sans-serif;
+  --font-fog: "Russo One", "Montserrat", system-ui, sans-serif;
+  --font-banner: "Montserrat", "Inter", system-ui, sans-serif;
+  --font-poster: "Russo One", "Montserrat", system-ui, sans-serif;
+  --font-cinema: "Barlow Condensed", "Anton", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Exact 7-Color Reference Palette */
   --color-obsidian: #0B0B0B;
@@ -51,7 +53,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -114,23 +119,19 @@
 
 /* Signature Hazard Stripes */
 .hazard-stripe-hold {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #0B0B0B,
-    #0B0B0B 10px,
-    #F04F8D 10px,
-    #F04F8D 20px
-  );
+  background-image: repeating-linear-gradient(-45deg,
+      #0B0B0B,
+      #0B0B0B 10px,
+      #F04F8D 10px,
+      #F04F8D 20px);
 }
 
 .hazard-stripe-go {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #0B0B0B,
-    #0B0B0B 10px,
-    #20E879 10px,
-    #20E879 20px
-  );
+  background-image: repeating-linear-gradient(-45deg,
+      #0B0B0B,
+      #0B0B0B 10px,
+      #20E879 10px,
+      #20E879 20px);
 }
 
 /* Reference Wordmark Styling (Chunky Archivo Black Slanted White "Un" + Bright Yellow #FFD900 "FOG") */
@@ -161,6 +162,7 @@
   0% {
     background-position: -220% 0;
   }
+
   100% {
     background-position: 220% 0;
   }
@@ -168,41 +170,41 @@
 
 .brutal-skeleton {
   background-color: #171717;
-  background-image: linear-gradient(
-    110deg,
-    #171717 0%,
-    #171717 36%,
-    #2C2C2C 46%,
-    #FFD900 50%,
-    #2C2C2C 54%,
-    #171717 64%,
-    #171717 100%
-  );
+  background-image: linear-gradient(110deg,
+      #171717 0%,
+      #171717 36%,
+      #2C2C2C 46%,
+      #FFD900 50%,
+      #2C2C2C 54%,
+      #171717 64%,
+      #171717 100%);
   background-size: 220% 100%;
   animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .brutal-skeleton-dark {
   background-color: #171717;
-  background-image: linear-gradient(
-    110deg,
-    #171717 0%,
-    #171717 36%,
-    #2A2A2A 46%,
-    #FFD900 50%,
-    #2A2A2A 54%,
-    #171717 64%,
-    #171717 100%
-  );
+  background-image: linear-gradient(110deg,
+      #171717 0%,
+      #171717 36%,
+      #2A2A2A 46%,
+      #FFD900 50%,
+      #2A2A2A 54%,
+      #171717 64%,
+      #171717 100%);
   background-size: 220% 100%;
   animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes terminal-blink {
-  0%, 49% {
+
+  0%,
+  49% {
     opacity: 1;
   }
-  50%, 100% {
+
+  50%,
+  100% {
     opacity: 0;
   }
 }
@@ -215,13 +217,16 @@
   width: 10px;
   height: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: #0B0B0B;
   border-left: 1px solid #262626;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #FFD900;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #FFFFFF;
 }

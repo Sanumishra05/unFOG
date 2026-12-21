@@ -30,10 +30,10 @@ export function LandingPage() {
         aria-hidden="true"
       />
 
-      {/* POSTER FRAME CONTAINER */}
-      <div className="relative z-10 max-w-[1380px] w-full mx-auto px-6 sm:px-10 pt-4 pb-4 sm:pt-5 sm:pb-5 flex-1 flex flex-col justify-between gap-4">
+      {/* POSTER FRAME CONTAINER — Full Wide Frame Matching Reference Margins */}
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-7 pt-4 pb-3.5 flex-1 flex flex-col justify-between gap-3">
         {/* MAIN HERO STAGE WITH 4 VIEWFINDER CORNER BRACKETS */}
-        <div className="relative flex-1 flex items-center px-2 sm:px-5 py-2">
+        <div className="relative flex-1 flex items-center px-3 sm:px-6 py-2">
           {/* Top-Left White Corner Bracket */}
           <div
             className="pointer-events-none hidden sm:block absolute top-1 left-0 w-6 h-6 border-t-2 border-l-2 border-[#ECECEC]"
@@ -55,26 +55,26 @@ export function LandingPage() {
             aria-hidden="true"
           />
 
-          {/* TWO-COLUMN DITTO REFERENCE GRID */}
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-7 items-center">
+          {/* TWO-COLUMN DITTO REFERENCE GRID — Top-Aligned Terminal Against UnFOG Cap-Line */}
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
             {/* LEFT COLUMN */}
-            <div className="lg:col-span-6 space-y-3 sm:space-y-3.5">
-              {/* Eyebrow Lines (Exact Text & Casing: Fig. 01 / Brief-Ready) */}
-              <div className="font-mono text-xs sm:text-[13.5px] leading-[1.35] pl-1">
-                <div className="text-[#E59524] font-semibold">Fig. 01 / Brief-Ready</div>
-                <div className="text-[#D8D8DE]">Deterministic Receipt Verifier</div>
+            <div className="lg:col-span-6 flex flex-col items-start">
+              {/* Eyebrow Lines (Exact Text & Placement Inside Top-Left Bracket) */}
+              <div className="font-mono text-[12.5px] sm:text-[13.5px] leading-[1.35] pl-1 mb-2">
+                <div className="text-[#F09A24] font-semibold">Fig. 01 / Brief-Ready</div>
+                <div className="text-[#D4D4DC]">Deterministic Receipt Verifier</div>
               </div>
 
-              {/* Giant Condensed White "Un" + Wide Heavy Yellow "FOG" */}
-              <div className="pt-0.5">
+              {/* Giant Condensed White "Un" (Anton) + Squared Heavy Yellow "FOG" (Russo One) */}
+              <div>
                 <h1 className="sr-only">UnFOG — From Fuzzy Requests to Confirmed Briefs.</h1>
                 <UnfogLogo size="hero" />
               </div>
 
               {/* Slanted Solid Yellow Banner: FROM FUZZY REQUESTS / TO CONFIRMED BRIEFS. */}
-              <div className="pt-0.5 pl-1">
-                <div className="inline-block -rotate-[1.2deg] -skew-x-[6deg] bg-[#FFD400] border-[1.5px] border-[#0B0B0B] px-4 sm:px-5 py-2 shadow-[7px_7px_0_#0B0B0B]">
-                  <p className="font-poster uppercase text-[1.15rem] sm:text-[1.46rem] xl:text-[1.55rem] leading-[1.08] tracking-[-0.01em] text-[#0B0B0B] -skew-x-[4deg]">
+              <div className="mt-2">
+                <div className="inline-block -rotate-[1.5deg] bg-[#FFD400] px-4 sm:px-5 py-2 shadow-[8px_8px_0_#0B0B0B]">
+                  <p className="font-banner italic font-black uppercase text-[1.12rem] sm:text-[1.42rem] xl:text-[1.56rem] leading-[1.1] tracking-[-0.015em] text-[#0B0B0B]">
                     FROM FUZZY REQUESTS
                     <br />
                     TO CONFIRMED BRIEFS.
@@ -82,22 +82,22 @@ export function LandingPage() {
                 </div>
               </div>
 
-              {/* Body Copy with Inline Yellow "To be confirmed" Highlight */}
-              <p className="font-sans text-[14px] sm:text-[15.5px] text-[#F0F0F3] leading-[1.48] max-w-[490px] pt-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+              {/* Body Copy (Inter) with Inline Yellow "To be confirmed" Highlight */}
+              <p className="font-sans text-[14px] sm:text-[15.2px] text-[#ECECF0] leading-[1.48] max-w-[475px] mt-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
                 A project-brief reviewer that quotes the client verbatim, flags foggy English &amp;
                 Hinglish phrasing, verifies every fact with deterministic code, and keeps every
                 unknown marked{' '}
-                <span className="inline-block font-sans font-bold text-[13.5px] sm:text-[14.5px] bg-[#FFD400] text-[#0B0B0B] px-1.5 py-0 leading-[1.32] whitespace-nowrap">
+                <span className="inline-block font-sans font-bold text-[13.5px] sm:text-[14.5px] bg-[#FFD400] text-[#0B0B0B] px-1.5 py-[1px] leading-[1.28] whitespace-nowrap">
                   &ldquo;To be confirmed&rdquo;
                 </span>
                 .
               </p>
 
               {/* Two Action Buttons: Yellow OPEN REVIEW STUDIO -> + White RUN 30-TEST BENCH */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 mt-5">
                 <Link
                   to="/app"
-                  className="inline-flex items-center justify-center gap-3 bg-[#FFD400] hover:bg-[#FFE033] text-[#0B0B0B] font-cinema font-extrabold text-[16px] sm:text-[17px] uppercase tracking-[0.04em] px-6 py-3 rounded-[3px] border-2 border-[#0B0B0B] shadow-[6px_6px_0_#0B0B0B] brutal-press-sm"
+                  className="inline-flex items-center justify-center gap-3 bg-[#FFD400] hover:bg-[#FFE033] text-[#0B0B0B] font-cinema font-bold text-[16.5px] sm:text-[17.5px] uppercase tracking-[0.035em] px-6 h-[48px] rounded-[2px] border-2 border-[#0B0B0B] shadow-[5px_5px_0_#0B0B0B] brutal-press-sm"
                 >
                   <span>OPEN REVIEW STUDIO</span>
                   <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -105,7 +105,7 @@ export function LandingPage() {
 
                 <Link
                   to="/benchmarks"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#F4F4F5] hover:bg-[#FFFFFF] text-[#0B0B0B] font-cinema font-extrabold text-[16px] sm:text-[17px] uppercase tracking-[0.04em] px-6 py-3 rounded-[3px] border-2 border-[#0B0B0B] shadow-[6px_6px_0_#0B0B0B] brutal-press-sm"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#F4F4F5] hover:bg-[#FFFFFF] text-[#0B0B0B] font-cinema font-bold text-[16.5px] sm:text-[17.5px] uppercase tracking-[0.035em] px-6 h-[48px] rounded-[2px] border-2 border-[#0B0B0B] shadow-[5px_5px_0_#0B0B0B] brutal-press-sm"
                 >
                   <FlaskConical className="w-4 h-4 stroke-[2.3]" />
                   <span>RUN 30-TEST BENCH</span>
@@ -113,8 +113,8 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN — DITTO DARK TERMINAL PANEL */}
-            <div className="lg:col-span-6">
+            {/* RIGHT COLUMN — DITTO DARK TERMINAL PANEL (Top-Aligned With UnFOG Wordmark) */}
+            <div className="lg:col-span-6 lg:mt-9">
               <div className="bg-[#17171A] border-[2.5px] border-[#ECE7DC] rounded-[10px] shadow-[12px_12px_0_#111113] overflow-hidden">
                 {/* Terminal Titlebar */}
                 <div className="bg-[#151518] px-5 py-3 border-b border-[#34343A] flex items-center justify-between gap-2">
@@ -195,7 +195,7 @@ export function LandingPage() {
 
                     <Link
                       to="/app?preset=bakery-classic"
-                      className="inline-flex items-center gap-2 bg-[#FFD400] hover:bg-[#FFE033] text-[#0B0B0B] font-sans font-bold text-[13px] sm:text-[14px] px-5 py-2 rounded-[6px] border-2 border-[#0B0B0B] shadow-[3px_3px_0_#000000] transition-colors"
+                      className="inline-flex items-center gap-2 bg-[#FFD400] hover:bg-[#FFE033] text-[#0B0B0B] font-sans font-bold text-[13.5px] sm:text-[14px] px-5 py-2 rounded-[6px] border-2 border-[#0B0B0B] shadow-[3px_3px_0_#000000] transition-colors"
                     >
                       <span>Open in Studio</span>
                       <ArrowRight className="w-4 h-4 stroke-[2.3]" />
@@ -207,12 +207,21 @@ export function LandingPage() {
           </div>
         </div>
 
-        {/* BOTTOM CREAM-IVORY SIGNATURE BAR — DITTO COPY */}
-        <div className="bg-[#F2ECE1] text-[#0B0B0B] border-2 border-[#0B0B0B] rounded-[3px] shadow-[6px_6px_0_#0B0B0B] px-5 sm:px-7 py-2.5">
+        {/* BOTTOM CREAM-IVORY SIGNATURE BAR — TEAM ⟨Bra|Ket⟩ */}
+        <div className="mx-3 sm:mx-6 bg-[#F2ECE1] text-[#0B0B0B] border-2 border-[#0B0B0B] rounded-[2px] shadow-[6px_6px_0_#0B0B0B] px-5 sm:px-7 py-2.5">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            {/* Team Name */}
-            <span className="font-poster inline-block -skew-x-[10deg] text-[1.25rem] sm:text-[1.45rem] tracking-wide leading-none text-[#0B0B0B]">
-              TEAM BRaKeT
+            {/* Team Name: TEAM ⟨Bra|Ket⟩ */}
+            <span className="inline-flex items-baseline gap-2 font-banner italic font-black text-[1.18rem] sm:text-[1.36rem] tracking-[0.02em] leading-none text-[#0B0B0B]">
+              <span>TEAM</span>
+              <span className="inline-flex items-baseline">
+                <span className="not-italic inline-block -skew-x-[10deg] font-mono font-extrabold pr-[1px]">
+                  ⟨
+                </span>
+                <span>Bra|Ket</span>
+                <span className="not-italic inline-block -skew-x-[10deg] font-mono font-extrabold pl-[1px]">
+                  ⟩
+                </span>
+              </span>
             </span>
 
             <span className="hidden lg:inline-block w-[1.5px] h-6 bg-[#0B0B0B]/45" aria-hidden="true" />
@@ -226,7 +235,7 @@ export function LandingPage() {
             <span className="hidden lg:inline-block w-[1.5px] h-6 bg-[#0B0B0B]/45" aria-hidden="true" />
 
             {/* PII MASKED */}
-            <span className="inline-flex items-center gap-2 font-cinema font-extrabold text-[14.5px] uppercase tracking-[0.05em] text-[#0B0B0B]">
+            <span className="inline-flex items-center gap-2 font-cinema font-bold text-[15px] uppercase tracking-[0.04em] text-[#0B0B0B]">
               <Zap className="w-4 h-4 stroke-[2.2]" />
               <span>PII MASKED</span>
             </span>
@@ -234,7 +243,7 @@ export function LandingPage() {
             <span className="hidden sm:inline-block w-[1.5px] h-6 bg-[#0B0B0B]/25" aria-hidden="true" />
 
             {/* ZERO DB */}
-            <span className="inline-flex items-center gap-2 font-cinema font-extrabold text-[14.5px] uppercase tracking-[0.05em] text-[#0B0B0B]">
+            <span className="inline-flex items-center gap-2 font-cinema font-bold text-[15px] uppercase tracking-[0.04em] text-[#0B0B0B]">
               <Database className="w-4 h-4 stroke-[2.2]" />
               <span>ZERO DB</span>
             </span>
@@ -242,7 +251,7 @@ export function LandingPage() {
             <span className="hidden sm:inline-block w-[1.5px] h-6 bg-[#0B0B0B]/25" aria-hidden="true" />
 
             {/* OFFLINE READY */}
-            <span className="inline-flex items-center gap-2 font-cinema font-extrabold text-[14.5px] uppercase tracking-[0.05em] text-[#0B0B0B]">
+            <span className="inline-flex items-center gap-2 font-cinema font-bold text-[15px] uppercase tracking-[0.04em] text-[#0B0B0B]">
               <CloudOff className="w-4 h-4 stroke-[2.2]" />
               <span>OFFLINE READY</span>
             </span>

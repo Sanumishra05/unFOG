@@ -44,17 +44,17 @@ export function Layout({ children }: { children: ReactNode }) {
       {!isHome ? <ScrollProgressBar /> : null}
 
       {/* TOP STATUS BAR — Exact 1:1 Reference Match */}
-      <div className="bg-[#0E0E10] text-[#D4D4D8] border-b border-[#38383E] h-[34px] px-4 sm:px-6 flex items-center shrink-0">
-        <div className="max-w-[1380px] w-full mx-auto flex items-center justify-between gap-2 font-mono text-[11px] tracking-wider">
-          <div className="flex items-center gap-2.5">
+      <div className="bg-[#0E0E10] text-[#D4D4D8] border-b border-[#38383E] h-[34px] px-4 sm:px-7 flex items-center shrink-0">
+        <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-2 font-mono text-[11.5px] tracking-[0.04em]">
+          <div className="flex items-center gap-3">
             <span
               className="inline-block w-3 h-3 rounded-[2px] bg-[#2ECC71]"
               aria-hidden="true"
             />
-            <span className="font-semibold text-[#E8E8EC]">TEAM BRaKeT</span>
+            <span className="font-semibold text-[#ECECEF]">TEAM ⟨Bra|Ket⟩</span>
             <span className="text-[#B8B8C0]">// NO RECEIPT, NO FACT.</span>
           </div>
-          <div className="hidden sm:flex items-center gap-2 text-[#D4D4D8] uppercase">
+          <div className="hidden sm:flex items-center gap-2.5 text-[#D4D4D8] uppercase">
             <ShieldCheck className="w-3.5 h-3.5 text-[#E5B842]" />
             <span>PII MASKED</span>
             <span className="text-[#71717A]">·</span>
@@ -67,28 +67,28 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* MAIN NAVIGATION — Exact 1:1 Reference Match */}
       <header className="sticky top-0 z-40 bg-[#0E0E10] border-b border-[#38383E] shrink-0">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-7 h-[60px] flex items-center justify-between gap-4">
           {/* Left: UnFOG Logo + Pill v1.0 Badge */}
           <Link
             to="/"
-            className="flex items-center gap-3 shrink-0 py-1 group"
+            className="flex items-center gap-3.5 shrink-0 py-1 group"
             aria-label="UnFOG Home"
           >
             <UnfogLogo size="sm" />
-            <span className="hidden sm:inline-block font-mono text-[11px] font-medium tracking-wide bg-transparent border border-[#71717A] rounded-full px-2.5 py-0.5 text-[#E4E4E7] group-hover:border-[#FFD400] transition-colors">
+            <span className="hidden sm:inline-block font-mono text-[11.5px] font-medium tracking-wide bg-transparent border border-[#8E8E98] rounded-full px-3 py-0.5 text-[#ECECEF] group-hover:border-[#FFD400] transition-colors">
               v1.0
             </span>
           </Link>
 
           {/* Center Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-2 xl:gap-4" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5" aria-label="Primary Navigation">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `font-cinema font-bold text-[14.5px] uppercase tracking-[0.06em] px-4 py-1.5 rounded-[5px] transition-colors inline-flex items-center gap-1.5 ${
+                  `font-cinema font-bold text-[15.5px] uppercase tracking-[0.04em] px-4 py-1.5 rounded-[5px] transition-colors inline-flex items-center gap-1.5 ${
                     isActive
                       ? 'bg-[#FFD400] text-[#0B0B0B]'
                       : 'text-[#ECECEF] hover:text-[#FFD400]'
@@ -109,7 +109,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2.5">
             <Link
               to="/app"
-              className="hidden sm:inline-flex items-center gap-2 font-cinema font-bold text-[14px] uppercase tracking-[0.08em] bg-[#0E0E10] text-[#FFD400] hover:bg-[#FFD400] hover:text-[#0B0B0B] px-4 py-1.5 border-[1.5px] border-[#FFD400] rounded-[4px] transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 font-cinema font-bold text-[15px] uppercase tracking-[0.06em] bg-[#0E0E10] text-[#FFD400] hover:bg-[#FFD400] hover:text-[#0B0B0B] px-5 py-1.5 border-[1.5px] border-[#FFD400] rounded-[3px] transition-colors"
             >
               REVIEW BRIEF
               <ArrowRight className="w-3.5 h-3.5" />
@@ -173,7 +173,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-[#FFFFFF] font-bold">UnFOG</span>
               <span>·</span>
-              <span>Team BraKet (Ishan Narayan Shukla + Sanu Mishra)</span>
+              <span>Team ⟨Bra|Ket⟩ (Ishan Narayan Shukla + Sanu Mishra)</span>
               <span className="hidden md:inline">·</span>
               <span className="hidden md:inline text-[#FFD400]">NO RECEIPT, NO FACT.</span>
             </div>
