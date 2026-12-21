@@ -97,7 +97,7 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center gap-3.5 mt-5">
                 <Link
                   to="/app"
-                  className="inline-flex items-center justify-center gap-3 bg-[#FFD400] hover:bg-[#FFE033] text-[#0B0B0B] font-cinema font-bold text-[16.5px] sm:text-[17.5px] uppercase tracking-[0.035em] px-6 h-[48px] rounded-[2px] border-2 border-[#0B0B0B] shadow-[5px_5px_0_#0B0B0B] brutal-press-sm"
+                  className="inline-flex items-center justify-center gap-3 bg-[#FFD400] hover:bg-[#FFE033] text-[#0B0B0B] font-sans font-bold text-[15px] sm:text-[16px] uppercase tracking-[0.01em] px-6 h-[48px] rounded-[2px] border-2 border-[#0B0B0B] shadow-[5px_5px_0_#0B0B0B] brutal-press-sm"
                 >
                   <span>OPEN REVIEW STUDIO</span>
                   <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -105,7 +105,7 @@ export function LandingPage() {
 
                 <Link
                   to="/benchmarks"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#F4F4F5] hover:bg-[#FFFFFF] text-[#0B0B0B] font-cinema font-bold text-[16.5px] sm:text-[17.5px] uppercase tracking-[0.035em] px-6 h-[48px] rounded-[2px] border-2 border-[#0B0B0B] shadow-[5px_5px_0_#0B0B0B] brutal-press-sm"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#F4F4F5] hover:bg-[#FFFFFF] text-[#0B0B0B] font-sans font-bold text-[15px] sm:text-[16px] uppercase tracking-[0.01em] px-6 h-[48px] rounded-[2px] border-2 border-[#0B0B0B] shadow-[5px_5px_0_#0B0B0B] brutal-press-sm"
                 >
                   <FlaskConical className="w-4 h-4 stroke-[2.3]" />
                   <span>RUN 30-TEST BENCH</span>
