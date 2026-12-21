@@ -1,51 +1,52 @@
 @import "tailwindcss";
 
 @theme {
+  --font-poster: "Archivo Black", "Barlow Condensed", system-ui, sans-serif;
   --font-cinema: "Barlow Condensed", "Space Grotesk", system-ui, sans-serif;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-editorial: "Instrument Serif", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", "DM Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #0D0D0F;
-  --color-surface: #141418;
-  --color-surface-elevated: #1B1B20;
-  --color-signal-yellow: #FACC15;
-  --color-signal-green: #4ADE80;
-  --color-signal-pink: #FB7185;
-  --color-cream-bar: #F4EFE2;
-  --color-ink-light: #F5F5F0;
+  /* Exact 7-Color Reference Palette */
+  --color-obsidian: #0B0B0B;
+  --color-charcoal: #171717;
+  --color-ivory: #F5EBDD;
+  --color-signal-yellow: #FFD900;
+  --color-signal-green: #20E879;
+  --color-signal-pink: #F04F8D;
+  --color-pure-white: #FFFFFF;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #0D0D0F;
-    color: #F5F5F0;
+    background-color: #0B0B0B;
+    color: #FFFFFF;
   }
 
   body {
     min-height: 100vh;
-    background-color: #0D0D0F;
-    color: #F5F5F0;
+    background-color: #0B0B0B;
+    color: #FFFFFF;
     overflow-x: hidden;
     position: relative;
   }
 
-  /* Subtle print film grain across the dark poster canvas */
+  /* Fine cinematic photographic film grain overlay */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 60;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   :focus-visible {
-    outline: 2.5px solid #FACC15;
+    outline: 2.5px solid #FFD900;
     outline-offset: 2px;
   }
 
@@ -59,21 +60,21 @@
   }
 }
 
-/* Dark Neo-Brutalist Poster Tokens */
+/* Neo-Brutalist Structural Tokens */
 .brutal-border {
-  border: 2px solid #2E2E36;
+  border: 2px solid #2A2A2A;
 }
 
 .brutal-border-bright {
-  border: 2px solid #F5F5F0;
+  border: 2.5px solid #FFFFFF;
 }
 
 .brutal-border-thick {
-  border: 2.5px solid #F5F5F0;
+  border: 3px solid #0B0B0B;
 }
 
 .brutal-shadow-sm {
-  box-shadow: 3px 3px 0px #000000;
+  box-shadow: 4px 4px 0px #000000;
 }
 
 .brutal-shadow {
@@ -85,7 +86,7 @@
 }
 
 .brutal-shadow-yellow {
-  box-shadow: 6px 6px 0px #FACC15;
+  box-shadow: 6px 6px 0px #FFD900;
 }
 
 .brutal-lift {
@@ -103,7 +104,7 @@
 
 .brutal-press-sm:hover:not(:disabled) {
   transform: translate(-1.5px, -1.5px);
-  box-shadow: 5px 5px 0px #000000;
+  box-shadow: 5.5px 5.5px 0px #000000;
 }
 
 .brutal-press-sm:active:not(:disabled) {
@@ -115,40 +116,36 @@
 .hazard-stripe-hold {
   background-image: repeating-linear-gradient(
     -45deg,
-    #0D0D0F,
-    #0D0D0F 10px,
-    #FB7185 10px,
-    #FB7185 20px
+    #0B0B0B,
+    #0B0B0B 10px,
+    #F04F8D 10px,
+    #F04F8D 20px
   );
 }
 
 .hazard-stripe-go {
   background-image: repeating-linear-gradient(
     -45deg,
-    #0D0D0F,
-    #0D0D0F 10px,
-    #4ADE80 10px,
-    #4ADE80 20px
+    #0B0B0B,
+    #0B0B0B 10px,
+    #20E879 10px,
+    #20E879 20px
   );
 }
 
-/* Subtle halftone dot grid for dark cards */
-.dark-cinema-grid {
-  background-color: #0D0D0F;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-/* Reference-Accurate UnFOG Wordmark (Bold Italic White "Un" + Bold Italic Signal Yellow "FOG") */
+/* Reference Wordmark Styling (Chunky Archivo Black Slanted White "Un" + Bright Yellow #FFD900 "FOG") */
 .unfog-poster-un {
   color: #FFFFFF;
-  text-shadow: 5px 5px 0px #000000;
+  -webkit-text-stroke: 2.5px #0B0B0B;
+  paint-order: stroke fill;
+  text-shadow: 7px 7px 0px #000000;
 }
 
 .unfog-poster-fog {
-  color: #FACC15;
-  text-shadow: 6px 6px 0px #000000;
+  color: #FFD900;
+  -webkit-text-stroke: 2.5px #0B0B0B;
+  paint-order: stroke fill;
+  text-shadow: 7px 7px 0px #000000;
 }
 
 .unfog-nav-un {
@@ -156,7 +153,7 @@
 }
 
 .unfog-nav-fog {
-  color: #FACC15;
+  color: #FFD900;
 }
 
 /* Sharp Dark Neo-Brutalist Skeleton Shimmer */
@@ -170,32 +167,32 @@
 }
 
 .brutal-skeleton {
-  background-color: #1D1D23;
+  background-color: #171717;
   background-image: linear-gradient(
     110deg,
-    #1D1D23 0%,
-    #1D1D23 36%,
-    #2E2E38 46%,
-    #FACC15 50%,
-    #2E2E38 54%,
-    #1D1D23 64%,
-    #1D1D23 100%
+    #171717 0%,
+    #171717 36%,
+    #2C2C2C 46%,
+    #FFD900 50%,
+    #2C2C2C 54%,
+    #171717 64%,
+    #171717 100%
   );
   background-size: 220% 100%;
   animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .brutal-skeleton-dark {
-  background-color: #18181D;
+  background-color: #171717;
   background-image: linear-gradient(
     110deg,
-    #18181D 0%,
-    #18181D 36%,
-    #2A2A34 46%,
-    #FACC15 50%,
-    #2A2A34 54%,
-    #18181D 64%,
-    #18181D 100%
+    #171717 0%,
+    #171717 36%,
+    #2A2A2A 46%,
+    #FFD900 50%,
+    #2A2A2A 54%,
+    #171717 64%,
+    #171717 100%
   );
   background-size: 220% 100%;
   animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -219,11 +216,11 @@
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D0D0F;
-  border-left: 1px solid #27272A;
+  background: #0B0B0B;
+  border-left: 1px solid #262626;
 }
 ::-webkit-scrollbar-thumb {
-  background: #FACC15;
+  background: #FFD900;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #FFFFFF;

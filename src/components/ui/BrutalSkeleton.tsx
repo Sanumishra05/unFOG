@@ -10,7 +10,7 @@ export function SkeletonBlock({
   return (
     <div
       aria-hidden="true"
-      className={`border border-[#2E2E36] rounded-[2px] ${dark ? 'brutal-skeleton-dark' : 'brutal-skeleton'} ${className}`}
+      className={`border-2 border-[#1C1B16] ${dark ? 'brutal-skeleton-dark' : 'brutal-skeleton'} ${className}`}
     />
   );
 }
@@ -30,7 +30,7 @@ export function StudioReviewSkeleton({ activeStage = 1 }: { activeStage?: number
         tone="terminal"
         shadow="md"
         rightSlot={
-          <span className="font-mono text-[10px] font-bold uppercase bg-[#FACC15] text-[#09090B] px-2 py-0.5 rounded-[2px]">
+          <span className="font-mono text-[10px] font-bold uppercase bg-[#F6C8CC] text-[#1C1B16] px-2 py-0.5">
             RUNNING PIPELINE
           </span>
         }
@@ -43,12 +43,12 @@ export function StudioReviewSkeleton({ activeStage = 1 }: { activeStage?: number
             return (
               <div
                 key={stage.key}
-                className={`p-3 border rounded-[3px] transition-all ${
+                className={`p-3 border-2 transition-all ${
                   done
-                    ? 'bg-[#4ADE80] text-[#09090B] border-[#4ADE80]'
+                    ? 'bg-[#807245] text-[#F5F7F2] border-[#807245]'
                     : current
-                      ? 'bg-[#FACC15] text-[#09090B] border-[#FACC15]'
-                      : 'bg-[#18181D] text-[#71717A] border-[#2E2E36]'
+                      ? 'bg-[#F6C8CC] text-[#1C1B16] border-[#F6C8CC]'
+                      : 'bg-[#26241E] text-[#AF8D84] border-[#3A372E]'
                 }`}
               >
                 <div className="flex items-center justify-between font-bold">
@@ -61,15 +61,15 @@ export function StudioReviewSkeleton({ activeStage = 1 }: { activeStage?: number
           })}
         </div>
 
-        <div className="h-2.5 bg-[#1B1B20] border border-[#32323B] overflow-hidden rounded-[2px]">
+        <div className="h-3 bg-[#26241E] border-2 border-[#4B473C] overflow-hidden">
           <div
-            className="h-full bg-[#FACC15] transition-all duration-200"
+            className="h-full bg-[#F6C8CC] transition-all duration-200"
             style={{ width: `${Math.min(100, Math.max(18, ((activeStage + 1) / 4) * 100))}%` }}
           />
         </div>
       </TerminalWindow>
 
-      <div className="border-2 border-[#32323B] rounded-[4px] brutal-shadow bg-[#141418] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="brutal-border-thick brutal-shadow bg-[#F5F7F2] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-3 flex-1">
           <div className="flex flex-wrap gap-2">
             <SkeletonBlock className="h-8 w-48" />
@@ -92,13 +92,21 @@ export function StudioReviewSkeleton({ activeStage = 1 }: { activeStage?: number
               <SkeletonBlock className="h-6 w-28" />
               <SkeletonBlock className="h-6 w-28" />
             </div>
-            <div className="p-4 bg-[#0D0D0F] border border-[#2E2E36] space-y-2.5">
+            <div className="p-4 bg-[#E0E5DA] border-2 border-[#1C1B16] space-y-2.5">
               <SkeletonBlock className="h-5 w-full" />
               <SkeletonBlock className="h-5 w-11/12" />
               <SkeletonBlock className="h-5 w-4/5" />
               <SkeletonBlock className="h-5 w-2/3" />
             </div>
             <SkeletonBlock className="h-10 w-full" dark />
+          </TerminalWindow>
+
+          <TerminalWindow title="~/2_scan_signals.log" tone="cream" shadow="sm" bodyClassName="p-4 space-y-3">
+            <div className="grid grid-cols-2 gap-2.5">
+              <SkeletonBlock className="h-14 w-full" />
+              <SkeletonBlock className="h-14 w-full" />
+            </div>
+            <SkeletonBlock className="h-12 w-full" />
           </TerminalWindow>
         </div>
 
@@ -114,7 +122,7 @@ export function StudioReviewSkeleton({ activeStage = 1 }: { activeStage?: number
           {[0, 1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="border-2 border-[#2E2E36] brutal-shadow-sm bg-[#141418] p-4 space-y-3 border-l-[6px] border-l-[#FACC15]"
+              className="brutal-border brutal-shadow-sm bg-[#F5F7F2] p-4 space-y-3 border-l-[8px] border-l-[#807245]"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex gap-2">
@@ -148,15 +156,15 @@ export function BenchmarkTableSkeleton() {
         ))}
       </div>
 
-      <div className="border-2 border-[#2E2E36] brutal-shadow bg-[#141418] p-4 space-y-3">
-        <div className="flex items-center justify-between border-b border-[#2E2E36] pb-3">
-          <span className="font-mono text-xs font-bold uppercase text-[#FACC15]">
+      <div className="brutal-border brutal-shadow bg-[#F5F7F2] p-4 space-y-3">
+        <div className="flex items-center justify-between border-b-2 border-[#1C1B16] pb-3">
+          <span className="font-mono text-xs font-bold uppercase">
             Running 30 Vitest Corpus Cases (EN + Hinglish + PII + Adversarial)...
           </span>
           <SkeletonBlock className="h-6 w-28" />
         </div>
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="grid grid-cols-12 gap-3 items-center py-2 border-b border-[#23232B]">
+          <div key={i} className="grid grid-cols-12 gap-3 items-center py-2 border-b border-[#D0D5C8]">
             <SkeletonBlock className="col-span-2 h-8" />
             <SkeletonBlock className="col-span-5 h-8" />
             <SkeletonBlock className="col-span-2 h-8" />
@@ -178,7 +186,7 @@ export function RoutePageSkeleton() {
     >
       <div className="flex items-stretch gap-4">
         <SkeletonBlock className="w-20 h-20 shrink-0" />
-        <div className="flex-1 border-2 border-[#2E2E36] bg-[#141418] p-4 space-y-3">
+        <div className="flex-1 brutal-border brutal-shadow-sm bg-[#F5F7F2] p-4 space-y-3">
           <SkeletonBlock className="h-4 w-44" dark />
           <SkeletonBlock className="h-8 w-80 max-w-full" />
         </div>

@@ -469,7 +469,7 @@ export function ReviewStudioPage() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 max-w-md bg-[#09090B] text-[#FACC15] font-mono text-xs font-bold px-4 py-3 brutal-border brutal-shadow flex items-center gap-2.5"
+          className="fixed bottom-5 right-5 z-50 max-w-md bg-[#0B0B0B] text-[#FFD900] font-mono text-xs font-bold px-4 py-3 brutal-border brutal-shadow flex items-center gap-2.5"
         >
           <Check className="w-4 h-4 text-[#E0E5DA] shrink-0" />
           <span>{toast}</span>
@@ -479,7 +479,7 @@ export function ReviewStudioPage() {
       {/* Studio Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="inline-block font-mono text-xs font-bold uppercase bg-[#FACC15] text-[#09090B] px-2.5 py-0.5 border-2 border-[#32323B] mb-2">
+          <span className="inline-block font-mono text-xs font-bold uppercase bg-[#FFD900] text-[#0B0B0B] px-2.5 py-0.5 border-2 border-[#32323B] mb-2">
             braket@unfog:~/studio
           </span>
           <h1 className="font-cinema font-black uppercase text-4xl sm:text-5xl tracking-tight leading-none">
@@ -513,7 +513,7 @@ export function ReviewStudioPage() {
         title="~/1_paste.md — Paste Client Request (WhatsApp, DM, or Email)"
         tone="white"
         rightSlot={
-          <span className="font-mono text-[10px] text-[#FACC15] font-bold">
+          <span className="font-mono text-[10px] text-[#FFD900] font-bold">
             {piiMaskEnabled ? 'PII MASK: ON' : 'PII MASK: OFF'}
           </span>
         }
@@ -531,8 +531,8 @@ export function ReviewStudioPage() {
               onClick={() => handleLoadPreset(preset.id)}
               className={`font-mono text-[11px] font-bold px-2.5 py-1 border-2 border-[#32323B] cursor-pointer transition-colors ${
                 activePresetId === preset.id
-                  ? 'bg-[#FACC15] text-[#09090B] brutal-shadow-sm'
-                  : 'bg-[#0D0D0F] text-[#F5F5F0] hover:bg-[#141418] text-[#F5F7F0]'
+                  ? 'bg-[#FFD900] text-[#0B0B0B] brutal-shadow-sm'
+                  : 'bg-[#0B0B0B] text-[#F5F5F0] hover:bg-[#171717] text-[#F5F7F0]'
               }`}
             >
               {preset.label}{' '}
@@ -553,7 +553,7 @@ export function ReviewStudioPage() {
             setActivePresetId(null);
           }}
           placeholder='Paste one messy WhatsApp, DM, or email message... e.g. "need a modern website for my bakery ASAP. Home, Menu, Contact pages. I will send the photos."'
-          className="w-full p-3.5 bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] font-mono text-sm leading-relaxed focus:bg-[#141418] text-[#F5F7F0] focus:outline-none resize-y"
+          className="w-full p-3.5 bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] font-mono text-sm leading-relaxed focus:bg-[#171717] text-[#F5F7F0] focus:outline-none resize-y"
         />
 
         {/* Controls Bar */}
@@ -571,7 +571,7 @@ export function ReviewStudioPage() {
                 id="pack-select"
                 value={pack}
                 onChange={(e) => setPack(e.target.value as ProjectPack)}
-                className="font-mono text-xs font-bold bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-2.5 py-1.5 cursor-pointer"
+                className="font-mono text-xs font-bold bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-2.5 py-1.5 cursor-pointer"
               >
                 {PACKS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -582,24 +582,24 @@ export function ReviewStudioPage() {
             </div>
 
             {/* PII Mask Toggle */}
-            <label className="inline-flex items-center gap-2 font-mono text-xs font-semibold cursor-pointer bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] px-2.5 py-1.5">
+            <label className="inline-flex items-center gap-2 font-mono text-xs font-semibold cursor-pointer bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] px-2.5 py-1.5">
               <input
                 type="checkbox"
                 checked={piiMaskEnabled}
                 onChange={(e) => setPiiMaskEnabled(e.target.checked)}
-                className="w-3.5 h-3.5 accent-[#FACC15]"
+                className="w-3.5 h-3.5 accent-[#FFD900]"
               />
               <ShieldCheck className="w-3.5 h-3.5" />
               Mask PII in browser
             </label>
 
             {/* AI / Offline Toggle */}
-            <label className="inline-flex items-center gap-2 font-mono text-xs font-semibold cursor-pointer bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] px-2.5 py-1.5">
+            <label className="inline-flex items-center gap-2 font-mono text-xs font-semibold cursor-pointer bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] px-2.5 py-1.5">
               <input
                 type="checkbox"
                 checked={preferAi}
                 onChange={(e) => setPreferAi(e.target.checked)}
-                className="w-3.5 h-3.5 accent-[#FACC15]"
+                className="w-3.5 h-3.5 accent-[#FFD900]"
               />
               <Sparkles className="w-3.5 h-3.5" />
               Try Serverless LLM (fallback: Rules)
@@ -658,12 +658,12 @@ export function ReviewStudioPage() {
             type="button"
             onClick={s.onClick}
             disabled={!s.onClick}
-            className={`px-2.5 py-1.5 border border-[#32323B] rounded-[3px] font-bold flex items-center justify-between gap-1 text-left ${
+            className={`px-2.5 py-1.5 border-2 border-[#32323B] font-bold flex items-center justify-between gap-1 text-left ${
               s.active
-                ? 'bg-[#FACC15] text-[#09090B] brutal-shadow-sm cursor-pointer'
+                ? 'bg-[#FFD900] text-[#0B0B0B] text-[#F5F5F0] brutal-shadow-sm cursor-pointer'
                 : s.done
-                  ? 'bg-[#4ADE80] text-[#09090B] cursor-pointer disabled:cursor-default'
-                  : 'bg-[#141418] text-[#E4E4E7] hover:bg-[#1E1E26] cursor-pointer'
+                  ? 'bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B] cursor-pointer disabled:cursor-default'
+                  : 'bg-[#171717] text-[#F5F7F0] hover:bg-[#0B0B0B] text-[#F5F5F0] cursor-pointer'
             }`}
           >
             <span>{s.step}</span>
@@ -675,7 +675,7 @@ export function ReviewStudioPage() {
       {/* GO / HOLD READINESS GATE BANNER (WITH ARCHITECTURAL HAZARD STRIPE) */}
       <div
         className={`brutal-border-thick brutal-shadow overflow-hidden ${
-          review.gate.status === 'GO' ? 'bg-[#0D0D0F] text-[#F5F5F0]' : 'bg-[#141418] text-[#F5F7F0]'
+          review.gate.status === 'GO' ? 'bg-[#0B0B0B] text-[#F5F5F0]' : 'bg-[#171717] text-[#F5F7F0]'
         }`}
       >
         <div
@@ -691,10 +691,10 @@ export function ReviewStudioPage() {
               blockingCount={review.gate.blockingCount}
               size="lg"
             />
-            <span className="font-mono text-xs font-bold bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-2.5 py-1">
+            <span className="font-mono text-xs font-bold bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-2.5 py-1">
               BRIEF v{review.version}
             </span>
-            <span className="font-mono text-[11px] font-semibold bg-[#09090B] text-[#E0E5DA] px-2.5 py-1 border-2 border-[#32323B]">
+            <span className="font-mono text-[11px] font-semibold bg-[#0B0B0B] text-[#E0E5DA] px-2.5 py-1 border-2 border-[#32323B]">
               {review.engineMode === 'hybrid-ai' ? 'HYBRID AI + VERIFIER' : 'RULES ENGINE (OFFLINE)'}
             </span>
             <span className="font-mono text-[11px] font-semibold text-[#A1A1AA]">
@@ -706,15 +706,15 @@ export function ReviewStudioPage() {
 
         {/* Live Counter Tiles */}
         <div className="grid grid-cols-3 gap-2.5 shrink-0 font-mono">
-          <div className="bg-[#4ADE80] text-[#09090B] border-2 border-[#09090B] rounded-[3px] px-3 py-2 text-center min-w-[92px]">
+          <div className="bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B] border-2 border-[#32323B] px-3 py-2 text-center min-w-[92px]">
             <div className="text-xl font-bold leading-none">{review.gate.confirmedCount}</div>
             <div className="text-[10px] font-bold uppercase mt-1">Confirmed</div>
           </div>
-          <div className="bg-[#FACC15] text-[#09090B] border-2 border-[#09090B] rounded-[3px] px-3 py-2 text-center min-w-[92px]">
+          <div className="bg-[#FFD900] text-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] px-3 py-2 text-center min-w-[92px]">
             <div className="text-xl font-bold leading-none">{review.gate.unclearCount}</div>
             <div className="text-[10px] font-bold uppercase mt-1">Unclear</div>
           </div>
-          <div className="bg-[#FB7185] text-[#09090B] border-2 border-[#09090B] rounded-[3px] px-3 py-2 text-center min-w-[92px]">
+          <div className="bg-[#FFD900] text-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] px-3 py-2 text-center min-w-[92px]">
             <div className="text-xl font-bold leading-none">{review.gate.missingCount}</div>
             <div className="text-[10px] font-bold uppercase mt-1">Missing</div>
           </div>
@@ -751,31 +751,31 @@ export function ReviewStudioPage() {
                   id: 'findings',
                   label: `Findings (${review.items.length})`,
                   icon: ListChecks,
-                  activeBg: 'bg-[#FACC15] text-[#09090B]',
+                  activeBg: 'bg-[#0B0B0B] text-[#F5F5F0]',
                 },
                 {
                   id: 'brief',
                   label: `Brief v${review.version}`,
                   icon: FileText,
-                  activeBg: 'bg-[#4ADE80] text-[#09090B]',
+                  activeBg: 'bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B]',
                 },
                 {
                   id: 'questions',
                   label: `Questions (${review.questions.length})`,
                   icon: MessageSquareQuote,
-                  activeBg: 'bg-[#FACC15] text-[#09090B]',
+                  activeBg: 'bg-[#FFD900] text-[#0B0B0B]',
                 },
                 {
                   id: 'reply',
                   label: `Reply Loop${review.replyHistory.length > 0 ? ` (${review.replyHistory.length})` : ''}`,
                   icon: RefreshCw,
-                  activeBg: 'bg-[#FB7185] text-[#09090B]',
+                  activeBg: 'bg-[#FFD900] text-[#0B0B0B]',
                 },
                 {
                   id: 'audit',
                   label: `Receipt Audit (${review.auditLog.length})`,
                   icon: ShieldCheck,
-                  activeBg: 'bg-[#FACC15] text-[#09090B]',
+                  activeBg: 'bg-[#FFD900] text-[#0B0B0B]',
                 },
               ] as const
             ).map((tab) => {
@@ -791,7 +791,7 @@ export function ReviewStudioPage() {
                   className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-2 border-2 border-[#32323B] cursor-pointer transition-all ${
                     isActive
                       ? `${tab.activeBg} brutal-shadow-sm -translate-y-0.5`
-                      : 'bg-[#141418] text-[#F5F7F0] hover:bg-[#0D0D0F] text-[#F5F5F0]'
+                      : 'bg-[#171717] text-[#F5F7F0] hover:bg-[#0B0B0B] text-[#F5F5F0]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -805,7 +805,7 @@ export function ReviewStudioPage() {
           {activeTab === 'findings' ? (
             <div className="space-y-4">
               {/* Filters + Add Finding */}
-              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#141418] text-[#F5F7F0] brutal-border p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#171717] text-[#F5F7F0] brutal-border p-3">
                 <div className="flex flex-wrap gap-1.5">
                   {(
                     [
@@ -821,7 +821,7 @@ export function ReviewStudioPage() {
                       type="button"
                       onClick={() => setFindingFilter(key)}
                       className={`font-mono text-[11px] font-bold px-2.5 py-1 border-2 border-[#32323B] cursor-pointer ${
-                        findingFilter === key ? 'bg-[#09090B] text-[#FACC15]' : 'bg-[#0D0D0F] text-[#F5F5F0]'
+                        findingFilter === key ? 'bg-[#0B0B0B] text-[#FFD900]' : 'bg-[#0B0B0B] text-[#F5F5F0]'
                       }`}
                     >
                       {label}
@@ -852,12 +852,12 @@ export function ReviewStudioPage() {
                       value={newTitle}
                       onChange={(e) => setNewTitle(e.target.value)}
                       placeholder="Title (e.g. Multilingual Hindi support)"
-                      className="sm:col-span-2 bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-3 py-2 text-sm font-medium"
+                      className="sm:col-span-2 bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-3 py-2 text-sm font-medium"
                     />
                     <select
                       value={newCategory}
                       onChange={(e) => setNewCategory(e.target.value as ReviewCategory)}
-                      className="bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-2.5 py-2 font-mono text-xs font-bold"
+                      className="bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-2.5 py-2 font-mono text-xs font-bold"
                     >
                       {(Object.keys(CATEGORY_META) as ReviewCategory[]).map((cat) => (
                         <option key={cat} value={cat}>
@@ -871,13 +871,13 @@ export function ReviewStudioPage() {
                     value={newSummary}
                     onChange={(e) => setNewSummary(e.target.value)}
                     placeholder="Summary (what is confirmed or still to be confirmed)"
-                    className="w-full bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-3 py-2 text-sm"
+                    className="w-full bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-3 py-2 text-sm"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
                     <select
                       value={newLabel}
                       onChange={(e) => setNewLabel(e.target.value as ReviewLabel)}
-                      className="bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-2.5 py-2 font-mono text-xs font-bold"
+                      className="bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-2.5 py-2 font-mono text-xs font-bold"
                     >
                       <option value="MISSING">MISSING</option>
                       <option value="UNCLEAR">UNCLEAR (needs quote)</option>
@@ -889,7 +889,7 @@ export function ReviewStudioPage() {
                       onChange={(e) => setNewQuote(e.target.value)}
                       placeholder="Exact quote from request (verified!)"
                       disabled={newLabel === 'MISSING'}
-                      className="bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-3 py-2 font-mono text-xs disabled:opacity-50"
+                      className="bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-3 py-2 font-mono text-xs disabled:opacity-50"
                     />
                     <label className="inline-flex items-center gap-2 font-mono text-xs font-bold">
                       <input
@@ -914,7 +914,7 @@ export function ReviewStudioPage() {
 
               {/* Cards List */}
               {filteredItems.length === 0 ? (
-                <div className="brutal-border bg-[#141418] text-[#F5F7F0] p-8 text-center font-mono text-sm">
+                <div className="brutal-border bg-[#171717] text-[#F5F7F0] p-8 text-center font-mono text-sm">
                   No findings match this filter.
                 </div>
               ) : (
@@ -924,33 +924,33 @@ export function ReviewStudioPage() {
                     const isEditing = editingItemId === item.id;
                     const leftStripe =
                       item.label === 'CONFIRMED'
-                        ? 'border-l-[8px] border-l-[#4ADE80]'
+                        ? 'border-l-[8px] border-l-[#20E879]'
                         : item.label === 'UNCLEAR'
-                          ? 'border-l-[8px] border-l-[#FACC15]'
-                          : 'border-l-[8px] border-l-[#FB7185]';
+                          ? 'border-l-[8px] border-l-[#FFD900]'
+                          : 'border-l-[8px] border-l-[#F04F8D]';
 
                     return (
                       <div
                         key={item.id}
                         onClick={() => setActiveItemId(item.id)}
-                        className={`brutal-border bg-[#141418] text-[#F5F7F0] p-4 space-y-2.5 transition-all cursor-pointer ${leftStripe} ${
-                          isSelected ? 'brutal-shadow ring-2 ring-[#FACC15]' : 'brutal-shadow-sm'
+                        className={`brutal-border bg-[#171717] text-[#F5F7F0] p-4 space-y-2.5 transition-all cursor-pointer ${leftStripe} ${
+                          isSelected ? 'brutal-shadow ring-2 ring-[#FFD900]' : 'brutal-shadow-sm'
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <LabelBadge label={item.label} />
-                            <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#0D0D0F] text-[#F5F5F0] border border-[#32323B]">
+                            <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#0B0B0B] text-[#F5F5F0] border border-[#32323B]">
                               {CATEGORY_META[item.category].shortLabel}
                             </span>
                             <SourceBadge source={item.source} />
                             {item.blocking && item.label !== 'CONFIRMED' ? (
-                              <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#FB7185] text-[#09090B] rounded-[2px]">
+                              <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#FFD900] text-[#0B0B0B] text-white border border-[#32323B]">
                                 BLOCKING
                               </span>
                             ) : null}
                             {item.demoted ? (
-                              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#09090B] text-[#FACC15] border border-[#FACC15] rounded-[2px]">
+                              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#0B0B0B] text-[#FFD900] border border-[#32323B]">
                                 <AlertTriangle className="w-3 h-3" />
                                 DEMOTED BY VERIFIER
                               </span>
@@ -965,7 +965,7 @@ export function ReviewStudioPage() {
                               type="button"
                               onClick={() => handleStartEdit(item)}
                               aria-label={`Edit ${item.title}`}
-                              className="p-1.5 bg-[#0D0D0F] text-[#E4E4E7] border border-[#32323B] rounded-[2px] hover:bg-[#FACC15] hover:text-[#09090B] cursor-pointer"
+                              className="p-1.5 bg-[#0B0B0B] text-[#F5F5F0] border border-[#32323B] hover:bg-[#FFD900] text-[#0B0B0B] cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
@@ -973,7 +973,7 @@ export function ReviewStudioPage() {
                               type="button"
                               onClick={() => handleDeleteItem(item.id)}
                               aria-label={`Remove ${item.title}`}
-                              className="p-1.5 bg-[#0D0D0F] text-[#E4E4E7] border border-[#32323B] rounded-[2px] hover:bg-[#FB7185] hover:text-[#09090B] cursor-pointer"
+                              className="p-1.5 bg-[#0B0B0B] text-[#F5F5F0] border border-[#32323B] hover:bg-[#FFD900] text-[#0B0B0B] cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -993,14 +993,14 @@ export function ReviewStudioPage() {
                               rows={2}
                               value={editSummary}
                               onChange={(e) => setEditSummary(e.target.value)}
-                              className="w-full p-2.5 bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] text-sm"
+                              className="w-full p-2.5 bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] text-sm"
                             />
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex flex-wrap items-center gap-2">
                                 <select
                                   value={editLabel}
                                   onChange={(e) => setEditLabel(e.target.value as ReviewLabel)}
-                                  className="font-mono text-xs font-bold bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-2 py-1"
+                                  className="font-mono text-xs font-bold bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-2 py-1"
                                 >
                                   <option value="CONFIRMED">CONFIRMED</option>
                                   <option value="UNCLEAR">UNCLEAR</option>
@@ -1041,13 +1041,13 @@ export function ReviewStudioPage() {
 
                         {/* Receipt Quote Box */}
                         {item.quote ? (
-                          <div className="bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] px-3 py-2 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+                          <div className="bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] px-3 py-2 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
                             <span>
                               <strong className="uppercase">Receipt:</strong> &ldquo;{item.quote}
                               &rdquo;
                             </span>
                             {item.receiptSpan ? (
-                              <span className="text-[10px] font-bold text-[#09090B] bg-[#4ADE80] text-[#09090B] px-1.5 py-0.5 border border-[#32323B]">
+                              <span className="text-[10px] font-bold text-[#0B0B0B] bg-[#20E879] text-[#0B0B0B] px-1.5 py-0.5 border border-[#32323B]">
                                 VERIFIED ✓
                               </span>
                             ) : null}
@@ -1055,19 +1055,19 @@ export function ReviewStudioPage() {
                         ) : null}
 
                         {item.replyQuote ? (
-                          <div className="bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] px-3 py-2 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+                          <div className="bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] px-3 py-2 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
                             <span>
                               <strong className="uppercase">Reply v{item.originVersion} Receipt:</strong>{' '}
                               &ldquo;{item.replyQuote}&rdquo;
                             </span>
-                            <span className="text-[10px] font-bold bg-[#4ADE80] text-[#09090B] text-[#09090B] px-1.5 py-0.5 border border-[#32323B]">
+                            <span className="text-[10px] font-bold bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B] px-1.5 py-0.5 border border-[#32323B]">
                               COLLAPSED ✓
                             </span>
                           </div>
                         ) : null}
 
                         {item.demotionReason ? (
-                          <p className="font-mono text-[11px] text-[#4ADE80] font-semibold">
+                          <p className="font-mono text-[11px] text-[#20E879] font-semibold">
                             ! {item.demotionReason}
                           </p>
                         ) : null}
@@ -1086,7 +1086,7 @@ export function ReviewStudioPage() {
                 title={`~/compiled_brief_v${review.version}.md — Compiled from Verified Items Only`}
                 tone="white"
                 rightSlot={
-                  <span className="font-mono text-[10px] text-[#4ADE80] font-bold">
+                  <span className="font-mono text-[10px] text-[#20E879] font-bold">
                     ZERO AI PROSE
                   </span>
                 }
@@ -1106,7 +1106,7 @@ export function ReviewStudioPage() {
                       type="text"
                       value={review.title}
                       onChange={(e) => recomputeReview(review.items, e.target.value)}
-                      className="w-full font-display font-bold text-xl sm:text-2xl bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] px-3 py-1.5"
+                      className="w-full font-display font-bold text-xl sm:text-2xl bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] px-3 py-1.5"
                     />
                   </div>
                   <div className="flex flex-wrap gap-2 shrink-0">
@@ -1169,7 +1169,7 @@ export function ReviewStudioPage() {
                     return (
                       <div
                         key={section.id}
-                        className="border-2 border-[#32323B] bg-[#0D0D0F] text-[#F5F5F0] p-4 space-y-2.5"
+                        className="border-2 border-[#32323B] bg-[#0B0B0B] text-[#F5F5F0] p-4 space-y-2.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className="font-display font-bold text-base uppercase tracking-tight">
@@ -1182,7 +1182,7 @@ export function ReviewStudioPage() {
                               onClick={() =>
                                 handleCopy(sectionCopyText, section.id, `${section.heading} section`)
                               }
-                              className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#141418] text-[#F5F5F0] border border-[#3F3F46] rounded-[2px] hover:bg-[#FACC15] hover:text-[#09090B] cursor-pointer"
+                              className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#171717] text-[#F5F7F0] border border-[#32323B] hover:bg-[#FFD900] text-[#0B0B0B] cursor-pointer"
                             >
                               {copiedKey === section.id ? (
                                 <Check className="w-3 h-3" />
@@ -1200,17 +1200,17 @@ export function ReviewStudioPage() {
                             return (
                               <li
                                 key={line.id}
-                                className="bg-[#141418] text-[#F5F7F0] border border-[#32323B] p-2.5 text-sm space-y-1.5"
+                                className="bg-[#171717] text-[#F5F7F0] border border-[#32323B] p-2.5 text-sm space-y-1.5"
                               >
                                 <div className="flex items-start justify-between gap-2">
                                   <div className="flex flex-wrap items-center gap-1.5 flex-1">
                                     <span
-                                      className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-[2px] ${
+                                      className={`font-mono text-[10px] font-bold px-1.5 py-0.5 border border-[#32323B] ${
                                         line.label === 'CONFIRMED'
-                                          ? 'bg-[#4ADE80] text-[#09090B]'
+                                          ? 'bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B]'
                                           : line.label === 'UNCLEAR'
-                                            ? 'bg-[#FACC15] text-[#09090B]'
-                                            : 'bg-[#FB7185] text-[#09090B]'
+                                            ? 'bg-[#FFD900] text-[#0B0B0B] text-[#F5F5F0]'
+                                            : 'bg-[#FFD900] text-[#0B0B0B] text-[#F5F5F0]'
                                       }`}
                                     >
                                       {line.label}
@@ -1221,19 +1221,19 @@ export function ReviewStudioPage() {
                                           type="text"
                                           value={editBriefLineText}
                                           onChange={(e) => setEditBriefLineText(e.target.value)}
-                                          className="flex-1 min-w-[180px] bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] px-2 py-1 text-xs font-medium"
+                                          className="flex-1 min-w-[180px] bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] px-2 py-1 text-xs font-medium"
                                         />
                                         <button
                                           type="button"
                                           onClick={() => handleCommitBriefLineEdit(line.id)}
-                                          className="font-mono text-[10px] font-bold px-2 py-1 bg-[#4ADE80] text-[#09090B] text-[#09090B] border border-[#32323B] cursor-pointer"
+                                          className="font-mono text-[10px] font-bold px-2 py-1 bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B] border border-[#32323B] cursor-pointer"
                                         >
                                           Save
                                         </button>
                                         <button
                                           type="button"
                                           onClick={() => setEditingBriefLineId(null)}
-                                          className="font-mono text-[10px] font-bold px-2 py-1 bg-[#141418] text-[#F5F7F0] border border-[#32323B] cursor-pointer"
+                                          className="font-mono text-[10px] font-bold px-2 py-1 bg-[#171717] text-[#F5F7F0] border border-[#32323B] cursor-pointer"
                                         >
                                           Cancel
                                         </button>
@@ -1250,7 +1250,7 @@ export function ReviewStudioPage() {
                                         setEditBriefLineText(line.text);
                                       }}
                                       aria-label="Edit brief line"
-                                      className="p-1 bg-[#0D0D0F] text-[#E4E4E7] border border-[#32323B] rounded-[2px] hover:bg-[#FACC15] hover:text-[#09090B] cursor-pointer shrink-0"
+                                      className="p-1 bg-[#0B0B0B] text-[#F5F5F0] border border-[#32323B] hover:bg-[#FFD900] text-[#0B0B0B] cursor-pointer shrink-0"
                                     >
                                       <Edit3 className="w-3 h-3" />
                                     </button>
@@ -1260,7 +1260,7 @@ export function ReviewStudioPage() {
                                   <div className="font-mono text-[11px] text-[#A1A1AA] pl-1">
                                     receipt: &ldquo;{line.quote}&rdquo;
                                     {line.fromReply ? (
-                                      <span className="ml-2 text-[#4ADE80] font-bold">
+                                      <span className="ml-2 text-[#20E879] font-bold">
                                         (client reply)
                                       </span>
                                     ) : null}
@@ -1289,7 +1289,7 @@ export function ReviewStudioPage() {
                         .join('\n');
                       handleCopy(text, 'checklist', 'Deliverables Checklist');
                     }}
-                    className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#FACC15] text-[#09090B] rounded-[2px] cursor-pointer"
+                    className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#FFD900] text-[#0B0B0B] text-[#F5F5F0] border border-[#32323B] cursor-pointer"
                   >
                     <Copy className="w-3 h-3" /> Copy List
                   </button>
@@ -1302,7 +1302,7 @@ export function ReviewStudioPage() {
                     type="button"
                     onClick={() => handleToggleChecklist(chk.id)}
                     className={`w-full text-left p-3 border-2 border-[#32323B] flex items-start gap-3 cursor-pointer transition-colors ${
-                      chk.checked ? 'bg-[#0D0D0F] text-[#F5F5F0] opacity-75' : 'bg-[#141418] text-[#F5F7F0] hover:bg-[#0D0D0F] text-[#F5F5F0]'
+                      chk.checked ? 'bg-[#0B0B0B] text-[#F5F5F0] opacity-75' : 'bg-[#171717] text-[#F5F7F0] hover:bg-[#0B0B0B] text-[#F5F5F0]'
                     }`}
                   >
                     {chk.checked ? (
@@ -1323,7 +1323,7 @@ export function ReviewStudioPage() {
                       ) : null}
                     </div>
                     {chk.blocking ? (
-                      <span className="font-mono text-[10px] font-bold bg-[#FB7185] text-[#09090B] px-1.5 py-0.5 rounded-[2px] shrink-0">
+                      <span className="font-mono text-[10px] font-bold bg-[#FFD900] text-[#0B0B0B] text-white px-1.5 py-0.5 border border-[#32323B] shrink-0">
                         BLOCKER
                       </span>
                     ) : null}
@@ -1343,7 +1343,7 @@ export function ReviewStudioPage() {
                     value={newChecklistText}
                     onChange={(e) => setNewChecklistText(e.target.value)}
                     placeholder="Add custom deliverable or verification step..."
-                    className="flex-1 bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] px-3 py-2 text-xs font-mono"
+                    className="flex-1 bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] px-3 py-2 text-xs font-mono"
                   />
                   <BrutalButton type="submit" variant="black" size="sm">
                     <Plus className="w-3.5 h-3.5" />
@@ -1377,7 +1377,7 @@ export function ReviewStudioPage() {
                         type="button"
                         onClick={() => setQFormat(fmt)}
                         className={`font-mono text-xs font-bold px-3 py-1.5 border-2 border-[#32323B] cursor-pointer ${
-                          qFormat === fmt ? 'bg-[#09090B] text-[#FACC15]' : 'bg-[#141418] text-[#F5F7F0]'
+                          qFormat === fmt ? 'bg-[#0B0B0B] text-[#FFD900]' : 'bg-[#171717] text-[#F5F7F0]'
                         }`}
                       >
                         {label}
@@ -1392,7 +1392,7 @@ export function ReviewStudioPage() {
                       type="button"
                       onClick={() => setQTone('en')}
                       className={`font-mono text-xs font-bold px-2.5 py-1 border-2 border-[#32323B] cursor-pointer ${
-                        qTone === 'en' ? 'bg-[#FACC15] text-[#09090B]' : 'bg-[#141418] text-[#F5F7F0]'
+                        qTone === 'en' ? 'bg-[#FFD900] text-[#0B0B0B]' : 'bg-[#171717] text-[#F5F7F0]'
                       }`}
                     >
                       English
@@ -1401,7 +1401,7 @@ export function ReviewStudioPage() {
                       type="button"
                       onClick={() => setQTone('hinglish')}
                       className={`font-mono text-xs font-bold px-2.5 py-1 border-2 border-[#32323B] cursor-pointer ${
-                        qTone === 'hinglish' ? 'bg-[#4ADE80] text-[#09090B] text-[#09090B]' : 'bg-[#141418] text-[#F5F7F0]'
+                        qTone === 'hinglish' ? 'bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B]' : 'bg-[#171717] text-[#F5F7F0]'
                       }`}
                     >
                       Hinglish
@@ -1410,7 +1410,7 @@ export function ReviewStudioPage() {
                 </div>
 
                 {/* Live Ready-to-Send Preview */}
-                <div className="bg-[#09090B] text-[#E0E5DA] border-2 border-[#32323B] p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap max-h-72 overflow-y-auto">
+                <div className="bg-[#0B0B0B] text-[#E0E5DA] border-2 border-[#32323B] p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap max-h-72 overflow-y-auto">
                   {formattedQuestionText}
                 </div>
 
@@ -1431,7 +1431,7 @@ export function ReviewStudioPage() {
                     }
                   >
                     {copiedKey === 'question-pack' ? (
-                      <Check className="w-4 h-4 text-[#4ADE80]" />
+                      <Check className="w-4 h-4 text-[#20E879]" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
@@ -1443,14 +1443,14 @@ export function ReviewStudioPage() {
               {/* Individual Selectable Collapse Questions */}
               <div className="space-y-3">
                 {review.questions.length === 0 ? (
-                  <div className="brutal-border bg-[#4ADE80] text-[#09090B] text-[#09090B] p-5 font-mono text-sm font-bold">
+                  <div className="brutal-border bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B] p-5 font-mono text-sm font-bold">
                     Zero open questions remain — every decision has a verified receipt!
                   </div>
                 ) : (
                   review.questions.map((q) => (
                     <div
                       key={q.id}
-                      className={`brutal-border bg-[#141418] text-[#F5F7F0] p-4 space-y-2.5 ${
+                      className={`brutal-border bg-[#171717] text-[#F5F7F0] p-4 space-y-2.5 ${
                         q.selected ? 'brutal-shadow-sm' : 'opacity-60'
                       }`}
                     >
@@ -1464,14 +1464,14 @@ export function ReviewStudioPage() {
                           />
                           <div>
                             <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                              <span className="font-mono text-xs font-bold bg-[#FACC15] text-[#09090B] px-1.5 py-0.5 border border-[#32323B]">
+                              <span className="font-mono text-xs font-bold bg-[#FFD900] text-[#0B0B0B] px-1.5 py-0.5 border border-[#32323B]">
                                 Q{q.number}
                               </span>
-                              <span className="font-mono text-[10px] font-bold uppercase bg-[#0D0D0F] text-[#F5F5F0] px-1.5 py-0.5 border border-[#32323B]">
+                              <span className="font-mono text-[10px] font-bold uppercase bg-[#0B0B0B] text-[#F5F5F0] px-1.5 py-0.5 border border-[#32323B]">
                                 {CATEGORY_META[q.category].shortLabel}
                               </span>
                               {q.blocking ? (
-                                <span className="font-mono text-[10px] font-bold uppercase bg-[#FB7185] text-[#09090B] px-1.5 py-0.5 rounded-[2px]">
+                                <span className="font-mono text-[10px] font-bold uppercase bg-[#FFD900] text-[#0B0B0B] text-white px-1.5 py-0.5 border border-[#32323B]">
                                   BLOCKING FIRST
                                 </span>
                               ) : null}
@@ -1487,9 +1487,9 @@ export function ReviewStudioPage() {
                         {q.options.map((opt) => (
                           <div
                             key={opt.key}
-                            className="font-mono text-xs bg-[#0D0D0F] text-[#F5F5F0] border border-[#32323B] px-2.5 py-1.5 flex items-baseline gap-2"
+                            className="font-mono text-xs bg-[#0B0B0B] text-[#F5F5F0] border border-[#32323B] px-2.5 py-1.5 flex items-baseline gap-2"
                           >
-                            <span className="font-bold bg-[#09090B] text-[#FACC15] px-1.5 py-0.5 text-[10px]">
+                            <span className="font-bold bg-[#0B0B0B] text-[#FFD900] px-1.5 py-0.5 text-[10px]">
                               {opt.key}
                             </span>
                             <span>{opt.label}</span>
@@ -1514,7 +1514,7 @@ export function ReviewStudioPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-bold">
                     Paste the client&rsquo;s WhatsApp or email reply (option codes like{' '}
-                    <span className="font-mono bg-[#141418] text-[#F5F7F0] px-1 border border-[#32323B]">
+                    <span className="font-mono bg-[#171717] text-[#F5F7F0] px-1 border border-[#32323B]">
                       1A, 2B
                     </span>{' '}
                     or natural English / Hinglish answers):
@@ -1535,7 +1535,7 @@ export function ReviewStudioPage() {
                   value={replyInput}
                   onChange={(e) => setReplyInput(e.target.value)}
                   placeholder='Example: "1A - launch by 25 Jan. 2A - display only + WhatsApp button, no online ordering. 3A - I will send all menu text and photos. Budget is Rs 20,000 with 2 revisions. Already have a domain on GoDaddy, host on Vercel."'
-                  className="w-full p-3.5 bg-[#141418] text-[#F5F7F0] border-2 border-[#32323B] font-mono text-xs sm:text-sm leading-relaxed"
+                  className="w-full p-3.5 bg-[#171717] text-[#F5F7F0] border-2 border-[#32323B] font-mono text-xs sm:text-sm leading-relaxed"
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1552,7 +1552,7 @@ export function ReviewStudioPage() {
 
               {/* Reply History & Diff Viewer */}
               {review.replyHistory.length === 0 ? (
-                <div className="brutal-border bg-[#141418] text-[#F5F7F0] p-6 space-y-2">
+                <div className="brutal-border bg-[#171717] text-[#F5F7F0] p-6 space-y-2">
                   <h3 className="font-display font-bold text-lg">No client replies applied yet</h3>
                   <p className="text-sm text-[#A1A1AA]">
                     Copy the Collapse Question Pack, send it to your client, and paste their answer
@@ -1568,13 +1568,13 @@ export function ReviewStudioPage() {
                       title={`~/diff_v${diff.fromVersion}_to_v${diff.toVersion}.patch`}
                       tone="white"
                       rightSlot={
-                        <span className="font-mono text-[10px] font-bold bg-[#4ADE80] text-[#09090B] text-[#09090B] px-2 py-0.5">
+                        <span className="font-mono text-[10px] font-bold bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B] px-2 py-0.5">
                           {diff.previousGate.status} -&gt; {diff.newGate.status}
                         </span>
                       }
                       bodyClassName="p-5 space-y-4"
                     >
-                      <div className="bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] p-3 font-mono text-xs">
+                      <div className="bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] p-3 font-mono text-xs">
                         <div className="font-bold uppercase text-[10px] text-[#A1A1AA] mb-1">
                           Client Reply (Masked):
                         </div>
@@ -1582,8 +1582,8 @@ export function ReviewStudioPage() {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-                        <div className="border border-[#FB7185]/60 rounded-[3px] p-3 bg-[#FB7185]/10 text-[#F5F5F0]">
-                          <div className="text-[10px] uppercase font-bold text-[#FB7185]">
+                        <div className="border-2 border-[#32323B] p-3 bg-[#FFD900] text-[#0B0B0B]">
+                          <div className="text-[10px] uppercase font-bold">
                             Before (v{diff.fromVersion})
                           </div>
                           <div className="font-bold mt-1">
@@ -1591,8 +1591,8 @@ export function ReviewStudioPage() {
                             {diff.previousGate.confirmedCount} confirmed)
                           </div>
                         </div>
-                        <div className="border border-[#4ADE80]/60 rounded-[3px] p-3 bg-[#4ADE80]/10 text-[#F5F5F0]">
-                          <div className="text-[10px] uppercase font-bold text-[#4ADE80]">
+                        <div className="border-2 border-[#32323B] p-3 bg-[#0B0B0B] text-[#F5F5F0]">
+                          <div className="text-[10px] uppercase font-bold">
                             After (v{diff.toVersion})
                           </div>
                           <div className="font-bold mt-1">
@@ -1610,17 +1610,17 @@ export function ReviewStudioPage() {
                           {diff.resolved.map((entry) => (
                             <div
                               key={entry.itemId}
-                              className="border-2 border-[#32323B] bg-[#0D0D0F] text-[#F5F5F0]/50 p-3 space-y-1"
+                              className="border-2 border-[#32323B] bg-[#0B0B0B] text-[#F5F5F0]/50 p-3 space-y-1"
                             >
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono text-[10px] font-bold line-through opacity-70 bg-[#FACC15] text-[#09090B] px-1.5 py-0.5 border border-[#32323B]">
+                                <span className="font-mono text-[10px] font-bold line-through opacity-70 bg-[#FFD900] text-[#0B0B0B] px-1.5 py-0.5 border border-[#32323B]">
                                   {entry.previousLabel}
                                 </span>
                                 <span className="font-mono text-xs font-bold">-&gt;</span>
                                 <LabelBadge label={entry.newLabel} />
                                 <span className="font-display font-bold text-sm">{entry.title}</span>
                                 {entry.matchedQuestion ? (
-                                  <span className="font-mono text-[10px] bg-[#FACC15] text-[#09090B] px-1.5 py-0.5 border border-[#32323B]">
+                                  <span className="font-mono text-[10px] bg-[#FFD900] text-[#0B0B0B] px-1.5 py-0.5 border border-[#32323B]">
                                     {entry.matchedQuestion}
                                   </span>
                                 ) : null}
@@ -1650,13 +1650,13 @@ export function ReviewStudioPage() {
               title="~/4_verify_audit.log — Deterministic Code Receipt Verifier"
               tone="white"
               rightSlot={
-                <span className="font-mono text-[10px] font-bold bg-[#4ADE80] text-[#09090B] text-[#09090B] px-2 py-0.5">
+                <span className="font-mono text-[10px] font-bold bg-[#20E879] text-[#0B0B0B] text-[#0B0B0B] px-2 py-0.5">
                   0 UNSUPPORTED CONFIRMED
                 </span>
               }
               bodyClassName="p-5 space-y-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0D0D0F] text-[#F5F5F0] border-2 border-[#32323B] p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0B0B0B] text-[#F5F5F0] border-2 border-[#32323B] p-3.5">
                 <div className="text-xs font-mono leading-relaxed max-w-md">
                   Every candidate item (AI or rule) is checked verbatim against the masked request
                   after case/whitespace normalization. Invented quotes are demoted automatically.
@@ -1675,10 +1675,8 @@ export function ReviewStudioPage() {
                 {review.auditLog.map((entry) => (
                   <div
                     key={entry.id}
-                    className={`border rounded-[3px] p-3 font-mono text-xs space-y-1.5 ${
-                      entry.demoted
-                        ? 'bg-[#FB7185]/10 border-[#FB7185] text-[#F5F5F0]'
-                        : 'bg-[#0D0D0F] border-[#2E2E36] text-[#F5F5F0]'
+                    className={`border-2 border-[#32323B] p-3 font-mono text-xs space-y-1.5 ${
+                      entry.demoted ? 'bg-[#FFD900] text-[#0B0B0B]' : 'bg-[#171717] text-[#F5F7F0]'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1699,7 +1697,7 @@ export function ReviewStudioPage() {
 
                     <div className="text-[11px] text-[#D4D4D8]">{entry.reason}</div>
                     {entry.quote ? (
-                      <div className="text-[11px] bg-[#0D0D0F] text-[#F5F5F0] border border-[#32323B] px-2 py-1">
+                      <div className="text-[11px] bg-[#0B0B0B] text-[#F5F5F0] border border-[#32323B] px-2 py-1">
                         quote: &ldquo;{entry.quote}&rdquo;
                         {entry.span ? ` [chars ${entry.span.start}..${entry.span.end}]` : ''}
                       </div>
@@ -1711,7 +1709,7 @@ export function ReviewStudioPage() {
           ) : null}
 
           {/* Quick Bottom Action Strip */}
-          <div className="brutal-border bg-[#0D0D0F] text-[#F5F5F0] p-3.5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+          <div className="brutal-border bg-[#0B0B0B] text-[#F5F5F0] p-3.5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <BookmarkCheck className="w-4 h-4" />
               Engine: {review.providerLabel}

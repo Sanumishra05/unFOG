@@ -102,7 +102,7 @@ export function BenchmarksPage() {
   }, [results, catFilter]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10 w-full">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="flex-1">
           <SectionHeader
@@ -112,10 +112,10 @@ export function BenchmarksPage() {
             accentWord="benchmarks"
             accentColor="green"
           />
-          <p className="text-sm sm:text-base text-[#D4D4D8] mt-3 max-w-3xl">
+          <p className="text-sm sm:text-base text-[#2D2B22] mt-3 max-w-3xl font-medium">
             Every metric below is computed live in your browser from the exact same 30-request
             corpus executed by{' '}
-            <code className="font-mono bg-[#141418] text-[#FACC15] px-1.5 py-0.5 border border-[#32323B] rounded-[2px]">
+            <code className="font-mono bg-[#F5F7F2] px-1.5 py-0.5 border border-[#1C1B16]">
               npm test
             </code>{' '}
             (Vitest) — zero fabricated numbers.
@@ -132,47 +132,44 @@ export function BenchmarksPage() {
         <BenchmarkTableSkeleton />
       ) : (
         <>
+          {/* Live Computed Metric Blocks */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <TerminalWindow title="> trust" tone="yellow" bodyClassName="p-5">
-              <div className="font-cinema italic font-black text-6xl leading-none">
+            <TerminalWindow title="> trust" tone="green" bodyClassName="p-5">
+              <div className="font-cinema font-black text-6xl leading-none">
                 {summary.unsupportedTotal}
               </div>
               <div className="font-display font-bold text-base mt-1.5">
                 unsupported &ldquo;Confirmed&rdquo; items
               </div>
-              <p className="text-xs mt-2 leading-relaxed">
+              <p className="text-xs mt-2 leading-relaxed text-[#E0E5DA]">
                 Enforced by the Receipt Verifier across all 30 requests including adversarial fake
                 LLM claims.
               </p>
             </TerminalWindow>
 
-            <TerminalWindow title="> accuracy" tone="green" bodyClassName="p-5">
-              <div className="font-cinema italic font-black text-6xl leading-none text-[#4ADE80]">
+            <TerminalWindow title="> accuracy" tone="white" bodyClassName="p-5">
+              <div className="font-cinema font-black text-6xl leading-none">
                 {summary.passed}/{results.length}
               </div>
-              <div className="font-display font-bold text-base mt-1.5 text-white">
-                test assertions passed
-              </div>
-              <p className="text-xs mt-2 leading-relaxed text-[#D4D4D8]">
+              <div className="font-display font-bold text-base mt-1.5">test assertions passed</div>
+              <p className="text-xs mt-2 leading-relaxed text-[#3B382D]">
                 Verifies Go/Hold gate decisions, Hinglish detection, PII redaction, and
                 hallucination demotion.
               </p>
             </TerminalWindow>
 
-            <TerminalWindow title="> speed" tone="white" bodyClassName="p-5">
-              <div className="font-cinema italic font-black text-6xl leading-none text-[#FACC15]">
-                {summary.avgMs}ms
-              </div>
-              <div className="font-display font-bold text-base mt-1.5 text-white">
+            <TerminalWindow title="> speed" tone="orange" bodyClassName="p-5">
+              <div className="font-cinema font-black text-6xl leading-none">{summary.avgMs}ms</div>
+              <div className="font-display font-bold text-base mt-1.5">
                 avg rules-engine latency
               </div>
-              <p className="text-xs mt-2 leading-relaxed text-[#D4D4D8]">
+              <p className="text-xs mt-2 leading-relaxed">
                 Instant offline scan + verify + compile per request — well under the &lt;30s target.
               </p>
             </TerminalWindow>
 
             <TerminalWindow title="> defense" tone="pink" bodyClassName="p-5">
-              <div className="font-cinema italic font-black text-6xl leading-none">
+              <div className="font-cinema font-black text-6xl leading-none">
                 {summary.totalDemoted} / {summary.totalPii}
               </div>
               <div className="font-display font-bold text-base mt-1.5">
@@ -184,7 +181,8 @@ export function BenchmarksPage() {
             </TerminalWindow>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#141418] border-2 border-[#2E2E36] rounded-[4px] p-3.5">
+          {/* Category Filter Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#F5F7F2] brutal-border p-3.5">
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
@@ -200,10 +198,8 @@ export function BenchmarksPage() {
                   key={key}
                   type="button"
                   onClick={() => setCatFilter(key)}
-                  className={`font-mono text-xs font-bold px-3 py-1.5 rounded-[3px] border cursor-pointer ${
-                    catFilter === key
-                      ? 'bg-[#FACC15] text-[#09090B] border-[#FACC15]'
-                      : 'bg-[#0D0D0F] text-[#D4D4D8] border-[#3F3F46]'
+                  className={`font-mono text-xs font-bold px-3 py-1.5 border-2 border-[#1C1B16] cursor-pointer ${
+                    catFilter === key ? 'bg-[#1C1B16] text-[#F6C8CC]' : 'bg-[#E0E5DA]'
                   }`}
                 >
                   {label}
@@ -211,48 +207,49 @@ export function BenchmarksPage() {
               ))}
             </div>
 
-            <span className="font-mono text-xs font-semibold inline-flex items-center gap-1.5 text-[#E4E4E7]">
-              <ShieldCheck className="w-4 h-4 text-[#4ADE80]" />
+            <span className="font-mono text-xs font-semibold inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[#807245]" />
               Showing {visibleRows.length} cases
             </span>
           </div>
 
-          <div className="border-2 border-[#2E2E36] rounded-[4px] brutal-shadow bg-[#141418] overflow-x-auto">
+          {/* Results Table */}
+          <div className="brutal-border brutal-shadow bg-[#F5F7F2] overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#0D0D0F] text-[#A1A1AA] font-mono text-[11px] uppercase tracking-wider">
-                  <th className="p-3.5 border-b border-[#2E2E36]">ID</th>
-                  <th className="p-3.5 border-b border-[#2E2E36]">Scenario &amp; Message</th>
-                  <th className="p-3.5 border-b border-[#2E2E36]">Gate</th>
-                  <th className="p-3.5 border-b border-[#2E2E36]">C / U / M</th>
-                  <th className="p-3.5 border-b border-[#2E2E36]">Status</th>
-                  <th className="p-3.5 border-b border-[#2E2E36]">Action</th>
+                <tr className="bg-[#1C1B16] text-[#E0E5DA] font-mono text-[11px] uppercase tracking-wider">
+                  <th className="p-3.5 border-b-2 border-[#1C1B16]">ID</th>
+                  <th className="p-3.5 border-b-2 border-[#1C1B16]">Scenario &amp; Message</th>
+                  <th className="p-3.5 border-b-2 border-[#1C1B16]">Gate</th>
+                  <th className="p-3.5 border-b-2 border-[#1C1B16]">C / U / M</th>
+                  <th className="p-3.5 border-b-2 border-[#1C1B16]">Status</th>
+                  <th className="p-3.5 border-b-2 border-[#1C1B16]">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#27272E] text-sm">
+              <tbody className="divide-y-2 divide-[#1C1B16] text-sm">
                 {visibleRows.map((row) => (
-                  <tr key={row.testCase.id} className="hover:bg-[#1B1B22]">
+                  <tr key={row.testCase.id} className="hover:bg-[#E0E5DA]/70">
                     <td className="p-3.5 font-mono text-xs font-bold whitespace-nowrap align-top">
-                      <div className="text-white">{row.testCase.id}</div>
-                      <span className="inline-block mt-1 text-[10px] px-1.5 py-0.5 bg-[#0D0D0F] text-[#A1A1AA] border border-[#3F3F46] rounded-[2px] uppercase">
+                      <div>{row.testCase.id}</div>
+                      <span className="inline-block mt-1 text-[10px] px-1.5 py-0.5 bg-[#E0E5DA] border border-[#1C1B16] uppercase">
                         {row.testCase.pack}
                       </span>
                     </td>
                     <td className="p-3.5 max-w-md align-top space-y-1">
-                      <div className="font-display font-bold text-sm text-white flex flex-wrap items-center gap-1.5">
+                      <div className="font-display font-bold text-sm flex flex-wrap items-center gap-1.5">
                         <span>{row.testCase.name}</span>
                         {row.piiMasked > 0 ? (
-                          <span className="font-mono text-[10px] bg-[#FB7185] text-[#09090B] px-1.5 py-0.5 rounded-[2px]">
+                          <span className="font-mono text-[10px] bg-[#F6C8CC] px-1.5 py-0.5 border border-[#1C1B16]">
                             {row.piiMasked} PII MASKED
                           </span>
                         ) : null}
                         {row.demotedCount > 0 ? (
-                          <span className="font-mono text-[10px] bg-[#FACC15] text-[#09090B] px-1.5 py-0.5 rounded-[2px]">
+                          <span className="font-mono text-[10px] bg-[#1C1B16] text-[#F6C8CC] px-1.5 py-0.5 border border-[#1C1B16]">
                             {row.demotedCount} DEMOTED
                           </span>
                         ) : null}
                       </div>
-                      <p className="font-mono text-[11px] text-[#A1A1AA] line-clamp-2">
+                      <p className="font-mono text-[11px] text-[#524E42] line-clamp-2">
                         &ldquo;{row.testCase.input}&rdquo;
                       </p>
                     </td>
@@ -260,17 +257,17 @@ export function BenchmarksPage() {
                       <GateBadge status={row.actualGate} blockingCount={row.missingCount} size="sm" />
                     </td>
                     <td className="p-3.5 font-mono text-xs font-bold whitespace-nowrap align-top">
-                      <span className="text-[#4ADE80]">{row.confirmedCount}</span> /{' '}
-                      <span className="text-[#FACC15]">{row.unclearCount}</span> /{' '}
-                      <span className="text-[#FB7185]">{row.missingCount}</span>
+                      <span className="text-[#807245]">{row.confirmedCount}</span> /{' '}
+                      <span className="text-[#AF8D84]">{row.unclearCount}</span> /{' '}
+                      <span className="text-[#1C1B16]">{row.missingCount}</span>
                     </td>
                     <td className="p-3.5 whitespace-nowrap align-top">
                       {row.passed ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#4ADE80]">
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#807245]">
                           <CheckCircle2 className="w-4 h-4" /> PASS
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#FB7185]">
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#AF8D84]">
                           <XCircle className="w-4 h-4" /> FAIL
                         </span>
                       )}
@@ -278,7 +275,7 @@ export function BenchmarksPage() {
                     <td className="p-3.5 whitespace-nowrap align-top">
                       <Link
                         to={`/app?text=${encodeURIComponent(row.testCase.input)}`}
-                        className="inline-flex items-center gap-1 font-mono text-xs font-bold px-2.5 py-1 bg-[#FACC15] text-[#09090B] rounded-[2px] hover:bg-white transition-colors"
+                        className="inline-flex items-center gap-1 font-mono text-xs font-bold px-2.5 py-1 bg-[#F6C8CC] border-2 border-[#1C1B16] hover:bg-[#807245] hover:text-[#F5F7F2] transition-colors"
                       >
                         Inspect
                         <ArrowUpRight className="w-3.5 h-3.5" />

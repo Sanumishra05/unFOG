@@ -127,7 +127,7 @@ export function HighlightedRequest({
             <button
               type="button"
               onClick={() => setShowOriginalUnmasked((p) => !p)}
-              className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#FACC15] text-[#09090B] rounded-[2px] cursor-pointer"
+              className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#F6C8CC] text-[#1C1B16] border border-[#1C1B16] cursor-pointer"
             >
               {showOriginalUnmasked ? (
                 <>
@@ -143,21 +143,23 @@ export function HighlightedRequest({
         }
         bodyClassName="p-5 space-y-4"
       >
+        {/* Color Key */}
         <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#4ADE80] text-[#09090B] rounded-[2px] font-bold">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#807245] text-[#F5F7F2] border border-[#1C1B16] font-bold">
             CONFIRMED RECEIPT
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#FACC15] text-[#09090B] rounded-[2px] font-bold">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#AF8D84] text-[#1C1B16] border border-[#1C1B16] font-bold">
             UNCLEAR / FOGGY
           </span>
           {review.scan.redactions.length > 0 ? (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#FB7185] text-[#09090B] rounded-[2px] font-bold">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#F6C8CC] text-[#1C1B16] border border-[#1C1B16] font-bold">
               PII MASKED ({review.scan.redactions.length})
             </span>
           ) : null}
         </div>
 
-        <div className="p-4 bg-[#0D0D0F] border border-[#2E2E36] rounded-[3px] font-mono text-sm leading-8 text-[#F5F5F0] whitespace-pre-wrap break-words">
+        {/* Highlighted Message */}
+        <div className="p-4 bg-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-sm leading-8 whitespace-pre-wrap break-words">
           {segments.map((seg, i) => {
             if (seg.kind === 'plain') {
               return <span key={`${seg.start}-${i}`}>{seg.text}</span>;
@@ -167,7 +169,7 @@ export function HighlightedRequest({
                 <span
                   key={`${seg.start}-${i}`}
                   title={seg.label}
-                  className="inline-block px-1.5 py-0 mx-0.5 bg-[#FB7185] text-[#09090B] font-bold rounded-[2px] text-xs align-baseline"
+                  className="inline-block px-1.5 py-0 mx-0.5 bg-[#F6C8CC] text-[#1C1B16] font-bold border border-[#1C1B16] text-xs align-baseline"
                 >
                   {seg.text}
                 </span>
@@ -177,8 +179,8 @@ export function HighlightedRequest({
             const isActive = seg.itemId === activeItemId;
             const bg =
               seg.kind === 'CONFIRMED'
-                ? 'bg-[#4ADE80] text-[#09090B]'
-                : 'bg-[#FACC15] text-[#09090B]';
+                ? 'bg-[#807245] text-[#F5F7F2]'
+                : 'bg-[#AF8D84] text-[#1C1B16]';
 
             return (
               <button
@@ -186,8 +188,8 @@ export function HighlightedRequest({
                 type="button"
                 onClick={() => seg.itemId && onSelectItem(seg.itemId)}
                 title={`${seg.kind}: ${seg.label} (click to inspect card)`}
-                className={`inline px-1.5 py-0.5 mx-0.5 rounded-[2px] font-bold cursor-pointer text-left transition-all ${bg} ${
-                  isActive ? 'ring-2 ring-white shadow-[2px_2px_0_#000000]' : 'hover:opacity-90'
+                className={`inline px-1.5 py-0.5 mx-0.5 border-[1.5px] border-[#1C1B16] font-semibold cursor-pointer text-left transition-all ${bg} ${
+                  isActive ? 'ring-3 ring-[#1C1B16] brutal-shadow-sm' : 'hover:opacity-90'
                 }`}
               >
                 {seg.text}
@@ -197,51 +199,50 @@ export function HighlightedRequest({
         </div>
 
         {activeItem && activeItem.quote ? (
-          <div className="p-3 bg-[#0D0D0F] text-[#F5F5F0] border border-[#FACC15] rounded-[3px] font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+          <div className="p-3 bg-[#1C1B16] text-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-xs flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="text-[#FACC15] font-bold">SELECTED RECEIPT:</span>{' '}
+              <span className="text-[#F6C8CC] font-bold">SELECTED RECEIPT:</span>{' '}
               <span>&ldquo;{activeItem.quote}&rdquo;</span>
             </div>
             {activeItem.receiptSpan ? (
-              <span className="text-[#09090B] bg-[#4ADE80] px-1.5 py-0.5 rounded-[2px] font-bold">
+              <span className="text-[#E0E5DA] bg-[#807245] px-1.5 py-0.5">
                 chars {activeItem.receiptSpan.start}–{activeItem.receiptSpan.end}
               </span>
             ) : null}
           </div>
         ) : (
-          <p className="font-mono text-[11px] text-[#A1A1AA]">
+          <p className="font-mono text-[11px] text-[#524E42]">
             Tip: Click any highlighted phrase above to jump directly to its verified finding card.
           </p>
         )}
       </TerminalWindow>
 
+      {/* Browser Scan Metadata Box */}
       <TerminalWindow title="~/2_scan_signals.log" tone="cream" shadow="sm" bodyClassName="p-4 space-y-3">
         <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
-          <div className="bg-[#0D0D0F] border border-[#2E2E36] rounded-[3px] p-2.5">
-            <div className="text-[10px] text-[#A1A1AA] uppercase">Language Detected</div>
-            <div className="font-bold text-[#F5F5F0] mt-0.5">
+          <div className="bg-[#F5F7F2] border-2 border-[#1C1B16] p-2.5">
+            <div className="text-[10px] text-[#524E42] uppercase">Language Detected</div>
+            <div className="font-bold mt-0.5">
               {review.scan.hasHinglish ? 'English + Hinglish' : 'English'}
             </div>
           </div>
-          <div className="bg-[#0D0D0F] border border-[#2E2E36] rounded-[3px] p-2.5">
-            <div className="text-[10px] text-[#A1A1AA] uppercase">Vague Words Found</div>
-            <div className="font-bold text-[#FACC15] mt-0.5">
-              {review.scan.vagueMatches.length} flagged
-            </div>
+          <div className="bg-[#F5F7F2] border-2 border-[#1C1B16] p-2.5">
+            <div className="text-[10px] text-[#524E42] uppercase">Vague Words Found</div>
+            <div className="font-bold mt-0.5">{review.scan.vagueMatches.length} flagged</div>
           </div>
         </div>
 
         {review.scan.redactions.length > 0 ? (
-          <div className="bg-[#0D0D0F] border border-[#2E2E36] rounded-[3px] p-3 space-y-1.5">
-            <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-[#FB7185]">
-              <ShieldAlert className="w-3.5 h-3.5" />
+          <div className="bg-[#F5F7F2] border-2 border-[#1C1B16] p-3 space-y-1.5">
+            <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-[#1C1B16]">
+              <ShieldAlert className="w-3.5 h-3.5 text-[#807245]" />
               PII Masked Locally (Never Sent to Server)
             </div>
             <div className="flex flex-wrap gap-1.5">
               {review.scan.redactions.map((r) => (
                 <span
                   key={r.id}
-                  className="font-mono text-[11px] bg-[#FB7185]/20 text-[#FB7185] border border-[#FB7185]/50 rounded-[2px] px-2 py-0.5 font-semibold"
+                  className="font-mono text-[11px] bg-[#F6C8CC] border border-[#1C1B16] px-2 py-0.5 font-semibold"
                 >
                   {r.placeholder} ({r.type})
                 </span>
@@ -251,15 +252,15 @@ export function HighlightedRequest({
         ) : null}
 
         {review.scan.hinglishTokens.length > 0 ? (
-          <div className="bg-[#0D0D0F] border border-[#2E2E36] rounded-[3px] p-3 space-y-1.5">
-            <div className="font-mono text-[11px] font-bold uppercase text-[#4ADE80]">
+          <div className="bg-[#F5F7F2] border-2 border-[#1C1B16] p-3 space-y-1.5">
+            <div className="font-mono text-[11px] font-bold uppercase">
               Hinglish Signals Recognized
             </div>
             <div className="flex flex-wrap gap-1.5">
               {review.scan.hinglishTokens.map((tok) => (
                 <span
                   key={tok}
-                  className="font-mono text-[11px] bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/40 rounded-[2px] px-2 py-0.5"
+                  className="font-mono text-[11px] bg-[#807245]/20 border border-[#1C1B16] px-2 py-0.5"
                 >
                   {tok}
                 </span>
