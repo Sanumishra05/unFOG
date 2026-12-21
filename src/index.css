@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --font-cinema: "Syne", "Space Grotesk", system-ui, sans-serif;
+  --font-cinema: "Barlow Condensed", "Space Grotesk", system-ui, sans-serif;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-editorial: "Instrument Serif", Georgia, serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #FAF5E8;
+  --color-paper: #FAF6EC;
   --color-ink: #111111;
-  --color-terminal: #111113;
-  --color-terminal-bar: #1D1D21;
+  --color-terminal: #121215;
+  --color-terminal-bar: #1C1C21;
   --color-brutal-yellow: #FFE14D;
   --color-brutal-pink: #FF7EB6;
   --color-brutal-blue: #67B7FF;
@@ -24,35 +24,35 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAF5E8;
+    background-color: #FAF6EC;
     color: #111111;
   }
 
+  /* Refined warm ivory paper canvas: subtle architectural grid, zero noisy dot clutter */
   body {
     min-height: 100vh;
-    background-color: #FAF5E8;
+    background-color: #FAF6EC;
     background-image:
-      radial-gradient(#D2C7AE 1.35px, transparent 1.35px),
-      linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
-    background-size: 24px 24px, 96px 96px, 96px 96px;
+      linear-gradient(to right, rgba(17, 17, 17, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 17, 17, 0.032) 1px, transparent 1px);
+    background-size: 64px 64px;
     overflow-x: hidden;
     position: relative;
   }
 
-  /* Subtle tactile print paper grain overlay */
+  /* Feather-light warm print paper grain (imperceptible noise, high contrast preserved) */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 60;
-    opacity: 0.032;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.016;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   :focus-visible {
-    outline: 3px solid #111111;
+    outline: 2.5px solid #111111;
     outline-offset: 2px;
     box-shadow: 0 0 0 5px #FFE14D;
   }
@@ -81,19 +81,19 @@
 }
 
 .brutal-shadow {
-  box-shadow: 6px 6px 0px #111111;
+  box-shadow: 5px 5px 0px #111111;
 }
 
 .brutal-shadow-lg {
-  box-shadow: 10px 10px 0px #111111;
+  box-shadow: 8px 8px 0px #111111;
 }
 
 .brutal-shadow-yellow {
-  box-shadow: 7px 7px 0px #FFE14D;
+  box-shadow: 6px 6px 0px #FFE14D;
 }
 
 .brutal-shadow-pink {
-  box-shadow: 7px 7px 0px #FF7EB6;
+  box-shadow: 6px 6px 0px #FF7EB6;
 }
 
 .brutal-lift {
@@ -101,8 +101,8 @@
 }
 
 .brutal-lift:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0px #111111;
+  transform: translate(-2.5px, -2.5px);
+  box-shadow: 8px 8px 0px #111111;
 }
 
 .brutal-press {
@@ -155,38 +155,38 @@
 }
 
 .dark-cinema-grid {
-  background-color: #111113;
+  background-color: #121215;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Signature UnFOG Outlined Wordmark Typography */
+/* Signature UnFOG Outlined Wordmark Typography (Optically Tuned Per Scale) */
 .unfog-stroke-un {
   color: #FF7EB6;
-  -webkit-text-stroke: 2px #111111;
+  -webkit-text-stroke: 1.75px #111111;
   paint-order: stroke fill;
-  text-shadow: 3px 3px 0px #111111;
+  text-shadow: 2px 2px 0px #111111;
 }
 
 .unfog-stroke-fog {
   color: #FFE14D;
-  -webkit-text-stroke: 2px #111111;
+  -webkit-text-stroke: 1.75px #111111;
   paint-order: stroke fill;
-  text-shadow: 3px 3px 0px #111111;
+  text-shadow: 2px 2px 0px #111111;
 }
 
 .unfog-stroke-lg-un {
   color: #FF7EB6;
   -webkit-text-stroke: 3.5px #111111;
   paint-order: stroke fill;
-  text-shadow: 6px 6px 0px #111111;
+  text-shadow: 5px 5px 0px #111111;
 }
 
 .unfog-stroke-lg-fog {
   color: #FFE14D;
-  -webkit-text-stroke: 3.5px #111111;
+  -webkit-text-stroke: 4px #111111;
   paint-order: stroke fill;
   text-shadow: 6px 6px 0px #111111;
 }
@@ -204,14 +204,14 @@
 .animate-unfog-marquee {
   display: flex;
   width: max-content;
-  animation: unfog-marquee 28s linear infinite;
+  animation: unfog-marquee 30s linear infinite;
 }
 
 .animate-unfog-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Sharp Neo-Brutalist Skeleton Shimmer (Hard Diagonal Architectural Sweep) */
+/* Sharp Neo-Brutalist Skeleton Shimmer */
 @keyframes brutal-skeleton-sweep {
   0% {
     background-position: -220% 0;
@@ -222,16 +222,16 @@
 }
 
 .brutal-skeleton {
-  background-color: #EFE8D6;
+  background-color: #EFE9DA;
   background-image: linear-gradient(
     110deg,
-    #EFE8D6 0%,
-    #EFE8D6 36%,
+    #EFE9DA 0%,
+    #EFE9DA 36%,
     #FFE14D 47%,
     #FFFDF7 50%,
     #FFE14D 53%,
-    #EFE8D6 64%,
-    #EFE8D6 100%
+    #EFE9DA 64%,
+    #EFE9DA 100%
   );
   background-size: 220% 100%;
   animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -253,7 +253,6 @@
   animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Blinking Terminal Cursor */
 @keyframes terminal-blink {
   0%, 49% {
     opacity: 1;
@@ -267,13 +266,12 @@
   animation: terminal-blink 1s steps(1, end) infinite;
 }
 
-/* Crisp Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF5E8;
+  background: #FAF6EC;
   border-left: 2px solid #111111;
 }
 ::-webkit-scrollbar-thumb {

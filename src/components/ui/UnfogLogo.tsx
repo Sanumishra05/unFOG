@@ -5,37 +5,37 @@ interface UnfogLogoProps {
 
 /**
  * Exact brand casing: UnFOG (capital U, lowercase n, capital F, O, G).
- * Visual treatment honors the Round 1 PPT wordmark: italic pink "Un" + heavy yellow "FOG".
+ * Editorial treatment: italic pink serif "Un" paired with towering, bold condensed yellow "FOG".
  */
 export function UnfogLogo({ size = 'md', className = '' }: UnfogLogoProps) {
   if (size === 'hero') {
     return (
       <span
-        className={`inline-flex items-baseline select-none leading-none tracking-tight ${className}`}
+        className={`inline-flex items-baseline select-none leading-[0.86] ${className}`}
         aria-label="UnFOG"
       >
-        <span className="font-editorial italic font-bold text-[5rem] sm:text-[6.8rem] lg:text-[8.2rem] unfog-stroke-lg-un pr-1">
+        <span className="font-editorial italic font-normal text-[5.4rem] sm:text-[7.2rem] lg:text-[8.6rem] unfog-stroke-lg-un pr-1.5 tracking-[-0.02em]">
           Un
         </span>
-        <span className="font-cinema font-extrabold text-[4.2rem] sm:text-[5.8rem] lg:text-[7rem] tracking-[-0.05em] unfog-stroke-lg-fog">
+        <span className="font-cinema font-black text-[6.2rem] sm:text-[8.4rem] lg:text-[10.2rem] tracking-[0.01em] unfog-stroke-lg-fog">
           FOG
         </span>
       </span>
     );
   }
 
-  const unSize = size === 'sm' ? 'text-[1.75rem]' : 'text-[2.15rem]';
-  const fogSize = size === 'sm' ? 'text-[1.5rem]' : 'text-[1.85rem]';
+  const unSize = size === 'sm' ? 'text-[1.85rem]' : 'text-[2.3rem]';
+  const fogSize = size === 'sm' ? 'text-[2.1rem]' : 'text-[2.65rem]';
 
   return (
     <span
-      className={`inline-flex items-baseline select-none leading-none tracking-tight ${className}`}
+      className={`inline-flex items-baseline select-none leading-none ${className}`}
       aria-label="UnFOG"
     >
-      <span className={`font-editorial italic font-bold ${unSize} unfog-stroke-un pr-[2px]`}>
+      <span className={`font-editorial italic font-normal ${unSize} unfog-stroke-un pr-[2px]`}>
         Un
       </span>
-      <span className={`font-display font-bold ${fogSize} tracking-[-0.04em] unfog-stroke-fog`}>
+      <span className={`font-cinema font-black ${fogSize} tracking-[0.015em] unfog-stroke-fog`}>
         FOG
       </span>
     </span>

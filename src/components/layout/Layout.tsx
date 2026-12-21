@@ -37,44 +37,48 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
       <ScrollProgressBar />
-      {/* Top Privacy & Principle Strip */}
-      <div className="bg-[#111111] text-[#FAF5E8] border-b-2 border-[#111111] py-1.5 px-4">
+
+      {/* Compact Top Principle & Privacy Bar */}
+      <div className="bg-[#121215] text-[#FAF6EC] border-b-2 border-[#111111] py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-wide">
           <div className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 bg-[#5CE67D]" aria-hidden="true" />
-            <span>TEAM BRAKET // NO RECEIPT, NO FACT.</span>
+            <span className="font-semibold">TEAM BRAKET // NO RECEIPT, NO FACT.</span>
           </div>
-          <div className="hidden sm:flex items-center gap-4 text-[#D4D4D8]">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#FFE14D]" />
-              PII MASKED IN BROWSER · ZERO ACCOUNTS · ZERO SERVER STORAGE
-            </span>
+          <div className="hidden sm:flex items-center gap-2 text-[#D4D4D8]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#FFE14D]" />
+            <span>PII MASKED IN BROWSER · ZERO ACCOUNTS · ZERO SERVER STORAGE</span>
           </div>
         </div>
       </div>
 
-      {/* Main Sticky Navbar */}
-      <header className="sticky top-0 z-40 bg-[#FAF5E8]/95 backdrop-blur-xs border-b-[3px] border-[#111111]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none">
+      {/* Compact, Balanced Sticky Navigation */}
+      <header className="sticky top-0 z-40 bg-[#FAF6EC]/95 backdrop-blur-xs border-b-[2.5px] border-[#111111]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[62px] flex items-center justify-between gap-4">
+          {/* Brand Lockup */}
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 shrink-0 py-1 group"
+            aria-label="UnFOG Home"
+          >
             <UnfogLogo size="sm" />
-            <span className="hidden xl:inline-block font-mono text-[11px] font-semibold bg-white border-2 border-[#111111] px-2 py-0.5">
+            <span className="hidden xl:inline-block font-mono text-[10px] font-bold tracking-wider bg-white border-[1.5px] border-[#111111] px-1.5 py-0.5 text-[#333333] group-hover:bg-[#FFE14D] transition-colors">
               v1.0
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1.5" aria-label="Primary Navigation">
+          {/* Center Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `font-mono text-xs font-bold uppercase tracking-wider px-3 py-2 border-2 transition-colors inline-flex items-center gap-1.5 ${
+                  `font-mono text-[11.5px] font-bold uppercase tracking-wider px-3 py-1.5 border-2 transition-all inline-flex items-center gap-1.5 ${
                     isActive
-                      ? 'bg-[#FFE14D] border-[#111111] text-[#111111] brutal-shadow-sm'
-                      : 'border-transparent text-[#111111] hover:bg-white hover:border-[#111111]'
+                      ? 'bg-[#FFE14D] border-[#111111] text-[#111111] shadow-[2.5px_2.5px_0_#111111]'
+                      : 'border-transparent text-[#1A1A1A] hover:bg-white hover:border-[#111111]'
                   }`
                 }
               >
@@ -88,11 +92,11 @@ export function Layout({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          {/* Right CTA & Mobile Menu Toggle */}
+          {/* Right CTA & Mobile Toggle */}
           <div className="flex items-center gap-2.5">
             <Link
               to="/app"
-              className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider bg-[#111111] text-[#FFE14D] px-4 py-2 brutal-border brutal-shadow-sm brutal-press-sm"
+              className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11.5px] font-bold uppercase tracking-wider bg-[#111111] text-[#FFE14D] hover:bg-[#FFE14D] hover:text-[#111111] px-4 py-2 border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:shadow-[4px_4px_0_#111111] hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
             >
               Review Brief
               <ArrowRight className="w-3.5 h-3.5" />
@@ -100,7 +104,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden p-2 bg-white brutal-border brutal-shadow-sm cursor-pointer"
+              className="lg:hidden p-2 bg-white border-2 border-[#111111] shadow-[2.5px_2.5px_0_#111111] cursor-pointer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
@@ -109,9 +113,9 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Responsive Mobile Drawer */}
         {mobileOpen ? (
-          <div className="lg:hidden border-t-[2.5px] border-[#111111] bg-[#FAF5E8] px-4 py-4">
+          <div className="lg:hidden border-t-[2.5px] border-[#111111] bg-[#FAF6EC] px-4 py-4">
             <nav className="flex flex-col gap-2" aria-label="Mobile Navigation">
               {NAV_LINKS.map((item) => (
                 <NavLink
@@ -121,7 +125,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   className={({ isActive }) =>
                     `font-mono text-sm font-bold uppercase tracking-wider px-4 py-3 border-2 flex items-center justify-between ${
                       isActive
-                        ? 'bg-[#FFE14D] border-[#111111] brutal-shadow-sm'
+                        ? 'bg-[#FFE14D] border-[#111111] shadow-[3px_3px_0_#111111]'
                         : 'bg-white border-[#111111]'
                     }`
                   }
@@ -136,7 +140,7 @@ export function Layout({ children }: { children: ReactNode }) {
               ))}
               <Link
                 to="/app"
-                className="mt-1 font-mono text-sm font-bold uppercase tracking-wider px-4 py-3 bg-[#111111] text-[#FFE14D] brutal-border flex items-center justify-center gap-2"
+                className="mt-1 font-mono text-sm font-bold uppercase tracking-wider px-4 py-3 bg-[#111111] text-[#FFE14D] border-2 border-[#111111] flex items-center justify-center gap-2"
               >
                 Open Review Studio
                 <ArrowRight className="w-4 h-4" />
@@ -146,13 +150,13 @@ export function Layout({ children }: { children: ReactNode }) {
         ) : null}
       </header>
 
-      {/* Main Page Content */}
+      {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Neo-Brutalist Footer */}
-      <footer className="mt-16 bg-[#141416] text-[#FAF5E8] border-t-[3px] border-[#111111]">
+      {/* Footer */}
+      <footer className="mt-16 bg-[#121215] text-[#FAF6EC] border-t-[3px] border-[#111111]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#2E2E34]">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#2B2B32]">
             <div className="md:col-span-5 space-y-4">
               <UnfogLogo size="md" />
               <p className="font-editorial italic text-2xl text-[#FFE14D]">
