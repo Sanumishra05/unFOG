@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Eye, EyeOff, ShieldAlert } from 'lucide-react';
 import type { BriefReview, VerifiedReviewItem } from '@/engine/types';
-import { TerminalWindow } from '@/components/ui/TerminalWindow';
 
 interface HighlightedRequestProps {
   review: BriefReview;
@@ -119,15 +118,19 @@ export function HighlightedRequest({
 
   return (
     <div className="space-y-4">
-      <TerminalWindow
-        title="~/original_request.txt"
-        tone="white"
-        rightSlot={
-          review.scan.redactions.length > 0 ? (
+      <div className="bg-[#161619] border-[2px] border-[#ECE7DC] rounded-[10px] shadow-[6px_6px_0_#0B0B0B] overflow-hidden">
+        <div className="bg-[#121214] px-4 py-2.5 border-b border-[#323238] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#E45865]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F2C94C]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#38D97A]" />
+            <span className="font-mono text-xs text-[#ECECEF] ml-1.5">~/original_request.txt</span>
+          </div>
+          {review.scan.redactions.length > 0 ? (
             <button
               type="button"
               onClick={() => setShowOriginalUnmasked((p) => !p)}
-              className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#F6C8CC] text-[#1C1B16] border border-[#1C1B16] cursor-pointer"
+              className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 bg-[#EC5B82] text-[#0B0B0B] rounded-[4px] border border-[#0B0B0B] cursor-pointer"
             >
               {showOriginalUnmasked ? (
                 <>
@@ -139,136 +142,142 @@ export function HighlightedRequest({
                 </>
               )}
             </button>
-          ) : null
-        }
-        bodyClassName="p-5 space-y-4"
-      >
-        {/* Color Key */}
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#807245] text-[#F5F7F2] border border-[#1C1B16] font-bold">
-            CONFIRMED RECEIPT
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#AF8D84] text-[#1C1B16] border border-[#1C1B16] font-bold">
-            UNCLEAR / FOGGY
-          </span>
-          {review.scan.redactions.length > 0 ? (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#F6C8CC] text-[#1C1B16] border border-[#1C1B16] font-bold">
-              PII MASKED ({review.scan.redactions.length})
-            </span>
           ) : null}
         </div>
 
-        {/* Highlighted Message */}
-        <div className="p-4 bg-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-sm leading-8 whitespace-pre-wrap break-words">
-          {segments.map((seg, i) => {
-            if (seg.kind === 'plain') {
-              return <span key={`${seg.start}-${i}`}>{seg.text}</span>;
-            }
-            if (seg.kind === 'PII') {
-              return (
-                <span
-                  key={`${seg.start}-${i}`}
-                  title={seg.label}
-                  className="inline-block px-1.5 py-0 mx-0.5 bg-[#F6C8CC] text-[#1C1B16] font-bold border border-[#1C1B16] text-xs align-baseline"
-                >
-                  {seg.text}
-                </span>
-              );
-            }
-
-            const isActive = seg.itemId === activeItemId;
-            const bg =
-              seg.kind === 'CONFIRMED'
-                ? 'bg-[#807245] text-[#F5F7F2]'
-                : 'bg-[#AF8D84] text-[#1C1B16]';
-
-            return (
-              <button
-                key={`${seg.start}-${i}`}
-                type="button"
-                onClick={() => seg.itemId && onSelectItem(seg.itemId)}
-                title={`${seg.kind}: ${seg.label} (click to inspect card)`}
-                className={`inline px-1.5 py-0.5 mx-0.5 border-[1.5px] border-[#1C1B16] font-semibold cursor-pointer text-left transition-all ${bg} ${
-                  isActive ? 'ring-3 ring-[#1C1B16] brutal-shadow-sm' : 'hover:opacity-90'
-                }`}
-              >
-                {seg.text}
-              </button>
-            );
-          })}
-        </div>
-
-        {activeItem && activeItem.quote ? (
-          <div className="p-3 bg-[#1C1B16] text-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-xs flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span className="text-[#F6C8CC] font-bold">SELECTED RECEIPT:</span>{' '}
-              <span>&ldquo;{activeItem.quote}&rdquo;</span>
-            </div>
-            {activeItem.receiptSpan ? (
-              <span className="text-[#E0E5DA] bg-[#807245] px-1.5 py-0.5">
-                chars {activeItem.receiptSpan.start}–{activeItem.receiptSpan.end}
+        <div className="p-5 space-y-4">
+          {/* Color Key */}
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#3CD07A] text-[#0B0B0B] rounded-[4px] border border-[#0B0B0B] font-bold">
+              CONFIRMED RECEIPT
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#FFD400] text-[#0B0B0B] rounded-[4px] border border-[#0B0B0B] font-bold">
+              UNCLEAR / FOGGY
+            </span>
+            {review.scan.redactions.length > 0 ? (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#EC5B82] text-[#0B0B0B] rounded-[4px] border border-[#0B0B0B] font-bold">
+                PII MASKED ({review.scan.redactions.length})
               </span>
             ) : null}
           </div>
-        ) : (
-          <p className="font-mono text-[11px] text-[#524E42]">
-            Tip: Click any highlighted phrase above to jump directly to its verified finding card.
-          </p>
-        )}
-      </TerminalWindow>
+
+          {/* Highlighted Message */}
+          <div className="p-4 bg-[#0E0E10] text-[#F4F4F5] rounded-[6px] border-2 border-[#2E2E34] font-mono text-sm leading-8 whitespace-pre-wrap break-words">
+            {segments.map((seg, i) => {
+              if (seg.kind === 'plain') {
+                return <span key={`${seg.start}-${i}`}>{seg.text}</span>;
+              }
+              if (seg.kind === 'PII') {
+                return (
+                  <span
+                    key={`${seg.start}-${i}`}
+                    title={seg.label}
+                    className="inline-block px-1.5 py-0 mx-0.5 bg-[#EC5B82] text-[#0B0B0B] font-bold rounded-[3px] border border-[#0B0B0B] text-xs align-baseline"
+                  >
+                    {seg.text}
+                  </span>
+                );
+              }
+
+              const isActive = seg.itemId === activeItemId;
+              const bg =
+                seg.kind === 'CONFIRMED'
+                  ? 'bg-[#3CD07A] text-[#0B0B0B]'
+                  : 'bg-[#FFD400] text-[#0B0B0B]';
+
+              return (
+                <button
+                  key={`${seg.start}-${i}`}
+                  type="button"
+                  onClick={() => seg.itemId && onSelectItem(seg.itemId)}
+                  title={`${seg.kind}: ${seg.label} (click to inspect card)`}
+                  className={`inline px-1.5 py-0.5 mx-0.5 rounded-[3px] border border-[#0B0B0B] font-bold cursor-pointer text-left transition-all ${bg} ${
+                    isActive ? 'ring-2 ring-[#FFFFFF] scale-[1.02]' : 'hover:opacity-90'
+                  }`}
+                >
+                  {seg.text}
+                </button>
+              );
+            })}
+          </div>
+
+          {activeItem && activeItem.quote ? (
+            <div className="p-3 bg-[#0E0E10] text-[#ECECEF] rounded-[6px] border border-[#323238] font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="text-[#FFD400] font-bold">SELECTED RECEIPT:</span>{' '}
+                <span>&ldquo;{activeItem.quote}&rdquo;</span>
+              </div>
+              {activeItem.receiptSpan ? (
+                <span className="text-[#0B0B0B] font-bold bg-[#3CD07A] px-2 py-0.5 rounded-[3px]">
+                  chars {activeItem.receiptSpan.start}–{activeItem.receiptSpan.end}
+                </span>
+              ) : null}
+            </div>
+          ) : (
+            <p className="font-mono text-[11px] text-[#A1A1AA]">
+              Tip: Click any highlighted phrase above to jump directly to its verified finding card.
+            </p>
+          )}
+        </div>
+      </div>
 
       {/* Browser Scan Metadata Box */}
-      <TerminalWindow title="~/2_scan_signals.log" tone="cream" shadow="sm" bodyClassName="p-4 space-y-3">
-        <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
-          <div className="bg-[#F5F7F2] border-2 border-[#1C1B16] p-2.5">
-            <div className="text-[10px] text-[#524E42] uppercase">Language Detected</div>
-            <div className="font-bold mt-0.5">
-              {review.scan.hasHinglish ? 'English + Hinglish' : 'English'}
-            </div>
-          </div>
-          <div className="bg-[#F5F7F2] border-2 border-[#1C1B16] p-2.5">
-            <div className="text-[10px] text-[#524E42] uppercase">Vague Words Found</div>
-            <div className="font-bold mt-0.5">{review.scan.vagueMatches.length} flagged</div>
-          </div>
+      <div className="bg-[#F3EDE2] text-[#0B0B0B] border-2 border-[#0B0B0B] rounded-[10px] shadow-[6px_6px_0_#0B0B0B] overflow-hidden">
+        <div className="bg-[#161619] text-[#ECECEF] px-4 py-2 border-b-2 border-[#0B0B0B] font-mono text-xs">
+          ~/2_scan_signals.log
         </div>
-
-        {review.scan.redactions.length > 0 ? (
-          <div className="bg-[#F5F7F2] border-2 border-[#1C1B16] p-3 space-y-1.5">
-            <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-[#1C1B16]">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#807245]" />
-              PII Masked Locally (Never Sent to Server)
+        <div className="p-4 space-y-3">
+          <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
+            <div className="bg-[#FFFFFF] border-2 border-[#0B0B0B] rounded-[5px] p-2.5">
+              <div className="text-[10px] text-[#52525B] uppercase font-bold">Language Detected</div>
+              <div className="font-bold mt-0.5">
+                {review.scan.hasHinglish ? 'English + Hinglish' : 'English'}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {review.scan.redactions.map((r) => (
-                <span
-                  key={r.id}
-                  className="font-mono text-[11px] bg-[#F6C8CC] border border-[#1C1B16] px-2 py-0.5 font-semibold"
-                >
-                  {r.placeholder} ({r.type})
-                </span>
-              ))}
+            <div className="bg-[#FFFFFF] border-2 border-[#0B0B0B] rounded-[5px] p-2.5">
+              <div className="text-[10px] text-[#52525B] uppercase font-bold">Vague Words Found</div>
+              <div className="font-bold mt-0.5">{review.scan.vagueMatches.length} flagged</div>
             </div>
           </div>
-        ) : null}
 
-        {review.scan.hinglishTokens.length > 0 ? (
-          <div className="bg-[#F5F7F2] border-2 border-[#1C1B16] p-3 space-y-1.5">
-            <div className="font-mono text-[11px] font-bold uppercase">
-              Hinglish Signals Recognized
+          {review.scan.redactions.length > 0 ? (
+            <div className="bg-[#FFFFFF] border-2 border-[#0B0B0B] rounded-[5px] p-3 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-[#0B0B0B]">
+                <ShieldAlert className="w-3.5 h-3.5 text-[#EC5B82]" />
+                PII Masked Locally (Never Sent to Server)
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {review.scan.redactions.map((r) => (
+                  <span
+                    key={r.id}
+                    className="font-mono text-[11px] bg-[#EC5B82] text-[#0B0B0B] rounded-[3px] border border-[#0B0B0B] px-2 py-0.5 font-bold"
+                  >
+                    {r.placeholder} ({r.type})
+                  </span>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {review.scan.hinglishTokens.map((tok) => (
-                <span
-                  key={tok}
-                  className="font-mono text-[11px] bg-[#807245]/20 border border-[#1C1B16] px-2 py-0.5"
-                >
-                  {tok}
-                </span>
-              ))}
+          ) : null}
+
+          {review.scan.hinglishTokens.length > 0 ? (
+            <div className="bg-[#FFFFFF] border-2 border-[#0B0B0B] rounded-[5px] p-3 space-y-1.5">
+              <div className="font-mono text-[11px] font-bold uppercase">
+                Hinglish Signals Recognized
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {review.scan.hinglishTokens.map((tok) => (
+                  <span
+                    key={tok}
+                    className="font-mono text-[11px] bg-[#FFD400] text-[#0B0B0B] rounded-[3px] border border-[#0B0B0B] px-2 py-0.5 font-bold"
+                  >
+                    {tok}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        ) : null}
-      </TerminalWindow>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }
