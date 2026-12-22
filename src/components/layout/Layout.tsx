@@ -163,12 +163,19 @@ export function Layout({ children }: { children: ReactNode }) {
         ) : null}
       </header>
 
+      {/* Persistent Backdrop Layer Underneath Route Transitions (Eliminates Black Flash Between Pages) */}
+      <div
+        className="fixed inset-0 top-[94px] bg-cover bg-center bg-no-repeat pointer-events-none select-none z-0"
+        style={{ backgroundImage: 'url(/hero-backdrop.jpg)' }}
+        aria-hidden="true"
+      />
+
       {/* Main Content */}
-      <main className="flex-1 flex flex-col min-h-0">{children}</main>
+      <main className="relative z-10 flex-1 flex flex-col min-h-0">{children}</main>
 
       {/* Slim Footer ONLY on Secondary Pages so Homepage Stays a Pure 100vh Poster Cover */}
       {!isHome ? (
-        <footer className="bg-[#0B0B0B] text-[#A1A1AA] border-t border-[#262626] shrink-0">
+        <footer className="relative z-10 bg-[#0B0B0B] text-[#A1A1AA] border-t border-[#262626] shrink-0">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px]">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-[#FFFFFF] font-bold">UnFOG</span>

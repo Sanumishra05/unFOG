@@ -95,7 +95,12 @@
 }
 
 .brutal-lift {
-  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    border-color 160ms ease;
+  will-change: transform;
 }
 
 .brutal-lift:hover {
@@ -104,17 +109,22 @@
 }
 
 .brutal-press-sm {
-  transition: transform 90ms cubic-bezier(0.2, 0, 0, 1), box-shadow 90ms cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    color 150ms ease;
+  will-change: transform;
 }
 
 .brutal-press-sm:hover:not(:disabled) {
   transform: translate(-1.5px, -1.5px);
-  box-shadow: 5.5px 5.5px 0px #000000;
+  box-shadow: 6px 6px 0px #000000;
 }
 
 .brutal-press-sm:active:not(:disabled) {
   transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px #000000;
+  box-shadow: 1px 1px 0px #000000;
 }
 
 /* Signature Hazard Stripes */
@@ -157,43 +167,83 @@
   color: #FFD900;
 }
 
-/* Sharp Dark Neo-Brutalist Skeleton Shimmer */
+/* Diagonal Golden-Gleam Neo-Brutalist Skeleton Shimmer (Reference Match) */
 @keyframes brutal-skeleton-sweep {
   0% {
-    background-position: -220% 0;
+    background-position: 180% 0;
   }
 
   100% {
-    background-position: 220% 0;
+    background-position: -180% 0;
   }
 }
 
 .brutal-skeleton {
-  background-color: #171717;
-  background-image: linear-gradient(110deg,
-      #171717 0%,
-      #171717 36%,
-      #2C2C2C 46%,
-      #FFD900 50%,
-      #2C2C2C 54%,
-      #171717 64%,
-      #171717 100%);
-  background-size: 220% 100%;
-  animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  background-color: #19191D;
+  background-image: linear-gradient(112deg,
+      #19191D 0%,
+      #19191D 34%,
+      #4A3E10 43%,
+      #FFD400 49%,
+      #FFF394 50.5%,
+      #FFD400 52%,
+      #4A3E10 58%,
+      #19191D 67%,
+      #19191D 100%);
+  background-size: 230% 100%;
+  animation: brutal-skeleton-sweep 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .brutal-skeleton-dark {
-  background-color: #171717;
-  background-image: linear-gradient(110deg,
-      #171717 0%,
-      #171717 36%,
-      #2A2A2A 46%,
-      #FFD900 50%,
-      #2A2A2A 54%,
-      #171717 64%,
-      #171717 100%);
-  background-size: 220% 100%;
-  animation: brutal-skeleton-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  background-color: #151518;
+  background-image: linear-gradient(112deg,
+      #151518 0%,
+      #151518 34%,
+      #4A3E10 43%,
+      #FFD400 49%,
+      #FFF394 50.5%,
+      #FFD400 52%,
+      #4A3E10 58%,
+      #151518 67%,
+      #151518 100%);
+  background-size: 230% 100%;
+  animation: brutal-skeleton-sweep 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes hazard-stripe-march {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 28px 0;
+  }
+}
+
+.hazard-progress-yellow {
+  background-image: repeating-linear-gradient(-55deg,
+      #FFD400,
+      #FFD400 7px,
+      #161619 7px,
+      #161619 14px);
+  background-size: 28px 28px;
+  animation: hazard-stripe-march 0.75s linear infinite;
+}
+
+@keyframes subtle-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.smooth-panel-enter {
+  animation: subtle-panel-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes terminal-blink {
