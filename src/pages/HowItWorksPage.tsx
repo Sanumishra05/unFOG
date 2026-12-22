@@ -1,18 +1,58 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ChevronDown, Search, ShieldAlert, XCircle } from 'lucide-react';
 import { VAGUE_LEXICON } from '@/engine/lexicon';
 import { detectVagueOnlyQuote, findExactReceiptSpan } from '@/engine/verifier';
 import { LabelBadge } from '@/components/ui/Badges';
 import { BrutalButton } from '@/components/ui/BrutalButton';
-import { SectionHeader } from '@/components/ui/SectionHeader';
-import { TerminalWindow } from '@/components/ui/TerminalWindow';
+
+type SandboxPresetKey = 'honest' | 'foggy' | 'fabricated' | 'hinglish';
+
+const SANDBOX_PRESETS: Record<
+  SandboxPresetKey,
+  {
+    label: string;
+    source: string;
+    quote: string;
+    claim: 'CONFIRMED' | 'UNCLEAR';
+  }
+> = {
+  honest: {
+    label: 'Honest Quote',
+    source:
+      "need a modern website for my bakery ASAP. Home, Menu, Contact pages. I'll send the photos.",
+    quote: 'Home, Menu, Contact pages',
+    claim: 'CONFIRMED',
+  },
+  foggy: {
+    label: 'Foggy Quote',
+    source:
+      "need a modern website for my bakery ASAP. Home, Menu, Contact pages. I'll send the photos.",
+    quote: 'ASAP',
+    claim: 'CONFIRMED',
+  },
+  fabricated: {
+    label: 'Fabricated Quote',
+    source:
+      "need a modern website for my bakery ASAP. Home, Menu, Contact pages. I'll send the photos.",
+    quote: 'budget is Rs 50,000 with Stripe',
+    claim: 'CONFIRMED',
+  },
+  hinglish: {
+    label: 'Hinglish Mix',
+    source:
+      'bhai ek thoda modern website bana do coaching centre ke liye, jaldi chahiye. Home, Courses, Contact pages.',
+    quote: 'thoda modern',
+    claim: 'CONFIRMED',
+  },
+};
 
 export function HowItWorksPage() {
-  const [sandboxSource, setSandboxSource] = useState(
-    "need a modern website for my bakery ASAP. Home, Menu, Contact pages. I'll send the photos."
-  );
-  const [sandboxQuote, setSandboxQuote] = useState('Home, Menu, Contact pages');
+  const verdictRef = useRef<HTMLDivElement | null>(null);
+
+  const [activePreset, setActivePreset] = useState<SandboxPresetKey>('honest');
+  const [sandboxSource, setSandboxSource] = useState(SANDBOX_PRESETS.honest.source);
+  const [sandboxQuote, setSandboxQuote] = useState(SANDBOX_PRESETS.honest.quote);
   const [sandboxClaim, setSandboxClaim] = useState<'CONFIRMED' | 'UNCLEAR'>('CONFIRMED');
 
   const [lexSearch, setLexSearch] = useState('');
@@ -37,6 +77,14 @@ export function HowItWorksPage() {
       a: 'Send the generated A / B / C Collapse Question Pack to your client on WhatsApp or email. When they reply (e.g. "1A, 2B, budget is Rs 18,000"), paste their message into the Reply Loop tab. UnFOG collapses matching Missing/Unclear items into Confirmed with their reply phrase stored as the verified receipt, compiles Brief v2, and updates the Go/Hold gate.',
     },
   ];
+
+  const handleSelectPreset = (key: SandboxPresetKey) => {
+    const p = SANDBOX_PRESETS[key];
+    setActivePreset(key);
+    setSandboxSource(p.source);
+    setSandboxQuote(p.quote);
+    setSandboxClaim(p.claim);
+  };
 
   const sandboxResult = useMemo(() => {
     const span = findExactReceiptSpan(sandboxQuote, sandboxSource);
@@ -90,174 +138,272 @@ export function HowItWorksPage() {
     });
   }, [lexSearch, lexLang]);
 
+  const pipelineCards = [
+    {
+      title: '~/1_scan.sh',
+      bg: 'bg-[#F3EDE2]',
+      heading: '1. SCAN',
+      body: 'Runs 100% locally in your browser, masks PII, and spots foggy, vague, or ambiguous statements.',
+    },
+    {
+      title: '~/2_extract.sh',
+      bg: 'bg-[#EAD3C3]',
+      heading: '2. EXTRACT',
+      body: 'Pulls key requirements (what, where, when, how), normalizes them, and structures the request.',
+    },
+    {
+      title: '~/3_verify.sh',
+      bg: 'bg-[#F7D1D5]',
+      heading: '3. VERIFY',
+      body: 'Performs deterministic receipt checks, flags missing information, and marks vague terms UNCLEAR.',
+    },
+    {
+      title: '~/4_compile.sh',
+      bg: 'bg-[#C8BE8C]',
+      heading: '4. COMPILE',
+      body: 'Builds a clean, actionable brief, generates A/B/C clarifying questions, and prepares the next steps.',
+    },
+  ];
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-16">
-      {/* Header */}
-      <div className="space-y-4">
-        <SectionHeader
-          number="06"
-          path="braket@unfog:~/how-it-works"
-          lead="TECH PLAN AND THE HARD"
-          accentWord="part"
-          accentColor="green"
-        />
-        <p className="text-base sm:text-lg text-[#2D2B22] max-w-3xl font-medium leading-relaxed">
-          Stopping an LLM from presenting a guess as a fact is the hardest part of project-brief
-          automation. UnFOG solves this structurally: <strong>the model only suggests</strong>, and{' '}
-          <strong>plain deterministic code decides what counts as Confirmed</strong>.
-        </p>
-      </div>
+    <section className="relative flex-1 min-h-[calc(100vh-94px)] bg-[#0E0E10] overflow-x-hidden">
+      {/* FIXED SUPPLIED BACKGROUND IMAGE (Moon + Alpine Mountains + Yellow Diagonal Beam) */}
+      <div
+        className="fixed inset-0 top-[94px] bg-cover bg-center bg-no-repeat pointer-events-none select-none z-0"
+        style={{ backgroundImage: 'url(/hero-backdrop.jpg)' }}
+        aria-hidden="true"
+      />
+      <div
+        className="fixed inset-0 top-[94px] pointer-events-none z-0"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(14,14,16,0.16) 0%, rgba(14,14,16,0.22) 65%, rgba(14,14,16,0.72) 100%)',
+        }}
+        aria-hidden="true"
+      />
 
-      {/* 4-Stage Pipeline */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <TerminalWindow title="~/1_scan.md" tone="white" bodyClassName="p-5 space-y-2">
-          <h3 className="font-cinema font-black text-2xl uppercase">1. SCAN</h3>
-          <p className="text-sm font-medium leading-relaxed">
-            Runs 100% in your browser, zero AI. Masks emails, phones &amp; UPI IDs locally, then
-            spots dates, budgets, pages, and EN + Hinglish vague words.
-          </p>
-        </TerminalWindow>
-        <TerminalWindow title="~/2_extract.md" tone="orange" bodyClassName="p-5 space-y-2">
-          <h3 className="font-cinema font-black text-2xl uppercase">2. EXTRACT</h3>
-          <p className="text-sm font-medium leading-relaxed">
-            Serverless LLM adapter at <code>temperature: 0</code> returns strict Zod-validated JSON
-            (or falls back seamlessly to our offline deterministic Rules Engine).
-          </p>
-        </TerminalWindow>
-        <TerminalWindow title="~/3_verify.md" tone="pink" bodyClassName="p-5 space-y-2">
-          <h3 className="font-cinema font-black text-2xl uppercase">3. VERIFY</h3>
-          <p className="text-sm font-medium leading-relaxed">
-            The Receipt Verifier checks every quote verbatim against the masked request. Missing
-            receipts are demoted to MISSING; foggy quotes are demoted to UNCLEAR.
-          </p>
-        </TerminalWindow>
-        <TerminalWindow title="~/4_compile.md" tone="green" bodyClassName="p-5 space-y-2">
-          <h3 className="font-cinema font-black text-2xl uppercase">4. COMPILE</h3>
-          <p className="text-sm font-medium leading-relaxed">
-            Brief, deliverables checklist, and A/B/C Collapse Questions are compiled from templates
-            using verified items only — zero AI prose.
-          </p>
-        </TerminalWindow>
-      </div>
+      {/* MAIN POSTER CONTAINER */}
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-7 pb-12 space-y-10">
+        {/* ABOVE-THE-FOLD 100VH STAGE — Exact 1:1 Reference Match */}
+        <div className="relative lg:min-h-[calc(100vh-94px)] px-2 sm:px-5 pt-4 pb-4 flex flex-col justify-between gap-4">
+          {/* Top-Left Yellow Corner Bracket */}
+          <div
+            className="pointer-events-none hidden sm:block absolute top-1 left-0 w-6 h-6 border-t-2 border-l-2 border-[#FFD400]"
+            aria-hidden="true"
+          />
+          {/* Top-Right Black Corner Bracket (Over Yellow Diagonal Beam) */}
+          <div
+            className="pointer-events-none hidden sm:block absolute top-1 right-0 w-6 h-6 border-t-2 border-r-2 border-[#0B0B0B]"
+            aria-hidden="true"
+          />
 
-      {/* Core Algorithm + Interactive Receipt Verifier Sandbox */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <TerminalWindow
-          title="braket@unfog ~ verify.ts"
-          tone="terminal"
-          className="lg:col-span-5"
-          bodyClassName="p-5 space-y-4"
-        >
-          <div>
-            <h3 className="font-cinema font-black text-2xl uppercase text-[#F6C8CC]">
-              THE HARDEST PART
-            </h3>
-            <p className="text-xs sm:text-sm text-[#E0E5DA]/85 mt-1 leading-relaxed">
-              Every candidate item — whether produced by an LLM or a rule — must pass this
-              deterministic gate before touching the compiled brief:
+          {/* HEADER BLOCK */}
+          <div className="space-y-2.5">
+            <div className="font-mono text-[12px] sm:text-[13px] leading-[1.35] pl-1">
+              <div className="text-[#FFD400] font-semibold uppercase tracking-wider">
+                FIG. 03 // HOW IT WORKS
+              </div>
+              <div className="text-[#D8D8E0]">Pipeline &amp; Receipt Verifier Sandbox</div>
+            </div>
+
+            <h1 className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-0.5 select-none">
+              <span
+                className="font-un inline-block -skew-x-[10deg] text-[2.5rem] sm:text-[3.5rem] lg:text-[4.1rem] leading-[0.92] tracking-[0.01em] text-[#FFFFFF]"
+                style={{
+                  WebkitTextStroke: '1.8px #0B0B0B',
+                  paintOrder: 'stroke fill',
+                  textShadow: '5px 5px 0px #0B0B0B',
+                }}
+              >
+                TECH PLAN AND THE HARD
+              </span>
+              <span className="inline-block -skew-x-[10deg] bg-[#FFD400] px-4 sm:px-5 py-1 shadow-[6px_6px_0_#0B0B0B] border-[1.5px] border-[#0B0B0B]">
+                <span className="inline-block skew-x-[10deg] font-sans italic font-medium text-[1.95rem] sm:text-[2.65rem] lg:text-[3.05rem] leading-none tracking-[-0.02em] text-[#0B0B0B]">
+                  part
+                </span>
+              </span>
+            </h1>
+
+            <p className="font-mono text-[12.5px] sm:text-[13.5px] text-[#ECECF0] leading-[1.55] max-w-[680px] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+              UnFOG turns a messy request into a verified, build-ready brief through a 4-stage
+              deterministic pipeline and a live Receipt Verifier Sandbox.
             </p>
           </div>
-          <pre className="bg-[#24221C] border border-[#3A372E] p-4 font-mono text-xs text-[#E0E5DA] overflow-x-auto leading-relaxed">
-{`for (const item of candidateItems) {
-  if (item.label === 'CONFIRMED' || item.label === 'UNCLEAR') {
-    const span = findExactReceiptSpan(item.quote, request);
-    if (!span) {
-      item.label = 'MISSING';     // no receipt -> demoted
-    } else if (item.label === 'CONFIRMED' && isVague(item.quote)) {
-      item.label = 'UNCLEAR';     // foggy word -> demoted
-    }
-  }
-}
-brief = compileFromTemplates(verifiedItems); // no AI prose`}
-          </pre>
-          <p className="font-mono text-xs text-[#AF8D84] leading-relaxed">
-            Missing items are reconciled from a fixed Decision Checklist (pages, features, content,
-            design, date, budget, sign-off, domain/hosting) — not from LLM guesswork.
-          </p>
-        </TerminalWindow>
 
-        {/* Interactive Verifier Sandbox */}
-        <TerminalWindow
-          title="~/receipt_verifier_sandbox.ts — Try Breaking It Live"
-          tone="white"
-          className="lg:col-span-7"
-          bodyClassName="p-5 space-y-4"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-cinema font-black text-2xl uppercase">
-              Interactive Receipt Verifier Sandbox
-            </h3>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setSandboxQuote('Home, Menu, Contact pages');
-                  setSandboxClaim('CONFIRMED');
-                }}
-                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#807245] text-[#F5F7F2] border border-[#1C1B16] cursor-pointer"
-              >
-                Honest Quote
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSandboxQuote('ASAP');
-                  setSandboxClaim('CONFIRMED');
-                }}
-                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#AF8D84] text-[#1C1B16] border border-[#1C1B16] cursor-pointer"
-              >
-                Foggy Quote
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSandboxQuote('budget is Rs 50,000 with Stripe');
-                  setSandboxClaim('CONFIRMED');
-                }}
-                className="font-mono text-[10px] font-bold px-2 py-1 bg-[#F6C8CC] text-[#1C1B16] border border-[#1C1B16] cursor-pointer"
-              >
-                Fabricated AI Quote
-              </button>
-            </div>
+          {/* 4-STAGE PIPELINE CARDS WITH ARROWS BETWEEN THEM */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-3 items-center">
+            {pipelineCards.map((card, idx) => (
+              <div key={card.title} className="contents">
+                <div
+                  className={`${card.bg} text-[#0B0B0B] border-[2px] border-[#ECE7DC] rounded-[10px] shadow-[7px_7px_0_#0B0B0B] overflow-hidden h-full flex flex-col`}
+                >
+                  <div className="bg-[#161619] px-4 py-2 border-b-2 border-[#0B0B0B] flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#EC6B88]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#F5C400]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#38D97A]" />
+                    <span className="font-mono text-xs text-[#ECECEF] ml-2">{card.title}</span>
+                  </div>
+                  <div className="p-4 sm:p-5 space-y-2 flex-1">
+                    <h2 className="font-banner italic font-black text-[1.28rem] uppercase tracking-[-0.01em] text-[#0B0B0B]">
+                      {card.heading}
+                    </h2>
+                    <p className="font-mono text-[12px] leading-[1.5] text-[#18181B]">
+                      {card.body}
+                    </p>
+                  </div>
+                </div>
+
+                {idx < pipelineCards.length - 1 ? (
+                  <div
+                    className="hidden lg:flex items-center justify-center px-0.5 text-[#FFFFFF] drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)]"
+                    aria-hidden="true"
+                  >
+                    <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                  </div>
+                ) : null}
+              </div>
+            ))}
           </div>
 
-          <div className="space-y-3">
-            <div>
-              <label
-                htmlFor="sb-source"
-                className="font-mono text-[11px] font-bold uppercase block mb-1"
-              >
-                1. Original Client Request
-              </label>
-              <textarea
-                id="sb-source"
-                rows={2}
-                value={sandboxSource}
-                onChange={(e) => setSandboxSource(e.target.value)}
-                className="w-full p-2.5 bg-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-xs"
-              />
+          {/* BOTTOM TWO-COLUMN ROW: braket@unfog:~ insight.md + ~/receipt_verifier_sandbox.ts */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* LEFT: braket@unfog:~ insight.md */}
+            <div className="lg:col-span-5 bg-[#161619] text-[#FFFFFF] border-[2px] border-[#ECE7DC] rounded-[10px] shadow-[8px_8px_0_#0B0B0B] overflow-hidden flex flex-col">
+              <div className="bg-[#121215] px-4 py-2.5 border-b border-[#323238] flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#EC6B88]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#F5C400]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#38D97A]" />
+                <span className="font-mono text-xs text-[#ECECEF] ml-2">
+                  braket@unfog:~ insight.md
+                </span>
+              </div>
+
+              <div className="p-5 flex-1 flex flex-col justify-between gap-3.5">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-cinema font-extrabold text-[1.55rem] uppercase tracking-[0.02em] leading-none text-[#FFFFFF]">
+                      THE HARDEST PART
+                    </h2>
+                    <span
+                      className="inline-block w-14 h-5 rounded-[2px] border border-[#0B0B0B]"
+                      style={{
+                        backgroundImage:
+                          'repeating-linear-gradient(-55deg, #0B0B0B, #0B0B0B 6px, #FFD400 6px, #FFD400 12px)',
+                      }}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <p className="font-mono text-[12.5px] text-[#E4E4E7] leading-[1.55]">
+                    Not the code, not the model, but turning an open-ended, human request into
+                    something verifiable, complete, and build-ready.
+                  </p>
+                </div>
+
+                <div className="border border-[#FFD400]/75 bg-[#0F0F12] rounded-[4px] px-3.5 py-2.5 font-mono text-[12px] text-[#FFD400] overflow-x-auto">
+                  <code>for (const item of clientRequest) &#123; &nbsp;verify(item); &#125;</code>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="sm:col-span-2">
+            {/* RIGHT: ~/receipt_verifier_sandbox.ts — Interactive Sandbox */}
+            <div className="lg:col-span-7 bg-[#F3EDE2] text-[#0B0B0B] border-[2px] border-[#ECE7DC] rounded-[10px] shadow-[8px_8px_0_#0B0B0B] overflow-hidden flex flex-col">
+              <div className="bg-[#161619] px-4 py-2.5 border-b-2 border-[#0B0B0B] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#EC6B88]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#F5C400]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#38D97A]" />
+                  <span className="font-mono text-xs text-[#ECECEF] ml-2 truncate">
+                    ~/receipt_verifier_sandbox.ts &mdash; Interactive Sandbox
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div className="space-y-2.5">
+                  <h2 className="font-banner italic font-black text-[1.28rem] sm:text-[1.4rem] uppercase tracking-[-0.01em] text-[#0B0B0B]">
+                    INTERACTIVE RECEIPT VERIFIER SANDBOX
+                  </h2>
+
+                  {/* 4 Preset Buttons: Honest Quote | Foggy Quote | Fabricated Quote | Hinglish Mix */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(Object.keys(SANDBOX_PRESETS) as SandboxPresetKey[]).map((key) => {
+                      const isActive = activePreset === key;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => handleSelectPreset(key)}
+                          className={`font-mono text-xs font-bold px-3 py-1 rounded-[4px] border-[1.5px] border-[#0B0B0B] cursor-pointer transition-all ${
+                            isActive
+                              ? 'bg-[#FFD400] text-[#0B0B0B] shadow-[2px_2px_0_#0B0B0B]'
+                              : 'bg-[#FFFFFF] hover:bg-[#FFD400]/30 text-[#0B0B0B]'
+                          }`}
+                        >
+                          {SANDBOX_PRESETS[key].label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 1. CLIENT REQUEST + VERIFY -> Button */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="sb-source"
+                    className="font-cinema font-bold text-[13px] uppercase tracking-[0.05em] text-[#0B0B0B] block"
+                  >
+                    1. CLIENT REQUEST
+                  </label>
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <textarea
+                      id="sb-source"
+                      rows={2}
+                      value={sandboxSource}
+                      onChange={(e) => setSandboxSource(e.target.value)}
+                      className="flex-1 p-2.5 bg-[#FFFFFF] text-[#0B0B0B] rounded-[5px] border-[1.5px] border-[#0B0B0B] font-mono text-xs leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-[#FFD400]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        verdictRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+                      }
+                      className="inline-flex items-center justify-center gap-1.5 bg-[#FFD400] hover:bg-[#FFE033] text-[#0B0B0B] font-cinema font-bold text-[15px] uppercase tracking-[0.05em] px-5 py-3 rounded-[6px] border-2 border-[#0B0B0B] shadow-[3px_3px_0_#0B0B0B] cursor-pointer shrink-0 brutal-press-sm"
+                    >
+                      <span>VERIFY</span>
+                      <span>&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* BELOW-THE-FOLD: LIVE SANDBOX VERDICT INSPECTOR + EN/HINGLISH LEXICON + FAQ */}
+        <div ref={verdictRef} className="px-2 sm:px-5 space-y-10">
+          {/* Live Sandbox Quote Claim & Verdict Card */}
+          <div className="bg-[#161619] text-[#FFFFFF] border-[2px] border-[#ECE7DC] rounded-[10px] shadow-[8px_8px_0_#0B0B0B] p-5 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="md:col-span-2">
                 <label
                   htmlFor="sb-quote"
-                  className="font-mono text-[11px] font-bold uppercase block mb-1"
+                  className="font-mono text-[11px] font-bold uppercase text-[#FFD400] block mb-1"
                 >
-                  2. Candidate Quote Claimed by Model
+                  2. Candidate Quote Claimed by Model / Extractor
                 </label>
                 <input
                   id="sb-quote"
                   type="text"
                   value={sandboxQuote}
                   onChange={(e) => setSandboxQuote(e.target.value)}
-                  className="w-full p-2.5 bg-[#E0E5DA] border-2 border-[#1C1B16] font-mono text-xs"
+                  className="w-full p-2.5 bg-[#0E0E10] text-[#FFFFFF] rounded-[5px] border border-[#383842] font-mono text-xs"
                 />
               </div>
               <div>
                 <label
                   htmlFor="sb-claim"
-                  className="font-mono text-[11px] font-bold uppercase block mb-1"
+                  className="font-mono text-[11px] font-bold uppercase text-[#FFD400] block mb-1"
                 >
                   3. Candidate Label
                 </label>
@@ -265,201 +411,206 @@ brief = compileFromTemplates(verifiedItems); // no AI prose`}
                   id="sb-claim"
                   value={sandboxClaim}
                   onChange={(e) => setSandboxClaim(e.target.value as 'CONFIRMED' | 'UNCLEAR')}
-                  className="w-full p-2.5 bg-[#F5F7F2] border-2 border-[#1C1B16] font-mono text-xs font-bold"
+                  className="w-full p-2.5 bg-[#0E0E10] text-[#FFFFFF] rounded-[5px] border border-[#383842] font-mono text-xs font-bold"
                 >
                   <option value="CONFIRMED">CONFIRMED</option>
                   <option value="UNCLEAR">UNCLEAR</option>
                 </select>
               </div>
             </div>
-          </div>
 
-          {/* Live Verifier Verdict */}
-          <div
-            className={`border-2 border-[#1C1B16] p-4 space-y-2 ${
-              sandboxResult.demoted
-                ? sandboxResult.finalLabel === 'MISSING'
-                  ? 'bg-[#F6C8CC]/55'
-                  : 'bg-[#AF8D84]/35'
-                : 'bg-[#E0E5DA]'
-            }`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-mono text-xs font-bold">
-                {sandboxResult.demoted ? (
-                  sandboxResult.finalLabel === 'MISSING' ? (
-                    <XCircle className="w-4 h-4 text-[#1C1B16]" />
-                  ) : (
-                    <ShieldAlert className="w-4 h-4 text-[#807245]" />
-                  )
-                ) : (
-                  <CheckCircle2 className="w-4 h-4 text-[#807245]" />
-                )}
-                <span>VERIFIER DECISION:</span>
-                {sandboxClaim !== sandboxResult.finalLabel ? (
-                  <span className="line-through opacity-60">{sandboxClaim}</span>
-                ) : null}
-                {sandboxClaim !== sandboxResult.finalLabel ? <span>-&gt;</span> : null}
-                <LabelBadge label={sandboxResult.finalLabel} />
-              </div>
-              {sandboxResult.span ? (
-                <span className="font-mono text-[11px] bg-[#F5F7F2] px-2 py-0.5 border border-[#1C1B16]">
-                  span: [{sandboxResult.span.start}..{sandboxResult.span.end}]
-                </span>
-              ) : null}
-            </div>
-            <p className="font-mono text-xs text-[#2D2B22] leading-relaxed">
-              {sandboxResult.reason}
-            </p>
-          </div>
-        </TerminalWindow>
-      </div>
-
-      {/* Searchable EN + Hinglish Vague-Word Lexicon Explorer */}
-      <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span className="font-mono text-xs font-bold uppercase bg-[#807245] text-[#F5F7F2] px-2.5 py-0.5 border-2 border-[#1C1B16]">
-              IMPROVEMENT 2 // LEXICON
-            </span>
-            <h2 className="font-cinema font-black uppercase text-3xl sm:text-4xl mt-2">
-              English + Hinglish Foggy-Word Lexicon ({VAGUE_LEXICON.length} rules)
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#524E42]" />
-              <input
-                type="search"
-                value={lexSearch}
-                onChange={(e) => setLexSearch(e.target.value)}
-                placeholder="Search e.g. jaldi, modern..."
-                className="pl-9 pr-3 py-2 bg-[#F5F7F2] border-2 border-[#1C1B16] font-mono text-xs w-56"
-              />
-            </div>
-            {(['all', 'en', 'hinglish'] as const).map((lang) => (
-              <button
-                key={lang}
-                type="button"
-                onClick={() => setLexLang(lang)}
-                className={`font-mono text-xs font-bold uppercase px-3 py-2 border-2 border-[#1C1B16] cursor-pointer ${
-                  lexLang === lang ? 'bg-[#F6C8CC] brutal-shadow-sm' : 'bg-[#F5F7F2]'
-                }`}
-              >
-                {lang}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredLexicon.map((entry) => (
             <div
-              key={entry.term}
-              className="brutal-border brutal-shadow-sm bg-[#F5F7F2] p-4 space-y-2.5 flex flex-col justify-between"
+              className={`rounded-[6px] border-2 border-[#0B0B0B] p-4 space-y-1.5 ${
+                sandboxResult.demoted
+                  ? sandboxResult.finalLabel === 'MISSING'
+                    ? 'bg-[#F7D1D5] text-[#0B0B0B]'
+                    : 'bg-[#FFD400] text-[#0B0B0B]'
+                  : 'bg-[#3CD07A] text-[#0B0B0B]'
+              }`}
             >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-bold text-sm bg-[#F6C8CC] px-2 py-0.5 border border-[#1C1B16]">
-                    &ldquo;{entry.term}&rdquo;
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono text-xs font-bold">
+                  {sandboxResult.demoted ? (
+                    sandboxResult.finalLabel === 'MISSING' ? (
+                      <XCircle className="w-4 h-4" />
+                    ) : (
+                      <ShieldAlert className="w-4 h-4" />
+                    )
+                  ) : (
+                    <CheckCircle2 className="w-4 h-4" />
+                  )}
+                  <span>LIVE VERIFIER VERDICT:</span>
+                  {sandboxClaim !== sandboxResult.finalLabel ? (
+                    <>
+                      <span className="line-through opacity-65">{sandboxClaim}</span>
+                      <span>-&gt;</span>
+                    </>
+                  ) : null}
+                  <LabelBadge label={sandboxResult.finalLabel} />
+                </div>
+                {sandboxResult.span ? (
+                  <span className="font-mono text-[11px] bg-[#FFFFFF] text-[#0B0B0B] font-bold px-2 py-0.5 rounded-[3px] border border-[#0B0B0B]">
+                    span: [{sandboxResult.span.start}..{sandboxResult.span.end}]
                   </span>
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 border border-[#1C1B16] ${
-                        entry.lang === 'hinglish'
-                          ? 'bg-[#807245] text-[#F5F7F2]'
-                          : 'bg-[#E0E5DA] text-[#1C1B16]'
-                      }`}
-                    >
-                      {entry.lang}
-                    </span>
-                    {entry.blocking ? (
-                      <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[#AF8D84] text-[#1C1B16] border border-[#1C1B16]">
-                        BLOCKING
+                ) : null}
+              </div>
+              <p className="font-mono text-xs font-medium leading-relaxed">
+                {sandboxResult.reason}
+              </p>
+            </div>
+          </div>
+
+          {/* Searchable EN + Hinglish Vague-Word Lexicon Explorer */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span className="inline-block font-mono text-xs font-bold uppercase bg-[#FFD400] text-[#0B0B0B] px-2.5 py-0.5 rounded-[3px] border border-[#0B0B0B]">
+                  LEXICON // EN + HINGLISH
+                </span>
+                <h2 className="font-cinema font-extrabold uppercase text-3xl sm:text-4xl text-[#FFFFFF] mt-2">
+                  English + Hinglish Foggy-Word Lexicon ({VAGUE_LEXICON.length} rules)
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="relative">
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#52525B]" />
+                  <input
+                    type="search"
+                    value={lexSearch}
+                    onChange={(e) => setLexSearch(e.target.value)}
+                    placeholder="Search e.g. jaldi, modern..."
+                    className="pl-9 pr-3 py-2 bg-[#F3EDE2] text-[#0B0B0B] rounded-[5px] border-2 border-[#0B0B0B] font-mono text-xs w-56"
+                  />
+                </div>
+                {(['all', 'en', 'hinglish'] as const).map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    onClick={() => setLexLang(lang)}
+                    className={`font-mono text-xs font-bold uppercase px-3 py-2 rounded-[5px] border-2 border-[#0B0B0B] cursor-pointer ${
+                      lexLang === lang
+                        ? 'bg-[#FFD400] text-[#0B0B0B]'
+                        : 'bg-[#161619] text-[#ECECEF]'
+                    }`}
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredLexicon.map((entry) => (
+                <div
+                  key={entry.term}
+                  className="bg-[#F3EDE2] text-[#0B0B0B] rounded-[8px] border-2 border-[#0B0B0B] shadow-[5px_5px_0_#0B0B0B] p-4 space-y-2.5 flex flex-col justify-between"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-bold text-sm bg-[#FFD400] text-[#0B0B0B] px-2 py-0.5 rounded-[3px] border border-[#0B0B0B]">
+                        &ldquo;{entry.term}&rdquo;
                       </span>
-                    ) : null}
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[3px] border border-[#0B0B0B] ${
+                            entry.lang === 'hinglish'
+                              ? 'bg-[#3CD07A] text-[#0B0B0B]'
+                              : 'bg-[#FFFFFF] text-[#0B0B0B]'
+                          }`}
+                        >
+                          {entry.lang}
+                        </span>
+                        {entry.blocking ? (
+                          <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[3px] bg-[#F7D1D5] text-[#0B0B0B] border border-[#0B0B0B]">
+                            BLOCKING
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#27272A] leading-relaxed">{entry.whyFoggy}</p>
+                  </div>
+                  <div className="pt-2 border-t border-[#0B0B0B]/20 font-mono text-[11px] text-[#0B0B0B]">
+                    <span className="font-bold">Collapse Q:</span> {entry.questionEn}
                   </div>
                 </div>
-                <p className="text-xs text-[#3B382D] leading-relaxed">{entry.whyFoggy}</p>
-              </div>
-              <div className="pt-2 border-t border-[#D0D5C8] font-mono text-[11px] text-[#1C1B16]">
-                <span className="font-bold">Collapse Q:</span> {entry.questionEn}
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
 
-      {/* Interactive FAQ Accordion */}
-      <div className="space-y-4">
-        <div>
-          <span className="font-mono text-xs font-bold uppercase bg-[#AF8D84] text-[#1C1B16] px-2.5 py-0.5 border-2 border-[#1C1B16]">
-            FAQ // ARCHITECTURE &amp; PRIVACY
-          </span>
-          <h2 className="font-cinema font-black uppercase text-3xl sm:text-4xl mt-2">
-            Frequently Asked Questions
-          </h2>
-        </div>
+          {/* Interactive FAQ Accordion */}
+          <div className="space-y-4">
+            <div>
+              <span className="inline-block font-mono text-xs font-bold uppercase bg-[#F7D1D5] text-[#0B0B0B] px-2.5 py-0.5 rounded-[3px] border border-[#0B0B0B]">
+                FAQ // ARCHITECTURE &amp; PRIVACY
+              </span>
+              <h2 className="font-cinema font-extrabold uppercase text-3xl sm:text-4xl text-[#FFFFFF] mt-2">
+                Frequently Asked Questions
+              </h2>
+            </div>
 
-        <div className="space-y-3">
-          {FAQS.map((item, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={item.q}
-                className="brutal-border brutal-shadow-sm bg-[#F5F7F2] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className={`w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer transition-colors ${
-                    isOpen
-                      ? 'bg-[#F6C8CC] border-b-2 border-[#1C1B16]'
-                      : 'bg-[#F5F7F2] hover:bg-[#E0E5DA]'
-                  }`}
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
-                {isOpen ? (
-                  <div className="px-5 py-4 text-sm sm:text-base text-[#2D2B22] leading-relaxed bg-[#F5F7F2]">
-                    {item.a}
+            <div className="space-y-3">
+              {FAQS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={item.q}
+                    className="rounded-[8px] border-2 border-[#ECE7DC] shadow-[5px_5px_0_#0B0B0B] bg-[#161619] text-[#FFFFFF] overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className={`w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer transition-colors ${
+                        isOpen
+                          ? 'bg-[#FFD400] text-[#0B0B0B] border-b-2 border-[#0B0B0B]'
+                          : 'bg-[#161619] text-[#FFFFFF] hover:bg-[#222227]'
+                      }`}
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown
+                        className={`w-5 h-5 shrink-0 transition-transform ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen ? (
+                      <div className="px-5 py-4 text-sm sm:text-base text-[#E4E4E7] leading-relaxed bg-[#161619]">
+                        {item.a}
+                      </div>
+                    ) : null}
                   </div>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-      </div>
+                );
+              })}
+            </div>
+          </div>
 
-      {/* CTA */}
-      <div className="flex flex-wrap justify-between items-center gap-4 brutal-border brutal-shadow bg-[#807245] text-[#F5F7F2] p-6">
-        <div>
-          <h3 className="font-cinema font-black uppercase text-3xl">
-            Want to see this verified across 30 real requests?
-          </h3>
-          <p className="text-sm font-medium mt-1 text-[#E0E5DA]">
-            Run our live 30-request Vitest benchmark corpus directly in your browser.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Link to="/benchmarks">
-            <BrutalButton variant="pink" size="md">
-              Open 30-Test Bench
-              <ArrowRight className="w-4 h-4" />
-            </BrutalButton>
-          </Link>
-          <Link to="/app">
-            <BrutalButton variant="white" size="md">
-              Open Review Studio
-            </BrutalButton>
-          </Link>
+          {/* Bottom CTA */}
+          <div className="flex flex-wrap justify-between items-center gap-4 rounded-[10px] border-2 border-[#ECE7DC] shadow-[6px_6px_0_#0B0B0B] bg-[#161619] text-[#FFFFFF] p-6">
+            <div>
+              <h3 className="font-cinema font-extrabold uppercase text-3xl">
+                Want to see this verified across 30 real requests?
+              </h3>
+              <p className="text-sm font-medium mt-1 text-[#D4D4DC]">
+                Run our live 30-request Vitest benchmark corpus directly in your browser.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/benchmarks">
+                <BrutalButton variant="yellow" size="md">
+                  Open 30-Test Bench
+                  <ArrowRight className="w-4 h-4" />
+                </BrutalButton>
+              </Link>
+              <Link to="/app">
+                <BrutalButton variant="white" size="md">
+                  Open Review Studio
+                </BrutalButton>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
