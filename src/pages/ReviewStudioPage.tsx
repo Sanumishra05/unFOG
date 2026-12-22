@@ -1775,7 +1775,6 @@ export function ReviewStudioPage() {
                     ) : null}
                   </div>
                 ) : null}
-              ) : null}
 
                 {/* TAB 2: BRIEF (v2) — Post-Reply Upgraded Brief + Patch Diff */}
                 {primaryTab === 'brief_v2' ? (
@@ -1998,10 +1997,6 @@ export function ReviewStudioPage() {
                                 </p>
                               </div>
                             </label>
-                    ))}
-                  </div>
-                </TerminalWindow>
-              ) : null}
 
                             <div className="grid grid-cols-1 gap-1.5 pl-6">
                               {q.options.map((opt) => (
@@ -2108,6 +2103,8 @@ export function ReviewStudioPage() {
               </div>
             </div>
           )}
+        </div>
+      </div>
     </section>
   );
 }
