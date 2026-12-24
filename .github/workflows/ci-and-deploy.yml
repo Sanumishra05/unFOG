@@ -1,0 +1,57 @@
+name: CI & Co-Owner Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: unfog-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-deploy:
+    name: Verify 30-Test Suite, Build & Sync Production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run 30-request reliability & verifier test suite
+        run: npm test
+
+      - name: Verify production TypeScript + Vite build
+        run: npm run build
+
+      - name: Deploy to Vercel Production on Owner's Behalf (for @AstroNewz & manual dispatch)
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.actor != 'Sanumishra05')
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_pBQAASGWQAp8mMHdQr4lAlxt
+          VERCEL_PROJECT_ID: prj_V9H7YCuWKJtd8PTLR2zlq17k7U6M
+        run: |
+          if [ -n "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "Triggering Vercel Production Deploy Hook for commit $GITHUB_SHA by $GITHUB_ACTOR..."
+            curl -fsSL -X POST "$VERCEL_DEPLOY_HOOK_URL"
+            echo ""
+            echo "Production deploy queued on Vercel."
+          elif [ -n "$VERCEL_TOKEN" ]; then
+            echo "Deploying prebuilt production bundle via Vercel CLI on owner's behalf..."
+            npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+            npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+            npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+          else
+            echo "Notice: Add VERCEL_DEPLOY_HOOK_URL in GitHub Secrets so collaborator pushes auto-deploy on Vercel Hobby."
+          fi
